@@ -5,3 +5,10 @@ img/**/*.jpeg
 _imgconv/
 .claude/
 node_modules/
+
+# Notas internas (nunca versionar nem publicar)
+CLAUDE.md
+STATUS.md
+DIARIO.md
+PORTIFOLIO_BRIEFING.md
+HANDOFF.md
