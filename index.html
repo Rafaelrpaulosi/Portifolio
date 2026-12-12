@@ -2878,7 +2878,10 @@ function showProject(name, card) {
   card.classList.add("active");
   document.getElementById("case-" + name).classList.add("active");
   setTimeout(function() {
-    document.getElementById("case-" + name).scrollIntoView({ behavior: "smooth", block: "start" });
+    var el = document.getElementById("case-" + name);
+    var nav = document.querySelector("nav");
+    var offset = (nav ? nav.getBoundingClientRect().height : 0) + 32;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: "smooth" });
   }, 50);
 }
 
