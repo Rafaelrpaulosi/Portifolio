@@ -1801,27 +1801,9 @@ html[data-theme="light"] :is(#projetos,#sobre,#outros,#formacao,.case-content .s
 @media(max-width:1000px){.hp-icons{grid-template-columns:repeat(8,minmax(0,1fr)) !important;}}
 @media(max-width:700px){.hp-icons{grid-template-columns:repeat(4,minmax(0,1fr)) !important;}}
 
-/* MacBook aberto com o eMed */
-.mbp{position:relative;max-width:1120px;margin:24px auto 72px;padding:0 var(--pad);box-sizing:content-box;}
-.mbp::before{content:"";position:absolute;left:10%;right:10%;top:12%;bottom:6%;background:radial-gradient(closest-side,rgba(84,162,117,.35),transparent 75%);filter:blur(40px);z-index:0;pointer-events:none;}
-.mbp-lid{position:relative;z-index:1;width:84%;margin:0 auto;aspect-ratio:16/10.4;background:#0b0b0c;border:1.5px solid #3b3b3e;border-bottom:0;border-radius:22px 22px 4px 4px;padding:1.6% 1.6% 2.2%;box-sizing:border-box;}
-.mbp-lid::before{content:"";position:absolute;left:50%;top:0;width:11%;height:2.6%;transform:translateX(-50%);background:#0b0b0c;border-radius:0 0 8px 8px;z-index:3;}
-.mbp-screen{position:relative;height:100%;border-radius:8px 8px 2px 2px;overflow:hidden;background:radial-gradient(120% 90% at 15% 10%,#A1D6B7 0%,transparent 55%),radial-gradient(100% 90% at 90% 100%,#65C997 0%,transparent 60%),linear-gradient(135deg,#144027 0%,#2f7a52 45%,#54A275 70%,#14261C 100%);}
-.mbp-bar{position:absolute;left:0;right:0;top:0;height:3.6%;display:flex;align-items:center;gap:1.6%;padding:0 2%;background:rgba(10,30,20,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-family:"Inter",system-ui,sans-serif;font-size:clamp(5px,.95vw,12px);color:rgba(255,255,255,.88);white-space:nowrap;z-index:2;}
-.mbp-app{font-weight:700;}
-.mbp-time{margin-left:auto;}
-.mbp .mbp-win{position:absolute;left:50%;top:9%;width:66% !important;height:auto !important;max-height:none !important;aspect-ratio:auto !important;object-fit:contain !important;transform:translateX(-50%);border-radius:10px !important;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.15);}
-.mbp-base{position:relative;z-index:1;width:100%;height:clamp(18px,4.6vw,56px);margin-top:-1px;background:linear-gradient(180deg,#2c2d30 0%,#1d1e21 100%);clip-path:polygon(7.6% 0,92.4% 0,100% 100%,0 100%);}
-.mbp-keys{position:absolute;left:19%;right:19%;top:16%;height:48%;border-radius:3px;background:repeating-linear-gradient(180deg,transparent 0 21%,#26272b 21% 25%),repeating-linear-gradient(90deg,#121315 0 3.6%,#26272b 3.6% 4.1%);background-color:#121315;}
-.mbp-pad{position:absolute;left:39%;right:39%;bottom:0;height:24%;border-radius:4px 4px 0 0;background:#25262a;}
-.mbp-lip{position:relative;z-index:1;width:100%;height:clamp(6px,1.1vw,14px);background:linear-gradient(180deg,#3a3b3f,#17181a);border-radius:0 0 18px 18px;box-shadow:0 30px 50px -18px rgba(0,0,0,.55);}
-.mbp-lip::after{content:"";position:absolute;left:50%;top:0;width:12%;height:55%;transform:translateX(-50%);background:#1a1b1d;border-radius:0 0 8px 8px;}
-[data-theme="light"] .mbp-lip{box-shadow:0 30px 50px -22px rgba(0,0,0,.35);}
-@media(max-width:700px){.mbp-lid{border-radius:12px 12px 3px 3px;}.mbp-screen{border-radius:4px 4px 1px 1px;}.mbp .mbp-win{border-radius:5px !important;}.mbp-lip{border-radius:0 0 10px 10px;}}
-/* Galeria: imagem cobre o cartão inteiro */
-.agl-tile{padding:0 !important;border:0 !important;}
-.agl .agl-tile img{width:100% !important;height:100% !important;max-width:none !important;max-height:none !important;object-fit:cover !important;object-position:var(--op,center) !important;}
-[data-theme="light"] .agl-tile,html:not([data-theme="light"]) :is(#projetos,#sobre,#outros,#formacao,.case-content .sg-section,.case-content .resultados-section,#evolucao-2026) .agl-tile{box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);}
+/* iPad com o eMed como capa do case */
+.ipad-cover{margin:0 0 72px;}
+.ipad-cover img{width:100%;height:auto;aspect-ratio:16/9;max-height:80vh;object-fit:cover;object-position:center;}
 /* Ajustes da rodada final do detector */
 .intro-section .intro-text{max-width:62ch !important;}
 .resultados-text .section-body{max-width:60ch !important;}
@@ -2315,13 +2297,9 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
     </div>
   </div>
 
-  <figure class="mbp" aria-label="eMed4all aberto num MacBook">
-    <div class="mbp-lid"><div class="mbp-screen">
-      <div class="mbp-bar" aria-hidden="true"><span class="mbp-app">eMed4all</span><span>Arquivo</span><span>Editar</span><span>Visualizar</span><span>Janela</span><span>Ajuda</span><span class="mbp-time">qua 10 nov · 9:41</span></div>
-      <img class="mbp-win" src="img/emed/Emed_1.webp" width="2000" height="1581" loading="eager" decoding="async" alt="Tela inicial do eMed4all aberta no navegador: indicadores, exames, financeiro e busca de paciente">
-    </div></div>
-    <div class="mbp-base" aria-hidden="true"><div class="mbp-keys"></div><div class="mbp-pad"></div></div>
-    <div class="mbp-lip" aria-hidden="true"></div>
+  <figure class="ipad-cover">
+    <img class="ipad-mockup-dark"  src="img/emed/ipad-dark.webp" width="1600" height="1200" loading="eager" decoding="async"  alt="eMed4all aberto em um iPad, tema escuro">
+    <img class="ipad-mockup-light" src="img/emed/ipad-light.webp" width="1600" height="1200" loading="eager" decoding="async" alt="eMed4all aberto em um iPad, tema claro">
   </figure>
 
   <section class="em1" aria-labelledby="em1-problema">
@@ -2358,8 +2336,6 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
   </section>
 
   <div class="ipad-mockup-wrap">
-    <img class="ipad-mockup-dark"  src="img/emed/ipad-dark.webp" width="1600" height="1200" loading="lazy" decoding="async"  alt="eMed4all aberto em um iPad, tema escuro">
-    <img class="ipad-mockup-light" src="img/emed/ipad-light.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="eMed4all aberto em um iPad, tema claro">
     <div class="sg-section">
     <div class="sg-insany">
 
@@ -3254,7 +3230,7 @@ window.addEventListener('resize', function() { if (window.innerWidth > 1100) tog
       '#outros .section-header', '#outros .outro-card',
       '#formacao .section-header', '#formacao .formacao-col-title', '#formacao .formacao-item', '#formacao .curso-item',
       '.habilidades-title', '.habilidade', '.hab-groups > div',
-      '.case-content .intro-label', '.case-content .intro-title', '.case-content .intro-text', '.case-content .intro-meta', '.mbp',
+      '.case-content .intro-label', '.case-content .intro-title', '.case-content .intro-text', '.case-content .intro-meta', '.ipad-cover',
       '.em1-h', '.em1-p', '.em1-pain', '.em1-cycle li', '.em1-feat', '.em1-dec article', '.em1-hl', '.em1-bridge-big',
       '.hp-title', '.hp-note', '.hp-h', '.hp-sub', '.hp-ramp', '.hp-type li', '.hp-radius', '.hp-space', '.hp-icons', '.ba-shell',
       '.case-content .section-heading', '.case-content .section-body', '.resultados-metrics', '.desafios-list li', '.cenario-section > div',
