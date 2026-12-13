@@ -1827,7 +1827,8 @@ html[data-theme="light"] :is(#projetos,#sobre,#outros,#formacao,.case-content .s
 #baContainer{border:0 !important;border-radius:14px !important;}
 /* Antes e depois: um pouco além da margem do texto */
 .ba-shell{--bw:min(calc(100% + var(--pad)), calc(100vw - 48px));width:var(--bw) !important;max-width:none !important;margin:8px 0 0 calc((100% - var(--bw)) / 2) !important;padding:0 !important;}
-#baContainer{border-radius:18px !important;border:0 !important;width:100% !important;height:auto !important;aspect-ratio:1600/1265 !important;max-height:78vh !important;}
+#baContainer{border-radius:0 !important;border:0 !important;background:transparent !important;width:100% !important;height:auto !important;aspect-ratio:1600/1265 !important;max-height:78vh !important;}
+#baContainer img{border-radius:0 !important;}
 #baContainer img{object-position:top left !important;}
 #baContainer .ba-label{bottom:20px;}
 @media(max-width:700px){.ba-shell{--bw:100vw;margin-left:calc(50% - 50vw) !important;}#baContainer{border-radius:0 !important;}}
