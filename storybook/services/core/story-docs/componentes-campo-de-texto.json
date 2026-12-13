@@ -1,0 +1,219 @@
+{
+  "components": {
+    "componentes-campo-de-texto": {
+      "id": "componentes-campo-de-texto",
+      "name": "TextField",
+      "path": "./src/components/TextField.stories.tsx",
+      "import": "import { TextField } from 'emed-design-system';",
+      "stories": {
+        "componentes-campo-de-texto--default": {
+          "id": "componentes-campo-de-texto--default",
+          "name": "Default",
+          "snippet": "const Default = () => <TextField label=\"Número da carteirinha\" />;",
+          "template": [
+            "const Default = () => <TextField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Número da carteirinha\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "componentes-campo-de-texto--required": {
+          "id": "componentes-campo-de-texto--required",
+          "name": "Required",
+          "snippet": "const Required = () => <TextField label=\"Número da carteirinha\" required />;",
+          "template": [
+            "const Required = () => <TextField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Número da carteirinha\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "required",
+              "text": " required",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "required"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "componentes-campo-de-texto--with-hint": {
+          "id": "componentes-campo-de-texto--with-hint",
+          "name": "With Hint",
+          "snippet": "const WithHint = () => (\n  <TextField label=\"Número da carteirinha\" hint=\"Como está na carteirinha.\" />\n);",
+          "template": [
+            "const WithHint = () => (\n  <TextField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Número da carteirinha\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "hint",
+              "text": " hint=\"Como está na carteirinha.\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "hint"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "componentes-campo-de-texto--with-error": {
+          "id": "componentes-campo-de-texto--with-error",
+          "name": "With Error",
+          "snippet": "const WithError = () => (\n  <TextField\n    label=\"Número da carteirinha\"\n    required\n    error=\"O número da carteirinha é obrigatório\"\n  />\n);",
+          "template": [
+            "const WithError = () => (\n  <TextField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Número da carteirinha\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "required",
+              "text": "\n    required",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": "\n    error=\"O número da carteirinha é obrigatório\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "required",
+                "error"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "componentes-campo-de-texto--with-feedback": {
+          "id": "componentes-campo-de-texto--with-feedback",
+          "name": "With Feedback",
+          "snippet": "const WithFeedback = () => (\n  <TextField\n    label=\"Número da carteirinha\"\n    defaultValue=\"0 0000 000000000000 0\"\n    feedback=\"Carteirinha válida\"\n  />\n);",
+          "template": [
+            "const WithFeedback = () => (\n  <TextField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Número da carteirinha\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"0 0000 000000000000 0\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "feedback",
+              "text": "\n    feedback=\"Carteirinha válida\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultValue",
+                "feedback"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "componentes-campo-de-texto--disabled": {
+          "id": "componentes-campo-de-texto--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <TextField\n    label=\"Número da carteirinha\"\n    disabled\n    defaultValue=\"0 0000 000000000000 0\"\n  />\n);",
+          "template": [
+            "const Disabled = () => (\n  <TextField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Número da carteirinha\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"0 0000 000000000000 0\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "disabled",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

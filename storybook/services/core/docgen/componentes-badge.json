@@ -1,0 +1,223 @@
+{
+  "components": {
+    "componentes-badge": {
+      "id": "componentes-badge",
+      "path": "./src/components/Badge.stories.tsx",
+      "name": "Badge",
+      "description": "Badge do DS: selo de contagem ou ponto. Tamanhos 8 (ponto), 16/24 (regular) e 24 (large, até 2 dígitos).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Badge",
+        "exportName": "Badge",
+        "filePath": "src/components/Badge.tsx",
+        "props": {
+          "count": {
+            "name": "count",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Número exibido. Ignorado no tamanho small (só um ponto).",
+            "defaultValue": null,
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/components/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "src/components/Badge.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"small\" | \"regular\" | \"large\"",
+              "value": [
+                {
+                  "value": "\"small\""
+                },
+                {
+                  "value": "\"regular\""
+                },
+                {
+                  "value": "\"large\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'regular'"
+            },
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/components/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "src/components/Badge.tsx"
+              }
+            ]
+          },
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"helper\" | \"tonal\"",
+              "value": [
+                {
+                  "value": "\"helper\""
+                },
+                {
+                  "value": "\"tonal\""
+                }
+              ]
+            },
+            "description": "helper: amarelo (atenção). tonal: cinza claro, ou verde claro no Night mode.",
+            "defaultValue": {
+              "value": "'helper'"
+            },
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/components/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "src/components/Badge.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Texto para leitor de tela, por exemplo \"3 notificações novas\". Obrigatório no tamanho small, que não mostra número.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/components/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "src/components/Badge.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Elemento ao qual o selo é preso (canto superior direito). Sem filho, o selo aparece sozinho.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/components/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "src/components/Badge.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "count": {
+          "name": "count",
+          "description": "Número exibido. Ignorado no tamanho small (só um ponto).",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"small\" | \"regular\" | \"large\"",
+            "name": "enum",
+            "value": [
+              "small",
+              "regular",
+              "large"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"small\" | \"regular\" | \"large\""
+            },
+            "defaultValue": {
+              "summary": "'regular'"
+            }
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "helper: amarelo (atenção). tonal: cinza claro, ou verde claro no Night mode.",
+          "type": {
+            "required": false,
+            "raw": "\"helper\" | \"tonal\"",
+            "name": "enum",
+            "value": [
+              "helper",
+              "tonal"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"helper\" | \"tonal\""
+            },
+            "defaultValue": {
+              "summary": "'helper'"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Texto para leitor de tela, por exemplo \"3 notificações novas\". Obrigatório no tamanho small, que não mostra número.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Elemento ao qual o selo é preso (canto superior direito). Sem filho, o selo aparece sozinho.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

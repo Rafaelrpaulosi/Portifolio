@@ -1,0 +1,21 @@
+{
+  "components": {
+    "componentes-checkbox": {
+      "id": "componentes-checkbox",
+      "name": "Checkbox",
+      "path": "./src/components/Checkbox.stories.tsx",
+      "import": "import { Checkbox } from 'emed-design-system';",
+      "stories": {
+        "componentes-checkbox--grupo": {
+          "id": "componentes-checkbox--grupo",
+          "name": "Grupo",
+          "snippet": "const Grupo = () => {\n  const [v, set] = useState([true, false, false]);\n  const all = v.every(Boolean), some = v.some(Boolean);\n  const labels = ['Dipirona', 'Paracetamol', 'Ibuprofeno'];\n  return (\n    <fieldset style={{ border: 0, padding: 0, display: 'grid', gap: 12 }}>\n      <legend style={{ font: '500 16px/1.5 var(--emed-font-family-base)', marginBottom: 8 }}>Medicamentos</legend>\n      <Checkbox label=\"Marcar todos\" checked={all} indeterminate={some && !all} onChange={() => set(v.map(() => !all))} />\n      {labels.map((l, i) => <Checkbox key={l} label={l} checked={v[i]} onChange={() => set(v.map((x, j) => (j === i ? !x : x)))} />)}\n      <Checkbox label=\"Indisponível\" disabled />\n      <Checkbox label=\"Indisponível marcado\" disabled defaultChecked />\n    </fieldset>\n  );\n};",
+          "template": [
+            "const Grupo = () => {\n  const [v, set] = useState([true, false, false]);\n  const all = v.every(Boolean), some = v.some(Boolean);\n  const labels = ['Dipirona', 'Paracetamol', 'Ibuprofeno'];\n  return (\n    <fieldset style={{ border: 0, padding: 0, display: 'grid', gap: 12 }}>\n      <legend style={{ font: '500 16px/1.5 var(--emed-font-family-base)', marginBottom: 8 }}>Medicamentos</legend>\n      <Checkbox label=\"Marcar todos\" checked={all} indeterminate={some && !all} onChange={() => set(v.map(() => !all))} />\n      {labels.map((l, i) => <Checkbox key={l} label={l} checked={v[i]} onChange={() => set(v.map((x, j) => (j === i ? !x : x)))} />)}\n      <Checkbox label=\"Indisponível\" disabled />\n      <Checkbox label=\"Indisponível marcado\" disabled defaultChecked />\n    </fieldset>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

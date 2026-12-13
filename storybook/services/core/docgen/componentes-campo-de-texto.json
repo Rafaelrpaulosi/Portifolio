@@ -1,0 +1,147 @@
+{
+  "components": {
+    "componentes-campo-de-texto": {
+      "id": "componentes-campo-de-texto",
+      "path": "./src/components/TextField.stories.tsx",
+      "name": "TextField",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TextField",
+        "exportName": "TextField",
+        "filePath": "src/components/TextField.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "src/components/TextField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextFieldProps",
+                "fileName": "src/components/TextField.tsx"
+              }
+            ]
+          },
+          "hint": {
+            "name": "hint",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "src/components/TextField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextFieldProps",
+                "fileName": "src/components/TextField.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Estado Error do DS: mensagem de erro, anel de alerta.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "src/components/TextField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextFieldProps",
+                "fileName": "src/components/TextField.tsx"
+              }
+            ]
+          },
+          "feedback": {
+            "name": "feedback",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Estado Feedback do DS: mensagem de confirmação.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "src/components/TextField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextFieldProps",
+                "fileName": "src/components/TextField.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "hint": {
+          "name": "hint",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Estado Error do DS: mensagem de erro, anel de alerta.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "feedback": {
+          "name": "feedback",
+          "description": "Estado Feedback do DS: mensagem de confirmação.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

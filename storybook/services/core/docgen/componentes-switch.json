@@ -1,0 +1,163 @@
+{
+  "components": {
+    "componentes-switch": {
+      "id": "componentes-switch",
+      "path": "./src/components/Switch.stories.tsx",
+      "name": "Switch",
+      "description": "Switch (on/off com efeito instantâneo). Estados do DS: Rest, Hover, Focus, Active, Active Hover, Active Focus, Disabled, e Night mode.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Switch",
+        "exportName": "Switch",
+        "filePath": "src/components/Switch.tsx",
+        "props": {
+          "checked": {
+            "name": "checked",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/Switch.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(checked: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/Switch.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Texto ao lado do Switch (no DS: \"Ativado\" / \"Desativado\").",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/Switch.tsx"
+              }
+            ]
+          },
+          "forceState": {
+            "name": "forceState",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"hover\" | \"focus\"",
+              "value": [
+                {
+                  "value": "\"hover\""
+                },
+                {
+                  "value": "\"focus\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/Switch.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "checked": {
+          "name": "checked",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(checked: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(checked: boolean) => void"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Texto ao lado do Switch (no DS: \"Ativado\" / \"Desativado\").",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "forceState": {
+          "name": "forceState",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"hover\" | \"focus\"",
+            "name": "enum",
+            "value": [
+              "hover",
+              "focus"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"hover\" | \"focus\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

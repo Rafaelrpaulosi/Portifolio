@@ -1,0 +1,29 @@
+{
+  "components": {
+    "componentes-switch": {
+      "id": "componentes-switch",
+      "name": "Switch",
+      "path": "./src/components/Switch.stories.tsx",
+      "import": "import { Switch } from 'emed-design-system';",
+      "stories": {
+        "componentes-switch--padrao": {
+          "id": "componentes-switch--padrao",
+          "name": "Padrao",
+          "snippet": "const Padrao = () => { const [on, set] = useState(false); return <Switch checked={on} onChange={set} label={on ? 'Ativado' : 'Desativado'} />; };",
+          "template": [
+            "const Padrao = () => { const [on, set] = useState(false); return <Switch checked={on} onChange={set} label={on ? 'Ativado' : 'Desativado'} />; };"
+          ]
+        },
+        "componentes-switch--estados": {
+          "id": "componentes-switch--estados",
+          "name": "Estados",
+          "snippet": "const Estados = () => (\n  <div style={grid}>\n    {[false, true].flatMap((on) => [\n      <Switch key={`r${on}`} checked={on} label={on ? 'Ativado' : 'Desativado'} />,\n      <Switch key={`h${on}`} checked={on} forceState=\"hover\" label=\"Hover\" />,\n      <Switch key={`f${on}`} checked={on} forceState=\"focus\" label=\"Focus\" />,\n      <Switch key={`d${on}`} checked={on} disabled label=\"Disabled\" />,\n    ])}\n  </div>\n);",
+          "template": [
+            "const Estados = () => (\n  <div style={grid}>\n    {[false, true].flatMap((on) => [\n      <Switch key={`r${on}`} checked={on} label={on ? 'Ativado' : 'Desativado'} />,\n      <Switch key={`h${on}`} checked={on} forceState=\"hover\" label=\"Hover\" />,\n      <Switch key={`f${on}`} checked={on} forceState=\"focus\" label=\"Focus\" />,\n      <Switch key={`d${on}`} checked={on} disabled label=\"Disabled\" />,\n    ])}\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,302 @@
+{
+  "components": {
+    "componentes-botão": {
+      "id": "componentes-botão",
+      "name": "Button",
+      "path": "./src/components/Button.stories.tsx",
+      "import": "import { Button } from 'emed-design-system';",
+      "stories": {
+        "componentes-botão--filled": {
+          "id": "componentes-botão--filled",
+          "name": "Filled",
+          "snippet": "const Filled = () => <Button>Agendar consulta</Button>;",
+          "template": [
+            "const Filled = () => <Button",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Agendar consulta"
+            },
+            "</Button>;"
+          ]
+        },
+        "componentes-botão--tonal": {
+          "id": "componentes-botão--tonal",
+          "name": "Tonal",
+          "snippet": "const Tonal = () => <Button variant=\"tonal\">Agendar consulta</Button>;",
+          "template": [
+            "const Tonal = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"tonal\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Agendar consulta"
+            },
+            "</Button>;"
+          ]
+        },
+        "componentes-botão--outline": {
+          "id": "componentes-botão--outline",
+          "name": "Outline",
+          "snippet": "const Outline = () => <Button variant=\"outline\">Agendar consulta</Button>;",
+          "template": [
+            "const Outline = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"outline\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Agendar consulta"
+            },
+            "</Button>;"
+          ]
+        },
+        "componentes-botão--ghost": {
+          "id": "componentes-botão--ghost",
+          "name": "Ghost",
+          "snippet": "const Ghost = () => <Button variant=\"ghost\">Voltar</Button>;",
+          "template": [
+            "const Ghost = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"ghost\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Voltar"
+            },
+            "</Button>;"
+          ]
+        },
+        "componentes-botão--text": {
+          "id": "componentes-botão--text",
+          "name": "Text",
+          "snippet": "const Text = () => <Button variant=\"text\">Ver mais</Button>;",
+          "template": [
+            "const Text = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"text\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Ver mais"
+            },
+            "</Button>;"
+          ]
+        },
+        "componentes-botão--pill": {
+          "id": "componentes-botão--pill",
+          "name": "Pill",
+          "snippet": "const Pill = () => <Button variant=\"pill\">Agendar consulta</Button>;",
+          "template": [
+            "const Pill = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"pill\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Agendar consulta"
+            },
+            "</Button>;"
+          ]
+        },
+        "componentes-botão--danger": {
+          "id": "componentes-botão--danger",
+          "name": "Danger",
+          "snippet": "const Danger = () => <Button variant=\"danger\">Cancelar consulta</Button>;",
+          "template": [
+            "const Danger = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"danger\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Cancelar consulta"
+            },
+            "</Button>;"
+          ]
+        },
+        "componentes-botão--disabled": {
+          "id": "componentes-botão--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Button disabled>Agendar consulta</Button>;",
+          "template": [
+            "const Disabled = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Agendar consulta"
+            },
+            "</Button>;"
+          ]
+        },
+        "componentes-botão--loading": {
+          "id": "componentes-botão--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => <Button loading>Salvando</Button>;",
+          "template": [
+            "const Loading = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "loading",
+              "text": " loading",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "loading",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Salvando"
+            },
+            "</Button>;"
+          ]
+        },
+        "componentes-botão--estados": {
+          "id": "componentes-botão--estados",
+          "name": "Estados",
+          "snippet": "const Estados = () => (\n  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, max-content)', gap: '16px 24px', alignItems: 'start' }}>\n    {variants.map((v) => (\n      <div key={v} style={cell}>\n        <Button variant={v}>Padrão</Button>\n        <Button variant={v} className=\"is-hover\" id={`h-${v}`}>Hover</Button>\n        <Button variant={v} disabled>Desabilitado</Button>\n        <Button variant={v} loading>Carregando</Button>\n        <Button variant={v} size=\"sm\">Pequeno (36)</Button>\n      </div>\n    ))}\n  </div>\n);",
+          "template": [
+            "const Estados = () => (\n  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, max-content)', gap: '16px 24px', alignItems: 'start' }}>\n    {variants.map((v) => (\n      <div key={v} style={cell}>\n        <Button variant={v}>Padrão</Button>\n        <Button variant={v} className=\"is-hover\" id={`h-${v}`}>Hover</Button>\n        <Button variant={v} disabled>Desabilitado</Button>\n        <Button variant={v} loading>Carregando</Button>\n        <Button variant={v} size=\"sm\">Pequeno (36)</Button>\n      </div>\n    ))}\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

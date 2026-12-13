@@ -1,0 +1,21 @@
+{
+  "components": {
+    "componentes-abas-com-rolagem": {
+      "id": "componentes-abas-com-rolagem",
+      "name": "ScrollTabs",
+      "path": "./src/components/ScrollTabs.stories.tsx",
+      "import": "import { ScrollTabs } from 'emed-design-system';",
+      "stories": {
+        "componentes-abas-com-rolagem--abas-do-prontuario": {
+          "id": "componentes-abas-com-rolagem--abas-do-prontuario",
+          "name": "Abas Do Prontuario",
+          "snippet": "const AbasDoProntuario = () => {\n  const [a, setA] = useState(0);\n  return <ScrollTabs active={a} onChange={setA} tabs={['Atendimento', 'Ficha do paciente', 'Pré-natal gestante', 'Plano de cuidado', 'Puericultura', 'Solicitação de exames e cirurgias', 'Idoso bem cuidado', { label: 'Formulários', isNew: true }, { label: 'Familiar e Genograma', disabled: true }]} />;\n};",
+          "template": [
+            "const AbasDoProntuario = () => {\n  const [a, setA] = useState(0);\n  return <ScrollTabs active={a} onChange={setA} tabs={['Atendimento', 'Ficha do paciente', 'Pré-natal gestante', 'Plano de cuidado', 'Puericultura', 'Solicitação de exames e cirurgias', 'Idoso bem cuidado', { label: 'Formulários', isNew: true }, { label: 'Familiar e Genograma', disabled: true }]} />;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,173 @@
+{
+  "components": {
+    "componentes-item-de-menu": {
+      "id": "componentes-item-de-menu",
+      "path": "./src/components/MenuItem.stories.tsx",
+      "name": "MenuItem",
+      "description": "Menu-Item do DS (cabeçalho principal): 6 estados (Default, Hover, Focus, Active, Active/Hover, Active/Focus), com e sem seta e ícone, claro e Night mode.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "MenuItem",
+        "exportName": "MenuItem",
+        "filePath": "src/components/MenuItem.tsx",
+        "props": {
+          "tree": {
+            "name": "tree",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Property Tree do DS: mostra a seta de submenu.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MenuItemProps",
+              "fileName": "src/components/MenuItem.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuItemProps",
+                "fileName": "src/components/MenuItem.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Property Icon do DS: ícone antes do texto.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuItemProps",
+              "fileName": "src/components/MenuItem.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuItemProps",
+                "fileName": "src/components/MenuItem.tsx"
+              }
+            ]
+          },
+          "active": {
+            "name": "active",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "State Active do DS: item da página atual (texto verde e linha de 2 px embaixo).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MenuItemProps",
+              "fileName": "src/components/MenuItem.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuItemProps",
+                "fileName": "src/components/MenuItem.tsx"
+              }
+            ]
+          },
+          "forceState": {
+            "name": "forceState",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"hover\" | \"focus\"",
+              "value": [
+                {
+                  "value": "\"hover\""
+                },
+                {
+                  "value": "\"focus\""
+                }
+              ]
+            },
+            "description": "Só para documentar: força o visual de um estado sem interagir.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuItemProps",
+              "fileName": "src/components/MenuItem.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuItemProps",
+                "fileName": "src/components/MenuItem.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "tree": {
+          "name": "tree",
+          "description": "Property Tree do DS: mostra a seta de submenu.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Property Icon do DS: ícone antes do texto.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "active": {
+          "name": "active",
+          "description": "State Active do DS: item da página atual (texto verde e linha de 2 px embaixo).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "forceState": {
+          "name": "forceState",
+          "description": "Só para documentar: força o visual de um estado sem interagir.",
+          "type": {
+            "required": false,
+            "raw": "\"hover\" | \"focus\"",
+            "name": "enum",
+            "value": [
+              "hover",
+              "focus"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"hover\" | \"focus\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

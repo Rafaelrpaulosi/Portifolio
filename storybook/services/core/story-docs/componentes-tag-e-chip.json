@@ -1,0 +1,37 @@
+{
+  "components": {
+    "componentes-tag-e-chip": {
+      "id": "componentes-tag-e-chip",
+      "name": "Tagechip",
+      "path": "./src/components/Tag.stories.tsx",
+      "import": "import { Chip, Tag } from 'emed-design-system';",
+      "stories": {
+        "componentes-tag-e-chip--tags": {
+          "id": "componentes-tag-e-chip--tags",
+          "name": "Tags",
+          "snippet": "const Tags = () => (\n  <div style={{ display: 'grid', gap: 12 }}>\n    {styles.map((s) => (\n      <div key={s} style={{ display: 'flex', gap: 8 }}>\n        {tones.map((t) => <Tag key={t} tone={t} style={s}>{t === 'gray' ? 'Retorno' : t === 'green' ? 'Confirmado' : t === 'yellow' ? 'Próximo' : t === 'red' ? 'Atrasado' : 'Teleconsulta'}</Tag>)}\n      </div>\n    ))}\n  </div>\n);",
+          "template": [
+            "const Tags = () => (\n  <div style={{ display: 'grid', gap: 12 }}>\n    {styles.map((s) => (\n      <div key={s} style={{ display: 'flex', gap: 8 }}>\n        {tones.map((t) => <Tag key={t} tone={t} style={s}>{t === 'gray' ? 'Retorno' : t === 'green' ? 'Confirmado' : t === 'yellow' ? 'Próximo' : t === 'red' ? 'Atrasado' : 'Teleconsulta'}</Tag>)}\n      </div>\n    ))}\n  </div>\n);"
+          ]
+        },
+        "componentes-tag-e-chip--chips": {
+          "id": "componentes-tag-e-chip--chips",
+          "name": "Chips",
+          "snippet": "const Chips = () => {\n  const [sel, setSel] = useState('Todos');\n  return <div style={{ display: 'flex', gap: 8 }}>{['Todos', 'Dra. Ana', 'Dr. Paulo'].map((n) => <Chip key={n} selected={sel === n} onClick={() => setSel(n)}>{n}</Chip>)}<Chip disabled>Indisponível</Chip></div>;\n};",
+          "template": [
+            "const Chips = () => {\n  const [sel, setSel] = useState('Todos');\n  return <div style={{ display: 'flex', gap: 8 }}>{['Todos', 'Dra. Ana', 'Dr. Paulo'].map((n) => <Chip key={n} selected={sel === n} onClick={() => setSel(n)}>{n}</Chip>)}<Chip disabled>Indisponível</Chip></div>;\n};"
+          ]
+        },
+        "componentes-tag-e-chip--colored-chips": {
+          "id": "componentes-tag-e-chip--colored-chips",
+          "name": "Colored Chips",
+          "snippet": "const ColoredChips = () => (\n  <div style={{ display: 'flex', gap: 8 }}>\n    <Chip tone=\"success\" selected>Confirmado</Chip><Chip tone=\"warning\" selected>Pendente</Chip><Chip tone=\"error\" selected>Faltou</Chip><Chip tone=\"success\">Confirmado</Chip>\n  </div>\n);",
+          "template": [
+            "const ColoredChips = () => (\n  <div style={{ display: 'flex', gap: 8 }}>\n    <Chip tone=\"success\" selected>Confirmado</Chip><Chip tone=\"warning\" selected>Pendente</Chip><Chip tone=\"error\" selected>Faltou</Chip><Chip tone=\"success\">Confirmado</Chip>\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,453 @@
+{
+  "components": {
+    "componentes-cartão-da-agenda": {
+      "id": "componentes-cartão-da-agenda",
+      "path": "./src/components/AppointmentCard.stories.tsx",
+      "name": "AppointmentCard",
+      "description": "Cartão da agenda: um horário, com o tipo (estado do paciente ou do horário) e as características do agendamento.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AppointmentCard",
+        "exportName": "AppointmentCard",
+        "filePath": "src/components/AppointmentCard.tsx",
+        "props": {
+          "time": {
+            "name": "time",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppointmentCardProps",
+              "fileName": "src/components/AppointmentCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AppointmentCardProps",
+                "fileName": "src/components/AppointmentCard.tsx"
+              }
+            ]
+          },
+          "type": {
+            "name": "type",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"present\" | \"canceled\" | \"error\" | \"empty\" | \"locked\" | \"informative\" | \"new-slot\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"present\""
+                },
+                {
+                  "value": "\"canceled\""
+                },
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"empty\""
+                },
+                {
+                  "value": "\"locked\""
+                },
+                {
+                  "value": "\"informative\""
+                },
+                {
+                  "value": "\"new-slot\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'default'"
+            },
+            "parent": {
+              "name": "AppointmentCardProps",
+              "fileName": "src/components/AppointmentCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AppointmentCardProps",
+                "fileName": "src/components/AppointmentCard.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"large\" | \"regular\"",
+              "value": [
+                {
+                  "value": "\"large\""
+                },
+                {
+                  "value": "\"regular\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'large'"
+            },
+            "parent": {
+              "name": "AppointmentCardProps",
+              "fileName": "src/components/AppointmentCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AppointmentCardProps",
+                "fileName": "src/components/AppointmentCard.tsx"
+              }
+            ]
+          },
+          "patient": {
+            "name": "patient",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppointmentCardProps",
+              "fileName": "src/components/AppointmentCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AppointmentCardProps",
+                "fileName": "src/components/AppointmentCard.tsx"
+              }
+            ]
+          },
+          "plan": {
+            "name": "plan",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Plano ou convênio, ex.: Unimed, Particular.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppointmentCardProps",
+              "fileName": "src/components/AppointmentCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AppointmentCardProps",
+                "fileName": "src/components/AppointmentCard.tsx"
+              }
+            ]
+          },
+          "tags": {
+            "name": "tags",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Tags de característica: Retorno, Procedimento, Teleconsulta, Puericultura...",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "AppointmentCardProps",
+              "fileName": "src/components/AppointmentCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AppointmentCardProps",
+                "fileName": "src/components/AppointmentCard.tsx"
+              }
+            ]
+          },
+          "observation": {
+            "name": "observation",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Texto do campo Observação.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppointmentCardProps",
+              "fileName": "src/components/AppointmentCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AppointmentCardProps",
+                "fileName": "src/components/AppointmentCard.tsx"
+              }
+            ]
+          },
+          "reason": {
+            "name": "reason",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Motivo, para o tipo bloqueado.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppointmentCardProps",
+              "fileName": "src/components/AppointmentCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AppointmentCardProps",
+                "fileName": "src/components/AppointmentCard.tsx"
+              }
+            ]
+          },
+          "selected": {
+            "name": "selected",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AppointmentCardProps",
+              "fileName": "src/components/AppointmentCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AppointmentCardProps",
+                "fileName": "src/components/AppointmentCard.tsx"
+              }
+            ]
+          },
+          "onView": {
+            "name": "onView",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppointmentCardProps",
+              "fileName": "src/components/AppointmentCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AppointmentCardProps",
+                "fileName": "src/components/AppointmentCard.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppointmentCardProps",
+              "fileName": "src/components/AppointmentCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AppointmentCardProps",
+                "fileName": "src/components/AppointmentCard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "time": {
+          "name": "time",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "type": {
+          "name": "type",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"present\" | \"canceled\" | \"error\" | \"empty\" | \"locked\" | \"informative\" | \"new-slot\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "present",
+              "canceled",
+              "error",
+              "empty",
+              "locked",
+              "informative",
+              "new-slot"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"present\" | \"canceled\" | \"error\" | \"empty\" | \"locked\" | \"informative\" | \"new-slot\""
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"large\" | \"regular\"",
+            "name": "enum",
+            "value": [
+              "large",
+              "regular"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"large\" | \"regular\""
+            },
+            "defaultValue": {
+              "summary": "'large'"
+            }
+          }
+        },
+        "patient": {
+          "name": "patient",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "plan": {
+          "name": "plan",
+          "description": "Plano ou convênio, ex.: Unimed, Particular.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "tags": {
+          "name": "tags",
+          "description": "Tags de característica: Retorno, Procedimento, Teleconsulta, Puericultura...",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "observation": {
+          "name": "observation",
+          "description": "Texto do campo Observação.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "reason": {
+          "name": "reason",
+          "description": "Motivo, para o tipo bloqueado.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "selected": {
+          "name": "selected",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onView": {
+          "name": "onView",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

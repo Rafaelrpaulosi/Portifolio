@@ -1,0 +1,29 @@
+{
+  "components": {
+    "componentes-dropdown": {
+      "id": "componentes-dropdown",
+      "name": "Dropdown",
+      "path": "./src/components/Dropdown.stories.tsx",
+      "import": "import { Dropdown } from 'emed-design-system';",
+      "stories": {
+        "componentes-dropdown--padrao": {
+          "id": "componentes-dropdown--padrao",
+          "name": "Padrao",
+          "snippet": "const Padrao = () => { const [v, set] = useState(''); return <Dropdown label=\"Tipo de atendimento\" required options={opcoes} value={v} onChange={(e) => set(e.target.value)} onClear={() => set('')} />; };",
+          "template": [
+            "const Padrao = () => { const [v, set] = useState(''); return <Dropdown label=\"Tipo de atendimento\" required options={opcoes} value={v} onChange={(e) => set(e.target.value)} onClear={() => set('')} />; };"
+          ]
+        },
+        "componentes-dropdown--estados": {
+          "id": "componentes-dropdown--estados",
+          "name": "Estados",
+          "snippet": "const Estados = () => (\n  <div style={{ display: 'grid', gap: 24 }}>\n    <Dropdown label=\"Default\" options={opcoes} value=\"\" onChange={() => {}} />\n    <Dropdown label=\"Filled\" options={opcoes} value=\"c\" onChange={() => {}} />\n    <Dropdown label=\"Com X\" options={opcoes} value=\"r\" onChange={() => {}} onClear={() => {}} />\n    <Dropdown label=\"Disabled\" options={opcoes} value=\"\" disabled onChange={() => {}} />\n    <Dropdown label=\"Error\" options={opcoes} value=\"e\" error=\"Helper text\" onChange={() => {}} />\n  </div>\n);",
+          "template": [
+            "const Estados = () => (\n  <div style={{ display: 'grid', gap: 24 }}>\n    <Dropdown label=\"Default\" options={opcoes} value=\"\" onChange={() => {}} />\n    <Dropdown label=\"Filled\" options={opcoes} value=\"c\" onChange={() => {}} />\n    <Dropdown label=\"Com X\" options={opcoes} value=\"r\" onChange={() => {}} onClear={() => {}} />\n    <Dropdown label=\"Disabled\" options={opcoes} value=\"\" disabled onChange={() => {}} />\n    <Dropdown label=\"Error\" options={opcoes} value=\"e\" error=\"Helper text\" onChange={() => {}} />\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

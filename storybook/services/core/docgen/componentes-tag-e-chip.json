@@ -1,0 +1,159 @@
+{
+  "components": {
+    "componentes-tag-e-chip": {
+      "id": "componentes-tag-e-chip",
+      "path": "./src/components/Tag.stories.tsx",
+      "name": "Tagechip",
+      "description": "Tag: informa um estado. Não é clicável.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Tag",
+        "exportName": "Tag",
+        "filePath": "src/components/Tag.tsx",
+        "props": {
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"green\" | \"yellow\" | \"red\" | \"system\" | \"gray\"",
+              "value": [
+                {
+                  "value": "\"green\""
+                },
+                {
+                  "value": "\"yellow\""
+                },
+                {
+                  "value": "\"red\""
+                },
+                {
+                  "value": "\"system\""
+                },
+                {
+                  "value": "\"gray\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'gray'"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Tag.tsx"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"fill\" | \"light\" | \"outline\"",
+              "value": [
+                {
+                  "value": "\"fill\""
+                },
+                {
+                  "value": "\"light\""
+                },
+                {
+                  "value": "\"outline\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'light'"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Tag.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Tag.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "tone": {
+          "name": "tone",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"green\" | \"yellow\" | \"red\" | \"system\" | \"gray\"",
+            "name": "enum",
+            "value": [
+              "green",
+              "yellow",
+              "red",
+              "system",
+              "gray"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"green\" | \"yellow\" | \"red\" | \"system\" | \"gray\""
+            },
+            "defaultValue": {
+              "summary": "'gray'"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"fill\" | \"light\" | \"outline\"",
+            "name": "enum",
+            "value": [
+              "fill",
+              "light",
+              "outline"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"fill\" | \"light\" | \"outline\""
+            },
+            "defaultValue": {
+              "summary": "'light'"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

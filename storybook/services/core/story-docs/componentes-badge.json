@@ -1,0 +1,29 @@
+{
+  "components": {
+    "componentes-badge": {
+      "id": "componentes-badge",
+      "name": "Badge",
+      "path": "./src/components/Badge.stories.tsx",
+      "import": "import { Badge, MonoIcon } from 'emed-design-system';",
+      "stories": {
+        "componentes-badge--tamanhos": {
+          "id": "componentes-badge--tamanhos",
+          "name": "Tamanhos",
+          "snippet": "const Tamanhos = () => (\n  <div style={{ display: 'flex', gap: 32, alignItems: 'center' }}>\n    <Badge size=\"small\" label=\"Há novidades\" />\n    <Badge size=\"regular\" count={1} label=\"1 notificação\" />\n    <Badge size=\"large\" count={10} label=\"10 notificações\" />\n    <Badge size=\"large\" count={120} label=\"Mais de 99 notificações\" />\n    <Badge size=\"regular\" count={1} tone=\"tonal\" label=\"1 item\" />\n  </div>\n);",
+          "template": [
+            "const Tamanhos = () => (\n  <div style={{ display: 'flex', gap: 32, alignItems: 'center' }}>\n    <Badge size=\"small\" label=\"Há novidades\" />\n    <Badge size=\"regular\" count={1} label=\"1 notificação\" />\n    <Badge size=\"large\" count={10} label=\"10 notificações\" />\n    <Badge size=\"large\" count={120} label=\"Mais de 99 notificações\" />\n    <Badge size=\"regular\" count={1} tone=\"tonal\" label=\"1 item\" />\n  </div>\n);"
+          ]
+        },
+        "componentes-badge--no-botao": {
+          "id": "componentes-badge--no-botao",
+          "name": "No Botao",
+          "snippet": "const NoBotao = () => (\n  <Badge count={3} size=\"large\" label=\"3 notificações novas\">\n    <span style={{ display: 'grid', placeItems: 'center', width: 40, height: 40, borderRadius: '50%', background: '#E0E4EC', color: '#5D6066' }}><MonoIcon name=\"sino\" size={20} /></span>\n  </Badge>\n);",
+          "template": [
+            "const NoBotao = () => (\n  <Badge count={3} size=\"large\" label=\"3 notificações novas\">\n    <span style={{ display: 'grid', placeItems: 'center', width: 40, height: 40, borderRadius: '50%', background: '#E0E4EC', color: '#5D6066' }}><MonoIcon name=\"sino\" size={20} /></span>\n  </Badge>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

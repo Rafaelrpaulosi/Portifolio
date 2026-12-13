@@ -1,0 +1,86 @@
+{
+  "components": {
+    "componentes-radio": {
+      "id": "componentes-radio",
+      "path": "./src/components/Radio.stories.tsx",
+      "name": "Radio",
+      "description": "Radio Button do DS (16 px): escolha única entre várias opções. Estados: Rest, Hover, Active, Active Hover, Disabled, e Night mode. Usa o input nativo, então teclado e leitor de tela funcionam sem código extra.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Radio",
+        "exportName": "Radio",
+        "filePath": "src/components/Radio.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadioProps",
+              "fileName": "src/components/Radio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadioProps",
+                "fileName": "src/components/Radio.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadioProps",
+              "fileName": "src/components/Radio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadioProps",
+                "fileName": "src/components/Radio.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

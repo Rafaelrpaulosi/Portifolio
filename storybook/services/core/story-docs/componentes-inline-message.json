@@ -1,0 +1,54 @@
+{
+  "components": {
+    "componentes-inline-message": {
+      "id": "componentes-inline-message",
+      "name": "InlineMessage",
+      "path": "./src/components/InlineMessage.stories.tsx",
+      "import": "import { InlineMessage } from 'emed-design-system';",
+      "stories": {
+        "componentes-inline-message--todos": {
+          "id": "componentes-inline-message--todos",
+          "name": "Todos",
+          "snippet": "const Todos = () => (\n  <div style={{ display: 'grid', gap: 16, width: 718 }}>\n    <InlineMessage tone=\"warning\" onClose={() => {}}>Não foi possível salvar este horário.</InlineMessage>\n    <InlineMessage tone=\"helper\" onClose={() => {}}>Revise este campo</InlineMessage>\n    <InlineMessage tone=\"success\" onClose={() => {}}>Sucesso...</InlineMessage>\n  </div>\n);",
+          "template": [
+            "const Todos = () => (\n  <div style={{ display: 'grid', gap: 16, width: 718 }}>\n    <InlineMessage tone=\"warning\" onClose={() => {}}>Não foi possível salvar este horário.</InlineMessage>\n    <InlineMessage tone=\"helper\" onClose={() => {}}>Revise este campo</InlineMessage>\n    <InlineMessage tone=\"success\" onClose={() => {}}>Sucesso...</InlineMessage>\n  </div>\n);"
+          ]
+        },
+        "componentes-inline-message--sem-fechar": {
+          "id": "componentes-inline-message--sem-fechar",
+          "name": "Sem Fechar",
+          "snippet": "const SemFechar = () => (\n  <InlineMessage tone=\"helper\">\n    Horário compartilhado com outro profissional.\n  </InlineMessage>\n);",
+          "template": [
+            "const SemFechar = () => (\n  <InlineMessage",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"helper\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Horário compartilhado com outro profissional.",
+              "space": "\n    "
+            },
+            "\n  </InlineMessage>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

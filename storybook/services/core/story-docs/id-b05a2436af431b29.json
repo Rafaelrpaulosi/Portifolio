@@ -1,0 +1,37 @@
+{
+  "components": {
+    "componentes-menu-de-ações": {
+      "id": "componentes-menu-de-ações",
+      "name": "ActionsMenu",
+      "path": "./src/components/ActionsMenu.stories.tsx",
+      "import": "import { ActionsMenu } from 'emed-design-system';",
+      "stories": {
+        "componentes-menu-de-ações--profissional-de-saude": {
+          "id": "componentes-menu-de-ações--profissional-de-saude",
+          "name": "Profissional De Saude",
+          "snippet": "const ProfissionalDeSaude = () => {\n  const [dark, setDark] = useState(false); const [cert, setCert] = useState(false);\n  return <Box><ActionsMenu darkMode={dark} savePassword={cert} onSavePasswordChange={setCert} onDarkModeChange={(d) => { setDark(d); document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light'); }} /></Box>;\n};",
+          "template": [
+            "const ProfissionalDeSaude = () => {\n  const [dark, setDark] = useState(false); const [cert, setCert] = useState(false);\n  return <Box><ActionsMenu darkMode={dark} savePassword={cert} onSavePasswordChange={setCert} onDarkModeChange={(d) => { setDark(d); document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light'); }} /></Box>;\n};"
+          ]
+        },
+        "componentes-menu-de-ações--mobile": {
+          "id": "componentes-menu-de-ações--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => <Box h={680}><ActionsMenu includeShortcuts /></Box>;",
+          "template": [
+            "const Mobile = () => <Box h={680}><ActionsMenu includeShortcuts /></Box>;"
+          ]
+        },
+        "componentes-menu-de-ações--portal-do-paciente": {
+          "id": "componentes-menu-de-ações--portal-do-paciente",
+          "name": "Portal Do Paciente",
+          "snippet": "const PortalDoPaciente = () => <Box h={300}><ActionsMenu profile=\"client-portal\" /></Box>;",
+          "template": [
+            "const PortalDoPaciente = () => <Box h={300}><ActionsMenu profile=\"client-portal\" /></Box>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

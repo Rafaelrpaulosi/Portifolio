@@ -1,0 +1,29 @@
+{
+  "components": {
+    "componentes-assistente-de-cadastro": {
+      "id": "componentes-assistente-de-cadastro",
+      "name": "Stepper",
+      "path": "./src/components/Stepper.stories.tsx",
+      "import": "import { Stepper, TextField } from 'emed-design-system';",
+      "stories": {
+        "componentes-assistente-de-cadastro--cadastro": {
+          "id": "componentes-assistente-de-cadastro--cadastro",
+          "name": "Cadastro",
+          "snippet": "const Cadastro = () => {\n  return (\n    <Stepper layout=\"side\"\n      steps={[\n        { title: 'Identificação do paciente', validate: () => ((document.getElementById('carteirinha') as HTMLInputElement | null)?.value ? null : 'O número da carteirinha é obrigatório'),\n          content: <div style={{ display: 'grid', gap: 12 }}><TextField id=\"carteirinha\" label=\"Número da carteirinha\" required placeholder=\"0 0000 000000000000 0\" /><TextField label=\"CPF\" placeholder=\"000.000.000-00\" /></div> },\n        { title: 'Consultório e profissional', content: <TextField label=\"Profissional\" placeholder=\"Selecionar\" /> },\n        { title: 'Agendamento', content: <TextField label=\"Data\" placeholder=\"11/01/2020\" /> },\n        { title: 'Confirmação do agendamento', content: <p>Confira os dados e conclua o cadastro.</p> },\n      ]}\n    />\n  );\n};",
+          "template": [
+            "const Cadastro = () => {\n  return (\n    <Stepper layout=\"side\"\n      steps={[\n        { title: 'Identificação do paciente', validate: () => ((document.getElementById('carteirinha') as HTMLInputElement | null)?.value ? null : 'O número da carteirinha é obrigatório'),\n          content: <div style={{ display: 'grid', gap: 12 }}><TextField id=\"carteirinha\" label=\"Número da carteirinha\" required placeholder=\"0 0000 000000000000 0\" /><TextField label=\"CPF\" placeholder=\"000.000.000-00\" /></div> },\n        { title: 'Consultório e profissional', content: <TextField label=\"Profissional\" placeholder=\"Selecionar\" /> },\n        { title: 'Agendamento', content: <TextField label=\"Data\" placeholder=\"11/01/2020\" /> },\n        { title: 'Confirmação do agendamento', content: <p>Confira os dados e conclua o cadastro.</p> },\n      ]}\n    />\n  );\n};"
+          ]
+        },
+        "componentes-assistente-de-cadastro--cadastro-mobile": {
+          "id": "componentes-assistente-de-cadastro--cadastro-mobile",
+          "name": "Cadastro Mobile",
+          "snippet": "const CadastroMobile = () => (\n  <Stepper layout=\"accordion\" steps={[\n    { title: 'Identificação do paciente', content: <TextField label=\"Número da carteirinha\" placeholder=\"0 0000 000000000000 0\" /> },\n    { title: 'Profissionais', content: <TextField label=\"Profissional\" placeholder=\"Selecionar\" /> },\n    { title: 'Salas', content: <TextField label=\"Sala\" placeholder=\"Selecionar\" /> },\n  ]} />\n);",
+          "template": [
+            "const CadastroMobile = () => (\n  <Stepper layout=\"accordion\" steps={[\n    { title: 'Identificação do paciente', content: <TextField label=\"Número da carteirinha\" placeholder=\"0 0000 000000000000 0\" /> },\n    { title: 'Profissionais', content: <TextField label=\"Profissional\" placeholder=\"Selecionar\" /> },\n    { title: 'Salas', content: <TextField label=\"Sala\" placeholder=\"Selecionar\" /> },\n  ]} />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

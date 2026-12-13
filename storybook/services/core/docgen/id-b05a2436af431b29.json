@@ -1,0 +1,281 @@
+{
+  "components": {
+    "componentes-menu-de-ações": {
+      "id": "componentes-menu-de-ações",
+      "path": "./src/components/ActionsMenu.stories.tsx",
+      "name": "ActionsMenu",
+      "description": "Menu de ações do cabeçalho principal, aberto pelo botão redondo \"•••\" (Ações do cabeçalho principal, no DS). O hover vale para ícone + texto, não só o ícone.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ActionsMenu",
+        "exportName": "ActionsMenu",
+        "filePath": "src/components/ActionsMenu.tsx",
+        "props": {
+          "profile": {
+            "name": "profile",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"health-professional\" | \"client-portal\"",
+              "value": [
+                {
+                  "value": "\"health-professional\""
+                },
+                {
+                  "value": "\"client-portal\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'health-professional'"
+            },
+            "parent": {
+              "name": "ActionsMenuProps",
+              "fileName": "src/components/ActionsMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ActionsMenuProps",
+                "fileName": "src/components/ActionsMenu.tsx"
+              }
+            ]
+          },
+          "includeShortcuts": {
+            "name": "includeShortcuts",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mobile: inclui Notificações e Chat / Mensagens, que no desktop são botões redondos próprios.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ActionsMenuProps",
+              "fileName": "src/components/ActionsMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ActionsMenuProps",
+                "fileName": "src/components/ActionsMenu.tsx"
+              }
+            ]
+          },
+          "darkMode": {
+            "name": "darkMode",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ActionsMenuProps",
+              "fileName": "src/components/ActionsMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ActionsMenuProps",
+                "fileName": "src/components/ActionsMenu.tsx"
+              }
+            ]
+          },
+          "onDarkModeChange": {
+            "name": "onDarkModeChange",
+            "required": false,
+            "type": {
+              "name": "(dark: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActionsMenuProps",
+              "fileName": "src/components/ActionsMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ActionsMenuProps",
+                "fileName": "src/components/ActionsMenu.tsx"
+              }
+            ]
+          },
+          "savePassword": {
+            "name": "savePassword",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ActionsMenuProps",
+              "fileName": "src/components/ActionsMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ActionsMenuProps",
+                "fileName": "src/components/ActionsMenu.tsx"
+              }
+            ]
+          },
+          "onSavePasswordChange": {
+            "name": "onSavePasswordChange",
+            "required": false,
+            "type": {
+              "name": "(on: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActionsMenuProps",
+              "fileName": "src/components/ActionsMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ActionsMenuProps",
+                "fileName": "src/components/ActionsMenu.tsx"
+              }
+            ]
+          },
+          "onAction": {
+            "name": "onAction",
+            "required": false,
+            "type": {
+              "name": "(action: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActionsMenuProps",
+              "fileName": "src/components/ActionsMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ActionsMenuProps",
+                "fileName": "src/components/ActionsMenu.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "profile": {
+          "name": "profile",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"health-professional\" | \"client-portal\"",
+            "name": "enum",
+            "value": [
+              "health-professional",
+              "client-portal"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"health-professional\" | \"client-portal\""
+            },
+            "defaultValue": {
+              "summary": "'health-professional'"
+            }
+          }
+        },
+        "includeShortcuts": {
+          "name": "includeShortcuts",
+          "description": "Mobile: inclui Notificações e Chat / Mensagens, que no desktop são botões redondos próprios.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "darkMode": {
+          "name": "darkMode",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onDarkModeChange": {
+          "name": "onDarkModeChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(dark: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(dark: boolean) => void"
+            }
+          }
+        },
+        "savePassword": {
+          "name": "savePassword",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onSavePasswordChange": {
+          "name": "onSavePasswordChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(on: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(on: boolean) => void"
+            }
+          }
+        },
+        "onAction": {
+          "name": "onAction",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(action: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(action: string) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

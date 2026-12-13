@@ -1,0 +1,620 @@
+{
+  "components": {
+    "componentes-cartão-da-agenda": {
+      "id": "componentes-cartão-da-agenda",
+      "name": "AppointmentCard",
+      "path": "./src/components/AppointmentCard.stories.tsx",
+      "import": "import { AppointmentCard } from 'emed-design-system';",
+      "stories": {
+        "componentes-cartão-da-agenda--agendado": {
+          "id": "componentes-cartão-da-agenda--agendado",
+          "name": "Agendado",
+          "snippet": "const Agendado = () => (\n  <AppointmentCard\n    time=\"08:00\"\n    patient=\"Dérick Cabral Castanheira\"\n    plan=\"Unimed\"\n    tags={['Retorno', 'Teleconsulta']}\n    onView={() => {}}\n  />\n);",
+          "template": [
+            "const Agendado = () => (\n  <AppointmentCard",
+            {
+              "kind": "attr",
+              "arg": "time",
+              "text": "\n    time=\"08:00\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "patient",
+              "text": "\n    patient=\"Dérick Cabral Castanheira\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "plan",
+              "text": "\n    plan=\"Unimed\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "tags",
+              "text": "\n    tags={['Retorno', 'Teleconsulta']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onView",
+              "text": "\n    onView={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "time",
+                "patient",
+                "plan",
+                "tags",
+                "onView"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "componentes-cartão-da-agenda--presente": {
+          "id": "componentes-cartão-da-agenda--presente",
+          "name": "Presente",
+          "snippet": "const Presente = () => (\n  <AppointmentCard\n    time=\"07:50\"\n    patient=\"Dérick Cabral Castanheira\"\n    plan=\"Unimed\"\n    tags={['Retorno', 'Teleconsulta']}\n    onView={() => {}}\n    type=\"present\"\n  />\n);",
+          "template": [
+            "const Presente = () => (\n  <AppointmentCard",
+            {
+              "kind": "attr",
+              "arg": "time",
+              "text": "\n    time=\"07:50\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "patient",
+              "text": "\n    patient=\"Dérick Cabral Castanheira\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "plan",
+              "text": "\n    plan=\"Unimed\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "tags",
+              "text": "\n    tags={['Retorno', 'Teleconsulta']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onView",
+              "text": "\n    onView={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n    type=\"present\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "time",
+                "patient",
+                "plan",
+                "tags",
+                "onView",
+                "type"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "componentes-cartão-da-agenda--cancelado": {
+          "id": "componentes-cartão-da-agenda--cancelado",
+          "name": "Cancelado",
+          "snippet": "const Cancelado = () => (\n  <AppointmentCard\n    time=\"08:00\"\n    patient=\"Dérick Cabral Castanheira\"\n    plan=\"Unimed\"\n    tags={['Retorno', 'Teleconsulta']}\n    onView={() => {}}\n    type=\"canceled\"\n  />\n);",
+          "template": [
+            "const Cancelado = () => (\n  <AppointmentCard",
+            {
+              "kind": "attr",
+              "arg": "time",
+              "text": "\n    time=\"08:00\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "patient",
+              "text": "\n    patient=\"Dérick Cabral Castanheira\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "plan",
+              "text": "\n    plan=\"Unimed\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "tags",
+              "text": "\n    tags={['Retorno', 'Teleconsulta']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onView",
+              "text": "\n    onView={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n    type=\"canceled\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "time",
+                "patient",
+                "plan",
+                "tags",
+                "onView",
+                "type"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "componentes-cartão-da-agenda--negado-operadora": {
+          "id": "componentes-cartão-da-agenda--negado-operadora",
+          "name": "Negado Operadora",
+          "snippet": "const NegadoOperadora = () => (\n  <AppointmentCard\n    time=\"08:00\"\n    patient=\"Dérick Cabral Castanheira\"\n    plan=\"Unimed\"\n    tags={['Retorno', 'Teleconsulta']}\n    onView={() => {}}\n    type=\"error\"\n    observation=\"Paciente elegível: não, em 12/12/2026\"\n  />\n);",
+          "template": [
+            "const NegadoOperadora = () => (\n  <AppointmentCard",
+            {
+              "kind": "attr",
+              "arg": "time",
+              "text": "\n    time=\"08:00\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "patient",
+              "text": "\n    patient=\"Dérick Cabral Castanheira\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "plan",
+              "text": "\n    plan=\"Unimed\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "tags",
+              "text": "\n    tags={['Retorno', 'Teleconsulta']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onView",
+              "text": "\n    onView={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n    type=\"error\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "observation",
+              "text": "\n    observation=\"Paciente elegível: não, em 12/12/2026\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "time",
+                "patient",
+                "plan",
+                "tags",
+                "onView",
+                "type",
+                "observation"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "componentes-cartão-da-agenda--livre": {
+          "id": "componentes-cartão-da-agenda--livre",
+          "name": "Livre",
+          "snippet": "const Livre = () => (\n  <AppointmentCard\n    time=\"08:45\"\n    patient=\"Dérick Cabral Castanheira\"\n    plan=\"Unimed\"\n    tags={[]}\n    onView={() => {}}\n    type=\"empty\"\n  />\n);",
+          "template": [
+            "const Livre = () => (\n  <AppointmentCard",
+            {
+              "kind": "attr",
+              "arg": "time",
+              "text": "\n    time=\"08:45\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "patient",
+              "text": "\n    patient=\"Dérick Cabral Castanheira\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "plan",
+              "text": "\n    plan=\"Unimed\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "tags",
+              "text": "\n    tags={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onView",
+              "text": "\n    onView={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n    type=\"empty\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "time",
+                "patient",
+                "plan",
+                "tags",
+                "onView",
+                "type"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "componentes-cartão-da-agenda--bloqueado": {
+          "id": "componentes-cartão-da-agenda--bloqueado",
+          "name": "Bloqueado",
+          "snippet": "const Bloqueado = () => (\n  <AppointmentCard\n    time=\"08:00\"\n    patient=\"Dérick Cabral Castanheira\"\n    plan=\"Unimed\"\n    tags={[]}\n    onView={() => {}}\n    type=\"locked\"\n    reason=\"Reunião da equipe\"\n  />\n);",
+          "template": [
+            "const Bloqueado = () => (\n  <AppointmentCard",
+            {
+              "kind": "attr",
+              "arg": "time",
+              "text": "\n    time=\"08:00\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "patient",
+              "text": "\n    patient=\"Dérick Cabral Castanheira\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "plan",
+              "text": "\n    plan=\"Unimed\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "tags",
+              "text": "\n    tags={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onView",
+              "text": "\n    onView={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n    type=\"locked\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "reason",
+              "text": "\n    reason=\"Reunião da equipe\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "time",
+                "patient",
+                "plan",
+                "tags",
+                "onView",
+                "type",
+                "reason"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "componentes-cartão-da-agenda--informativo": {
+          "id": "componentes-cartão-da-agenda--informativo",
+          "name": "Informativo",
+          "snippet": "const Informativo = () => (\n  <AppointmentCard\n    time=\"09:30\"\n    patient=\"Dérick Cabral Castanheira\"\n    plan=\"Unimed\"\n    tags={['Retorno', 'Teleconsulta']}\n    onView={() => {}}\n    type=\"informative\"\n  />\n);",
+          "template": [
+            "const Informativo = () => (\n  <AppointmentCard",
+            {
+              "kind": "attr",
+              "arg": "time",
+              "text": "\n    time=\"09:30\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "patient",
+              "text": "\n    patient=\"Dérick Cabral Castanheira\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "plan",
+              "text": "\n    plan=\"Unimed\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "tags",
+              "text": "\n    tags={['Retorno', 'Teleconsulta']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onView",
+              "text": "\n    onView={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n    type=\"informative\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "time",
+                "patient",
+                "plan",
+                "tags",
+                "onView",
+                "type"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "componentes-cartão-da-agenda--novo-horario": {
+          "id": "componentes-cartão-da-agenda--novo-horario",
+          "name": "Novo Horario",
+          "snippet": "const NovoHorario = () => (\n  <AppointmentCard\n    time=\"10:15\"\n    patient=\"Dérick Cabral Castanheira\"\n    plan=\"Unimed\"\n    tags={['Retorno', 'Teleconsulta']}\n    onView={() => {}}\n    type=\"new-slot\"\n  />\n);",
+          "template": [
+            "const NovoHorario = () => (\n  <AppointmentCard",
+            {
+              "kind": "attr",
+              "arg": "time",
+              "text": "\n    time=\"10:15\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "patient",
+              "text": "\n    patient=\"Dérick Cabral Castanheira\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "plan",
+              "text": "\n    plan=\"Unimed\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "tags",
+              "text": "\n    tags={['Retorno', 'Teleconsulta']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onView",
+              "text": "\n    onView={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n    type=\"new-slot\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "time",
+                "patient",
+                "plan",
+                "tags",
+                "onView",
+                "type"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "componentes-cartão-da-agenda--com-observacao": {
+          "id": "componentes-cartão-da-agenda--com-observacao",
+          "name": "Com Observacao",
+          "snippet": "const ComObservacao = () => (\n  <AppointmentCard\n    time=\"08:00\"\n    patient=\"Dérick Cabral Castanheira\"\n    plan=\"Unimed\"\n    tags={['Retorno', 'Teleconsulta']}\n    onView={() => {}}\n    observation=\"O paciente possui mobilidade reduzida e precisa de outra sala para atendimento.\"\n  />\n);",
+          "template": [
+            "const ComObservacao = () => (\n  <AppointmentCard",
+            {
+              "kind": "attr",
+              "arg": "time",
+              "text": "\n    time=\"08:00\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "patient",
+              "text": "\n    patient=\"Dérick Cabral Castanheira\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "plan",
+              "text": "\n    plan=\"Unimed\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "tags",
+              "text": "\n    tags={['Retorno', 'Teleconsulta']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onView",
+              "text": "\n    onView={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "observation",
+              "text": "\n    observation=\"O paciente possui mobilidade reduzida e precisa de outra sala para atendimento.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "time",
+                "patient",
+                "plan",
+                "tags",
+                "onView",
+                "observation"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "componentes-cartão-da-agenda--selecionado": {
+          "id": "componentes-cartão-da-agenda--selecionado",
+          "name": "Selecionado",
+          "snippet": "const Selecionado = () => (\n  <AppointmentCard\n    time=\"08:00\"\n    patient=\"Dérick Cabral Castanheira\"\n    plan=\"Unimed\"\n    tags={['Retorno', 'Teleconsulta']}\n    onView={() => {}}\n    selected\n  />\n);",
+          "template": [
+            "const Selecionado = () => (\n  <AppointmentCard",
+            {
+              "kind": "attr",
+              "arg": "time",
+              "text": "\n    time=\"08:00\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "patient",
+              "text": "\n    patient=\"Dérick Cabral Castanheira\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "plan",
+              "text": "\n    plan=\"Unimed\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "tags",
+              "text": "\n    tags={['Retorno', 'Teleconsulta']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onView",
+              "text": "\n    onView={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "selected",
+              "text": "\n    selected",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "time",
+                "patient",
+                "plan",
+                "tags",
+                "onView",
+                "selected"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

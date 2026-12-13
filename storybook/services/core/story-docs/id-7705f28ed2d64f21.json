@@ -1,0 +1,145 @@
+{
+  "components": {
+    "componentes-cabeçalho-de-página": {
+      "id": "componentes-cabeçalho-de-página",
+      "name": "PageHeader",
+      "path": "./src/components/PageHeader.stories.tsx",
+      "import": "import { Button, PageHeader, PatientHeader } from 'emed-design-system';",
+      "stories": {
+        "componentes-cabeçalho-de-página--com-breadcrumb": {
+          "id": "componentes-cabeçalho-de-página--com-breadcrumb",
+          "name": "Com Breadcrumb",
+          "snippet": "const ComBreadcrumb = () => (\n  <PageHeader\n    title=\"Novo usuário\"\n    subtitle=\"Gerencie os cadastros do sistema eMed\"\n    breadcrumb={[{ label: 'Início', href: '#' }, { label: 'Cadastros', href: '#' }, { label: 'Novo usuário' }]}\n  />\n);",
+          "template": [
+            "const ComBreadcrumb = () => (\n  <PageHeader",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Novo usuário\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "subtitle",
+              "text": "\n    subtitle=\"Gerencie os cadastros do sistema eMed\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "breadcrumb",
+              "text": "\n    breadcrumb={[{ label: 'Início', href: '#' }, { label: 'Cadastros', href: '#' }, { label: 'Novo usuário' }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "subtitle",
+                "breadcrumb"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "componentes-cabeçalho-de-página--com-voltar": {
+          "id": "componentes-cabeçalho-de-página--com-voltar",
+          "name": "Com Voltar",
+          "snippet": "const ComVoltar = () => (\n  <PageHeader\n    title=\"Pendências de auditoria\"\n    subtitle=\"Lista de mensagens enviadas para a auditoria\"\n    onBack={() => {}}\n    background=\"gray\"\n  />\n);",
+          "template": [
+            "const ComVoltar = () => (\n  <PageHeader",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Pendências de auditoria\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "subtitle",
+              "text": "\n    subtitle=\"Lista de mensagens enviadas para a auditoria\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onBack",
+              "text": "\n    onBack={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "background",
+              "text": "\n    background=\"gray\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "subtitle",
+                "onBack",
+                "background"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "componentes-cabeçalho-de-página--sem-primeira-linha": {
+          "id": "componentes-cabeçalho-de-página--sem-primeira-linha",
+          "name": "Sem Primeira Linha",
+          "snippet": "const SemPrimeiraLinha = () => (\n  <PageHeader\n    title=\"Cadastros\"\n    subtitle=\"O que vamos cadastrar hoje?\"\n    actions={<Button>Novo cadastro</Button>}\n  />\n);",
+          "template": [
+            "const SemPrimeiraLinha = () => (\n  <PageHeader",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Cadastros\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "subtitle",
+              "text": "\n    subtitle=\"O que vamos cadastrar hoje?\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={<Button>Novo cadastro</Button>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "subtitle",
+                "actions"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "componentes-cabeçalho-de-página--prontuario": {
+          "id": "componentes-cabeçalho-de-página--prontuario",
+          "name": "Prontuario",
+          "snippet": "const Prontuario = () => <PatientHeader name=\"Francisca Carolina Almeida\" age=\"38 anos, 10 meses e 24 dias\" sex=\"Feminino\" document=\"000-000-000.00\" plan=\"Unimed\" hasRes problems={['A32', 'J22', 'A77']} moreProblems={8} elapsed=\"25:01\" onPause={() => {}} onFinish={() => {}} onBackToAgenda={() => {}} />;",
+          "template": [
+            "const Prontuario = () => <PatientHeader name=\"Francisca Carolina Almeida\" age=\"38 anos, 10 meses e 24 dias\" sex=\"Feminino\" document=\"000-000-000.00\" plan=\"Unimed\" hasRes problems={['A32', 'J22', 'A77']} moreProblems={8} elapsed=\"25:01\" onPause={() => {}} onFinish={() => {}} onBackToAgenda={() => {}} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

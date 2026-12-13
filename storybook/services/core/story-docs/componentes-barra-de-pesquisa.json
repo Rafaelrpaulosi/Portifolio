@@ -1,0 +1,29 @@
+{
+  "components": {
+    "componentes-barra-de-pesquisa": {
+      "id": "componentes-barra-de-pesquisa",
+      "name": "SearchBar",
+      "path": "./src/components/SearchBar.stories.tsx",
+      "import": "import { SearchBar } from 'emed-design-system';",
+      "stories": {
+        "componentes-barra-de-pesquisa--padrao": {
+          "id": "componentes-barra-de-pesquisa--padrao",
+          "name": "Padrao",
+          "snippet": "const Padrao = () => { const [v, set] = useState(''); return <SearchBar label=\"Pesquisar paciente\" value={v} onChange={(e) => set(e.target.value)} onClear={() => set('')} />; };",
+          "template": [
+            "const Padrao = () => { const [v, set] = useState(''); return <SearchBar label=\"Pesquisar paciente\" value={v} onChange={(e) => set(e.target.value)} onClear={() => set('')} />; };"
+          ]
+        },
+        "componentes-barra-de-pesquisa--estados": {
+          "id": "componentes-barra-de-pesquisa--estados",
+          "name": "Estados",
+          "snippet": "const Estados = () => (\n  <div style={{ display: 'grid', gap: 16 }}>\n    <SearchBar label=\"Vazio\" value=\"\" onChange={() => {}} />\n    <SearchBar label=\"Preenchido\" value=\"Maria\" onChange={() => {}} onClear={() => {}} />\n    <SearchBar label=\"Desabilitado\" value=\"\" disabled onChange={() => {}} />\n  </div>\n);",
+          "template": [
+            "const Estados = () => (\n  <div style={{ display: 'grid', gap: 16 }}>\n    <SearchBar label=\"Vazio\" value=\"\" onChange={() => {}} />\n    <SearchBar label=\"Preenchido\" value=\"Maria\" onChange={() => {}} onClear={() => {}} />\n    <SearchBar label=\"Desabilitado\" value=\"\" disabled onChange={() => {}} />\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

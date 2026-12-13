@@ -1,0 +1,129 @@
+{
+  "components": {
+    "componentes-inline-message": {
+      "id": "componentes-inline-message",
+      "path": "./src/components/InlineMessage.stories.tsx",
+      "name": "InlineMessage",
+      "description": "Inline Message do DS: faixa de uma linha dentro da página, com ícone e botão de fechar. Erro usa role=\"alert\"; os demais, role=\"status\".",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "InlineMessage",
+        "exportName": "InlineMessage",
+        "filePath": "src/components/InlineMessage.tsx",
+        "props": {
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"warning\" | \"helper\" | \"success\"",
+              "value": [
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"helper\""
+                },
+                {
+                  "value": "\"success\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'helper'"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/InlineMessage.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/InlineMessage.tsx"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/InlineMessage.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "tone": {
+          "name": "tone",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"warning\" | \"helper\" | \"success\"",
+            "name": "enum",
+            "value": [
+              "warning",
+              "helper",
+              "success"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"warning\" | \"helper\" | \"success\""
+            },
+            "defaultValue": {
+              "summary": "'helper'"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

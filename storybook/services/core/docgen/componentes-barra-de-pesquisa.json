@@ -1,0 +1,117 @@
+{
+  "components": {
+    "componentes-barra-de-pesquisa": {
+      "id": "componentes-barra-de-pesquisa",
+      "path": "./src/components/SearchBar.stories.tsx",
+      "name": "SearchBar",
+      "description": "Search Bar do DS (320 x 40, pílula): Default, Active (foco), Filling/Filled (com X para limpar) e Disabled, mais Night mode.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SearchBar",
+        "exportName": "SearchBar",
+        "filePath": "src/components/SearchBar.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SearchBarProps",
+              "fileName": "src/components/SearchBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchBarProps",
+                "fileName": "src/components/SearchBar.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome acessível do campo, já que ele não tem rótulo visível. Ex.: \"Pesquisar paciente\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "SearchBarProps",
+              "fileName": "src/components/SearchBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchBarProps",
+                "fileName": "src/components/SearchBar.tsx"
+              }
+            ]
+          },
+          "onClear": {
+            "name": "onClear",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SearchBarProps",
+              "fileName": "src/components/SearchBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchBarProps",
+                "fileName": "src/components/SearchBar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nome acessível do campo, já que ele não tem rótulo visível. Ex.: \"Pesquisar paciente\".",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onClear": {
+          "name": "onClear",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

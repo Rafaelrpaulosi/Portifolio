@@ -1,0 +1,85 @@
+{
+  "components": {
+    "componentes-item-de-menu": {
+      "id": "componentes-item-de-menu",
+      "name": "MenuItem",
+      "path": "./src/components/MenuItem.stories.tsx",
+      "import": "import { MenuItem } from 'emed-design-system';",
+      "stories": {
+        "componentes-item-de-menu--estados": {
+          "id": "componentes-item-de-menu--estados",
+          "name": "Estados",
+          "snippet": "const Estados = () => (\n  <div style={{ display: 'grid', gridTemplateColumns: '120px repeat(2, 1fr)', gap: '16px 32px', alignItems: 'center', padding: 24, background: 'var(--emed-color-surface-default)', color: 'var(--emed-color-text-default)', fontFamily: 'var(--emed-font-family-base), sans-serif', fontSize: 12 }}>\n    <span /><strong>Sem submenu (Tree = No)</strong><strong>Com submenu (Tree = Yes)</strong>\n    {states.map((s) => (\n      <>\n        <span key={s.label}>{s.label}</span>\n        <div><MenuItem {...s.props}>Menu Item</MenuItem></div>\n        <div><MenuItem tree {...s.props}>Menu Item</MenuItem></div>\n      </>\n    ))}\n  </div>\n);",
+          "template": [
+            "const Estados = () => (\n  <div style={{ display: 'grid', gridTemplateColumns: '120px repeat(2, 1fr)', gap: '16px 32px', alignItems: 'center', padding: 24, background: 'var(--emed-color-surface-default)', color: 'var(--emed-color-text-default)', fontFamily: 'var(--emed-font-family-base), sans-serif', fontSize: 12 }}>\n    <span /><strong>Sem submenu (Tree = No)</strong><strong>Com submenu (Tree = Yes)</strong>\n    {states.map((s) => (\n      <>\n        <span key={s.label}>{s.label}</span>\n        <div><MenuItem {...s.props}>Menu Item</MenuItem></div>\n        <div><MenuItem tree {...s.props}>Menu Item</MenuItem></div>\n      </>\n    ))}\n  </div>\n);"
+          ]
+        },
+        "componentes-item-de-menu--padrao": {
+          "id": "componentes-item-de-menu--padrao",
+          "name": "Padrao",
+          "snippet": "const Padrao = () => <MenuItem tree>Agenda</MenuItem>;",
+          "template": [
+            "const Padrao = () => <MenuItem",
+            {
+              "kind": "attr",
+              "arg": "tree",
+              "text": " tree",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tree",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Agenda"
+            },
+            "</MenuItem>;"
+          ]
+        },
+        "componentes-item-de-menu--ativo": {
+          "id": "componentes-item-de-menu--ativo",
+          "name": "Ativo",
+          "snippet": "const Ativo = () => <MenuItem active>Agenda</MenuItem>;",
+          "template": [
+            "const Ativo = () => <MenuItem",
+            {
+              "kind": "attr",
+              "arg": "active",
+              "text": " active",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "active",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Agenda"
+            },
+            "</MenuItem>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

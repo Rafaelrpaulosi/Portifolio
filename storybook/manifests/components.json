@@ -1,0 +1,225 @@
+{
+  "v": 1,
+  "components": {
+    "componentes-menu-de-ações": {
+      "id": "componentes-menu-de-ações",
+      "name": "ActionsMenu",
+      "description": "Menu de ações do cabeçalho principal, aberto pelo botão redondo \"•••\" (Ações do cabeçalho principal, no DS). O hover vale para ícone + texto, não só o ícone.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-b05a2436af431b29.json#/components/componentes-menu-de-ações"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-b05a2436af431b29.json#/components/componentes-menu-de-ações"
+      }
+    },
+    "componentes-cartão-da-agenda": {
+      "id": "componentes-cartão-da-agenda",
+      "name": "AppointmentCard",
+      "description": "Cartão da agenda: um horário, com o tipo (estado do paciente ou do horário) e as características do agendamento.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-a5c6d1081eaa5151.json#/components/componentes-cartão-da-agenda"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-a5c6d1081eaa5151.json#/components/componentes-cartão-da-agenda"
+      }
+    },
+    "componentes-avatar": {
+      "id": "componentes-avatar",
+      "name": "AvatarMenu",
+      "description": "Avatar do cabeçalho principal. Abre um diálogo para escolher o consultório ou o profissional. As ações gerais (senha, modo escuro, sair) ficam no ActionsMenu.",
+      "docgen": {
+        "$ref": "../services/core/docgen/componentes-avatar.json#/components/componentes-avatar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/componentes-avatar.json#/components/componentes-avatar"
+      }
+    },
+    "componentes-badge": {
+      "id": "componentes-badge",
+      "name": "Badge",
+      "description": "Badge do DS: selo de contagem ou ponto. Tamanhos 8 (ponto), 16/24 (regular) e 24 (large, até 2 dígitos).",
+      "docgen": {
+        "$ref": "../services/core/docgen/componentes-badge.json#/components/componentes-badge"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/componentes-badge.json#/components/componentes-badge"
+      }
+    },
+    "componentes-botão": {
+      "id": "componentes-botão",
+      "name": "Button",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-40ec18fa0dbe4885.json#/components/componentes-botão"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-40ec18fa0dbe4885.json#/components/componentes-botão"
+      }
+    },
+    "componentes-checkbox": {
+      "id": "componentes-checkbox",
+      "name": "Checkbox",
+      "description": "Checkbox Cell do DS (16 px): múltiplas escolhas. Estados: Default, Focus, Select, Select/Focus, Indeterminate, Disabled, e Night mode. Usa o input nativo.",
+      "docgen": {
+        "$ref": "../services/core/docgen/componentes-checkbox.json#/components/componentes-checkbox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/componentes-checkbox.json#/components/componentes-checkbox"
+      }
+    },
+    "componentes-dropdown": {
+      "id": "componentes-dropdown",
+      "name": "Dropdown",
+      "description": "Dropdown do DS: campo de escolha de uma opção. Usa o select nativo, então teclado, leitor de tela e lista no celular funcionam sem código extra. Estados: Default, Hover, Active (foco), Filled, Disabled e Error.",
+      "docgen": {
+        "$ref": "../services/core/docgen/componentes-dropdown.json#/components/componentes-dropdown"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/componentes-dropdown.json#/components/componentes-dropdown"
+      }
+    },
+    "componentes-botão-de-ícone": {
+      "id": "componentes-botão-de-ícone",
+      "name": "IconButton",
+      "description": "Icon Button do DS. Tipos: Tonal (verde claro), Grayscale (cinza) e Ghost (só o ícone). Tamanhos: Small 32, Regular 40 e Large 56. Estados: Default, Hover, Focus, Disabled, Alerta (Ghost) e Night mode.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-72586c335168098a.json#/components/componentes-botão-de-ícone"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-72586c335168098a.json#/components/componentes-botão-de-ícone"
+      }
+    },
+    "componentes-inline-message": {
+      "id": "componentes-inline-message",
+      "name": "InlineMessage",
+      "description": "Inline Message do DS: faixa de uma linha dentro da página, com ícone e botão de fechar. Erro usa role=\"alert\"; os demais, role=\"status\".",
+      "docgen": {
+        "$ref": "../services/core/docgen/componentes-inline-message.json#/components/componentes-inline-message"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/componentes-inline-message.json#/components/componentes-inline-message"
+      }
+    },
+    "componentes-item-de-menu": {
+      "id": "componentes-item-de-menu",
+      "name": "MenuItem",
+      "description": "Menu-Item do DS (cabeçalho principal): 6 estados (Default, Hover, Focus, Active, Active/Hover, Active/Focus), com e sem seta e ícone, claro e Night mode.",
+      "docgen": {
+        "$ref": "../services/core/docgen/componentes-item-de-menu.json#/components/componentes-item-de-menu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/componentes-item-de-menu.json#/components/componentes-item-de-menu"
+      }
+    },
+    "componentes-cabeçalho-de-página": {
+      "id": "componentes-cabeçalho-de-página",
+      "name": "PageHeader",
+      "description": "Cabeçalho de página do DS (Header): primeira linha (breadcrumb, voltar ou nenhuma), título e texto de apoio.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-7705f28ed2d64f21.json#/components/componentes-cabeçalho-de-página"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-7705f28ed2d64f21.json#/components/componentes-cabeçalho-de-página"
+      }
+    },
+    "componentes-radio": {
+      "id": "componentes-radio",
+      "name": "Radio",
+      "description": "Radio Button do DS (16 px): escolha única entre várias opções. Estados: Rest, Hover, Active, Active Hover, Disabled, e Night mode. Usa o input nativo, então teclado e leitor de tela funcionam sem código extra.",
+      "docgen": {
+        "$ref": "../services/core/docgen/componentes-radio.json#/components/componentes-radio"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/componentes-radio.json#/components/componentes-radio"
+      }
+    },
+    "componentes-abas-com-rolagem": {
+      "id": "componentes-abas-com-rolagem",
+      "name": "ScrollTabs",
+      "description": "Abas do DS (Tab) com rolagem horizontal: a aba ativa sempre fica visível, com setas de teclado.",
+      "docgen": {
+        "$ref": "../services/core/docgen/componentes-abas-com-rolagem.json#/components/componentes-abas-com-rolagem"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/componentes-abas-com-rolagem.json#/components/componentes-abas-com-rolagem"
+      }
+    },
+    "componentes-barra-de-pesquisa": {
+      "id": "componentes-barra-de-pesquisa",
+      "name": "SearchBar",
+      "description": "Search Bar do DS (320 x 40, pílula): Default, Active (foco), Filling/Filled (com X para limpar) e Disabled, mais Night mode.",
+      "docgen": {
+        "$ref": "../services/core/docgen/componentes-barra-de-pesquisa.json#/components/componentes-barra-de-pesquisa"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/componentes-barra-de-pesquisa.json#/components/componentes-barra-de-pesquisa"
+      }
+    },
+    "componentes-assistente-de-cadastro": {
+      "id": "componentes-assistente-de-cadastro",
+      "name": "Stepper",
+      "description": "Assistente de cadastro do DS: etapas em Stepper Cell, com os estados Default, Concluído e Erro.",
+      "docgen": {
+        "$ref": "../services/core/docgen/componentes-assistente-de-cadastro.json#/components/componentes-assistente-de-cadastro"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/componentes-assistente-de-cadastro.json#/components/componentes-assistente-de-cadastro"
+      }
+    },
+    "componentes-switch": {
+      "id": "componentes-switch",
+      "name": "Switch",
+      "description": "Switch (on/off com efeito instantâneo). Estados do DS: Rest, Hover, Focus, Active, Active Hover, Active Focus, Disabled, e Night mode.",
+      "docgen": {
+        "$ref": "../services/core/docgen/componentes-switch.json#/components/componentes-switch"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/componentes-switch.json#/components/componentes-switch"
+      }
+    },
+    "componentes-tag-e-chip": {
+      "id": "componentes-tag-e-chip",
+      "name": "Tagechip",
+      "description": "Tag: informa um estado. Não é clicável.",
+      "docgen": {
+        "$ref": "../services/core/docgen/componentes-tag-e-chip.json#/components/componentes-tag-e-chip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/componentes-tag-e-chip.json#/components/componentes-tag-e-chip"
+      }
+    },
+    "componentes-campo-de-texto": {
+      "id": "componentes-campo-de-texto",
+      "name": "TextField",
+      "docgen": {
+        "$ref": "../services/core/docgen/componentes-campo-de-texto.json#/components/componentes-campo-de-texto"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/componentes-campo-de-texto.json#/components/componentes-campo-de-texto"
+      }
+    },
+    "componentes-toast-e-mensagem": {
+      "id": "componentes-toast-e-mensagem",
+      "name": "Toast",
+      "docgen": {
+        "$ref": "../services/core/docgen/componentes-toast-e-mensagem.json#/components/componentes-toast-e-mensagem"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/componentes-toast-e-mensagem.json#/components/componentes-toast-e-mensagem"
+      }
+    },
+    "vitrine-visão-geral": {
+      "id": "vitrine-visão-geral",
+      "name": "Visãogeral",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-298de5a70f2a5e44.json#/components/vitrine-visão-geral"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-298de5a70f2a5e44.json#/components/vitrine-visão-geral"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}

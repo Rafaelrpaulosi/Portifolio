@@ -1,0 +1,132 @@
+{
+  "components": {
+    "componentes-assistente-de-cadastro": {
+      "id": "componentes-assistente-de-cadastro",
+      "path": "./src/components/Stepper.stories.tsx",
+      "name": "Stepper",
+      "description": "Assistente de cadastro do DS: etapas em Stepper Cell, com os estados Default, Concluído e Erro.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Stepper",
+        "exportName": "Stepper",
+        "filePath": "src/components/Stepper.tsx",
+        "props": {
+          "steps": {
+            "name": "steps",
+            "required": true,
+            "type": {
+              "name": "Step[]",
+              "element": {
+                "name": "Step"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Stepper.tsx"
+              }
+            ]
+          },
+          "onFinish": {
+            "name": "onFinish",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Stepper.tsx"
+              }
+            ]
+          },
+          "layout": {
+            "name": "layout",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"side\" | \"accordion\"",
+              "value": [
+                {
+                  "value": "\"side\""
+                },
+                {
+                  "value": "\"accordion\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'side'"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Stepper.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "steps": {
+          "name": "steps",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "Step[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Step"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "Step[]"
+            }
+          }
+        },
+        "onFinish": {
+          "name": "onFinish",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"side\" | \"accordion\"",
+            "name": "enum",
+            "value": [
+              "side",
+              "accordion"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"side\" | \"accordion\""
+            },
+            "defaultValue": {
+              "summary": "'side'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

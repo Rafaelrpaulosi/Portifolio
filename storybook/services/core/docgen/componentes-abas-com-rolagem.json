@@ -1,0 +1,125 @@
+{
+  "components": {
+    "componentes-abas-com-rolagem": {
+      "id": "componentes-abas-com-rolagem",
+      "path": "./src/components/ScrollTabs.stories.tsx",
+      "name": "ScrollTabs",
+      "description": "Abas do DS (Tab) com rolagem horizontal: a aba ativa sempre fica visível, com setas de teclado.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ScrollTabs",
+        "exportName": "ScrollTabs",
+        "filePath": "src/components/ScrollTabs.tsx",
+        "props": {
+          "tabs": {
+            "name": "tabs",
+            "required": true,
+            "type": {
+              "name": "(string | TabItem)[]",
+              "element": {
+                "name": "string | TabItem"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScrollTabsProps",
+              "fileName": "src/components/ScrollTabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScrollTabsProps",
+                "fileName": "src/components/ScrollTabs.tsx"
+              }
+            ]
+          },
+          "active": {
+            "name": "active",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScrollTabsProps",
+              "fileName": "src/components/ScrollTabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScrollTabsProps",
+                "fileName": "src/components/ScrollTabs.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(index: number) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScrollTabsProps",
+              "fileName": "src/components/ScrollTabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScrollTabsProps",
+                "fileName": "src/components/ScrollTabs.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "tabs": {
+          "name": "tabs",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "(string | TabItem)[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "string | TabItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "(string | TabItem)[]"
+            }
+          }
+        },
+        "active": {
+          "name": "active",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(index: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(index: number) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

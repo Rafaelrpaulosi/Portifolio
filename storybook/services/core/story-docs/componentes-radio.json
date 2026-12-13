@@ -1,0 +1,67 @@
+{
+  "components": {
+    "componentes-radio": {
+      "id": "componentes-radio",
+      "name": "Radio",
+      "path": "./src/components/Radio.stories.tsx",
+      "import": "import { Radio } from 'emed-design-system';",
+      "stories": {
+        "componentes-radio--grupo": {
+          "id": "componentes-radio--grupo",
+          "name": "Grupo",
+          "snippet": "const Grupo = () => {\n  const [v, set] = useState('a');\n  return (\n    <fieldset style={{ border: 0, padding: 0, display: 'grid', gap: 12 }}>\n      <legend style={{ font: '500 16px/1.5 var(--emed-font-family-base)', marginBottom: 8 }}>Atendimento</legend>\n      {[['a', 'Consulta'], ['b', 'Retorno'], ['c', 'Exame']].map(([id, l]) => <Radio key={id} name=\"tipo\" label={l} checked={v === id} onChange={() => set(id)} />)}\n      <Radio name=\"tipo\" label=\"Procedimento (indisponível)\" disabled />\n    </fieldset>\n  );\n};",
+          "template": [
+            "const Grupo = () => {\n  const [v, set] = useState('a');\n  return (\n    <fieldset style={{ border: 0, padding: 0, display: 'grid', gap: 12 }}>\n      <legend style={{ font: '500 16px/1.5 var(--emed-font-family-base)', marginBottom: 8 }}>Atendimento</legend>\n      {[['a', 'Consulta'], ['b', 'Retorno'], ['c', 'Exame']].map(([id, l]) => <Radio key={id} name=\"tipo\" label={l} checked={v === id} onChange={() => set(id)} />)}\n      <Radio name=\"tipo\" label=\"Procedimento (indisponível)\" disabled />\n    </fieldset>\n  );\n};"
+          ]
+        },
+        "componentes-radio--com-descricao": {
+          "id": "componentes-radio--com-descricao",
+          "name": "Com Descricao",
+          "snippet": "const ComDescricao = () => (\n  <Radio\n    name=\"x\"\n    label=\"Consultório Centro\"\n    description=\"Av. Brasil, 800\"\n    defaultChecked\n  />\n);",
+          "template": [
+            "const ComDescricao = () => (\n  <Radio",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": "\n    name=\"x\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Consultório Centro\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Av. Brasil, 800\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultChecked",
+              "text": "\n    defaultChecked",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "label",
+                "description",
+                "defaultChecked"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

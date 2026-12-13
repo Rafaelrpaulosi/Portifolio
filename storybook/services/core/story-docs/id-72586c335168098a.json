@@ -1,0 +1,54 @@
+{
+  "components": {
+    "componentes-botão-de-ícone": {
+      "id": "componentes-botão-de-ícone",
+      "name": "IconButton",
+      "path": "./src/components/IconButton.stories.tsx",
+      "import": "import { IconButton, MonoIcon } from 'emed-design-system';",
+      "stories": {
+        "componentes-botão-de-ícone--padrao": {
+          "id": "componentes-botão-de-ícone--padrao",
+          "name": "Padrao",
+          "snippet": "const Padrao = () => (\n  <IconButton label=\"Notificações\">\n    <MonoIcon name=\"sino\" size={20} />\n  </IconButton>\n);",
+          "template": [
+            "const Padrao = () => (\n  <IconButton",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Notificações\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <MonoIcon name=\"sino\" size={20} />",
+              "space": "\n    "
+            },
+            "\n  </IconButton>\n);"
+          ]
+        },
+        "componentes-botão-de-ícone--todos": {
+          "id": "componentes-botão-de-ícone--todos",
+          "name": "Todos",
+          "snippet": "const Todos = () => (\n  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, max-content)', gap: 16, alignItems: 'center' }}>\n    {(['tonal', 'grayscale', 'ghost'] as const).flatMap((t) => (['small', 'regular', 'large'] as const).map((s) => (\n      <>\n        <IconButton key={`${t}${s}a`} label={`${t} ${s}`} kind={t} size={s}><MonoIcon name=\"sino\" size={s === 'small' ? 16 : 20} /></IconButton>\n        <IconButton key={`${t}${s}d`} label={`${t} ${s} desabilitado`} kind={t} size={s} disabled><MonoIcon name=\"sino\" size={s === 'small' ? 16 : 20} /></IconButton>\n        <IconButton key={`${t}${s}b`} label={`${t} ${s} pontos`} kind={t} size={s}>•••</IconButton>\n        {t === 'ghost' ? <IconButton key={`${t}${s}c`} label={`${t} ${s} alerta`} kind=\"ghost\" size={s} alert><MonoIcon name=\"alerta\" size={s === 'small' ? 16 : 20} /></IconButton> : <span key={`${t}${s}x`} />}\n        <span key={`${t}${s}y`} />\n      </>\n    )))}\n  </div>\n);",
+          "template": [
+            "const Todos = () => (\n  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, max-content)', gap: 16, alignItems: 'center' }}>\n    {(['tonal', 'grayscale', 'ghost'] as const).flatMap((t) => (['small', 'regular', 'large'] as const).map((s) => (\n      <>\n        <IconButton key={`${t}${s}a`} label={`${t} ${s}`} kind={t} size={s}><MonoIcon name=\"sino\" size={s === 'small' ? 16 : 20} /></IconButton>\n        <IconButton key={`${t}${s}d`} label={`${t} ${s} desabilitado`} kind={t} size={s} disabled><MonoIcon name=\"sino\" size={s === 'small' ? 16 : 20} /></IconButton>\n        <IconButton key={`${t}${s}b`} label={`${t} ${s} pontos`} kind={t} size={s}>•••</IconButton>\n        {t === 'ghost' ? <IconButton key={`${t}${s}c`} label={`${t} ${s} alerta`} kind=\"ghost\" size={s} alert><MonoIcon name=\"alerta\" size={s === 'small' ? 16 : 20} /></IconButton> : <span key={`${t}${s}x`} />}\n        <span key={`${t}${s}y`} />\n      </>\n    )))}\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

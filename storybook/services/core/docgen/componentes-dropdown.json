@@ -1,0 +1,195 @@
+{
+  "components": {
+    "componentes-dropdown": {
+      "id": "componentes-dropdown",
+      "path": "./src/components/Dropdown.stories.tsx",
+      "name": "Dropdown",
+      "description": "Dropdown do DS: campo de escolha de uma opção. Usa o select nativo, então teclado, leitor de tela e lista no celular funcionam sem código extra. Estados: Default, Hover, Active (foco), Filled, Disabled e Error.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Dropdown",
+        "exportName": "Dropdown",
+        "filePath": "src/components/Dropdown.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownProps",
+              "fileName": "src/components/Dropdown.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropdownProps",
+                "fileName": "src/components/Dropdown.tsx"
+              }
+            ]
+          },
+          "options": {
+            "name": "options",
+            "required": true,
+            "type": {
+              "name": "DropdownOption[]",
+              "element": {
+                "name": "DropdownOption"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownProps",
+              "fileName": "src/components/Dropdown.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropdownProps",
+                "fileName": "src/components/Dropdown.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Texto cinza quando nada está escolhido (a \"Mask\" do DS).",
+            "defaultValue": {
+              "value": "'Selecione'"
+            },
+            "parent": {
+              "name": "DropdownProps",
+              "fileName": "src/components/Dropdown.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropdownProps",
+                "fileName": "src/components/Dropdown.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Texto de erro: pinta o campo de amarelo, mostra o ícone de erro e a mensagem em vermelho.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownProps",
+              "fileName": "src/components/Dropdown.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropdownProps",
+                "fileName": "src/components/Dropdown.tsx"
+              }
+            ]
+          },
+          "onClear": {
+            "name": "onClear",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Mostra o X para limpar quando há valor (variante \"com X\" do DS).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownProps",
+              "fileName": "src/components/Dropdown.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropdownProps",
+                "fileName": "src/components/Dropdown.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "options": {
+          "name": "options",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "DropdownOption[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "DropdownOption"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "DropdownOption[]"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Texto cinza quando nada está escolhido (a \"Mask\" do DS).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Selecione'"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Texto de erro: pinta o campo de amarelo, mostra o ícone de erro e a mensagem em vermelho.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "onClear": {
+          "name": "onClear",
+          "description": "Mostra o X para limpar quando há valor (variante \"com X\" do DS).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

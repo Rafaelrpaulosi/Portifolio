@@ -1,0 +1,3717 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Components Manifest</title>
+  <style>
+      :root {
+          --bg: #0b0c10;
+          --panel: #121318;
+          --muted: #9aa0a6;
+          --fg: #e8eaed;
+          --ok: #22c55e;
+          --info: #1e88e5;
+          --err: #c62828;
+          --ok-bg: #0c1a13;
+          --info-bg: #0c1624;
+          --err-bg: #1a0e0e;
+          --chip: #1f2330;
+          --border: #2b2f3a;
+          --link: #8ab4f8;
+          --active-ring: 1px; /* 1px active ring for pills and toggles */
+      }
+
+      * {
+          box-sizing: border-box;
+      }
+
+      html,
+      body {
+          margin: 0;
+          background: var(--bg);
+          color: var(--fg);
+          font: 14px/1.5 system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Ubuntu,
+          Cantarell,
+          'Helvetica Neue',
+          Arial,
+          'Noto Sans';
+      }
+
+      .wrap {
+          max-width: 1100px;
+          margin: 0 auto;
+          padding: 16px 20px;
+      }
+
+      header {
+          position: sticky;
+          top: 0;
+          backdrop-filter: blur(6px);
+          background: color-mix(in srgb, var(--bg) 84%, transparent);
+          border-bottom: 1px solid var(--border);
+          z-index: 10;
+      }
+
+      h1 {
+          font-size: 20px;
+          margin: 0 0 6px;
+      }
+
+      .summary {
+          display: flex;
+          gap: 12px;
+          flex-wrap: wrap;
+          align-items: center;
+      }
+
+      /* Top filter pills */
+      .filter-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 6px 12px;
+          border: 1px solid var(--border);
+          border-radius: 999px;
+          background: var(--panel);
+          text-decoration: none;
+          cursor: pointer;
+          user-select: none;
+          color: var(--fg);
+      }
+
+      .filter-pill.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: color-mix(in srgb, var(--ok) 18%, #000);
+      }
+
+      .filter-pill.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+      }
+
+      .filter-pill.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+      }
+
+      .filter-pill.all {
+          color: #d7dbe0;
+          border-color: var(--border);
+          background: var(--panel);
+      }
+
+      .filter-pill[aria-disabled='true'] {
+          cursor: default;
+          text-decoration: none;
+      }
+
+      .filter-pill:focus,
+      .filter-pill:active {
+          outline: none;
+          box-shadow: none;
+      }
+
+      /* Selected top pill ring via :target */
+      #filter-all:target ~ header .filter-pill[data-k='all'],
+      #filter-errors:target ~ header .filter-pill[data-k='errors'],
+      #filter-infos:target ~ header .filter-pill[data-k='infos'],
+      #filter-story-errors:target ~ header .filter-pill[data-k='story-errors'],
+      #filter-story-warnings:target ~ header .filter-pill[data-k='story-warnings'],
+      #filter-no-api:target ~ header .filter-pill[data-k='no-api'],
+      #filter-doc-errors:target ~ header .filter-pill[data-k='docs'],
+      #filter-docs:target ~ header .filter-pill[data-k='docs'] {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Hidden targets for filtering */
+      #filter-all,
+      #filter-errors,
+      #filter-infos,
+      #filter-story-errors,
+      #filter-story-warnings,
+      #filter-no-api,
+      #filter-doc-errors,
+      #filter-docs {
+          display: none;
+      }
+
+      main {
+          padding: 36px 0 40px;
+      }
+
+      .grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 18px;
+      }
+
+      /* one card per row */
+
+      .card {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          padding: 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          /* Keep a deep-linked card clear of the sticky header when scrolled into view */
+          scroll-margin-top: 110px;
+      }
+
+      /* Highlight the card deep-linked via components.html#<manifest-id> */
+      .card:target {
+          box-shadow: 0 0 0 2px var(--info);
+          border-color: var(--info);
+      }
+
+      .head {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+      }
+
+      .title {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+      }
+
+      .title h2 {
+          font-size: 16px;
+          margin: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .meta {
+          font-size: 12px;
+          color: var(--muted);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .kv {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+      }
+
+      .chip {
+          font-size: 12px;
+          padding: 4px 8px;
+          border-radius: 999px;
+          background: var(--chip);
+          border: 1px solid var(--border);
+      }
+
+      .hint {
+          color: var(--muted);
+          font-size: 12px;
+      }
+
+      .badges {
+          display: flex;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      /* Per-card badges: labels become toggles when clickable */
+      .badge {
+          font-size: 12px;
+          padding: 3px 8px;
+          border-radius: 999px;
+          border: 1px solid var(--border);
+          background: var(--chip);
+          color: #d7dbe0;
+      }
+
+      .badge.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+      }
+
+      .badge.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+      }
+
+      .badge.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .snippet-warning {
+          margin-top: 8px;
+          padding: 8px 10px;
+          border-radius: 8px;
+          border: 1px solid color-mix(in srgb, var(--info) 45%, var(--border));
+          background: var(--info-bg);
+          color: #b3d9ff;
+          font-size: 12px;
+      }
+
+      .as-toggle {
+          cursor: pointer;
+      }
+
+      /* 1px ring on active toggle */
+      .tg-err:checked + label.as-toggle,
+      .tg-info:checked + label.as-toggle,
+      .tg-stories:checked + label.as-toggle,
+      .tg-docs:checked + label.as-toggle,
+      .tg-subcomponents:checked + label.as-toggle,
+      .tg-content:checked + label.as-toggle,
+      .tg-props:checked + label.as-toggle {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Panels: hidden by default, shown when respective toggle checked */
+      .panels {
+          display: grid;
+          gap: 10px;
+      }
+
+      .panel {
+          display: none;
+      }
+
+      .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+
+      .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-props:checked ~ .panels .panel-props {
+          display: grid;
+      }
+
+      /* Colored notes for API error + info */
+      .note {
+          padding: 12px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+      }
+
+      .note.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+          color: #ffd1d4;
+      }
+
+      .note.info {
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+          color: #d6e8ff;
+      }
+
+      .note.ok {
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: var(--ok-bg);
+          color: var(--fg);
+      }
+
+      .note-title {
+          font-weight: 600;
+          margin-bottom: 6px;
+      }
+
+      .note-body {
+          white-space: normal;
+      }
+
+      /* Story error cards */
+      .ex {
+          padding: 10px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          background: #0f131b;
+      }
+
+      .ex.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .row {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      .status-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          display: inline-block;
+      }
+
+      .dot-ok {
+          background: var(--ok);
+      }
+
+      .dot-err {
+          background: var(--err);
+      }
+
+      .ex-name {
+          font-weight: 600;
+      }
+
+      /* Error groups (visible in errors filter) */
+      .error-groups {
+          display: none;
+          margin-bottom: 16px;
+      }
+
+      .group {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          overflow: hidden;
+      }
+
+      .group + .group {
+          margin-top: 12px;
+      }
+
+      .group-header {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 12px 14px;
+          cursor: pointer;
+          border-bottom: 1px solid var(--border);
+      }
+
+      .group-header:hover {
+          background: #141722;
+      }
+
+      .group-title {
+          font-weight: 600;
+          flex: 1;
+      }
+
+      .group-count {
+          font-size: 12px;
+          color: var(--muted);
+      }
+
+      .group-cards {
+          display: none;
+          padding: 12px;
+      }
+
+      .group .card {
+          margin: 12px 0;
+      }
+
+      .group .card:first-child {
+          margin-top: 0;
+      }
+
+      .group .card:last-child {
+          margin-bottom: 0;
+      }
+
+      /* caret rotation */
+      .group-tg:checked + label .caret {
+          transform: rotate(90deg);
+      }
+
+      .caret {
+          transition: transform 0.15s ease;
+      }
+
+      /* toggle body */
+      .group-tg:checked ~ .group-cards {
+          display: block;
+      }
+
+      /* CSS-only filtering of cards via top pills */
+      #filter-errors:target ~ main .card:not(.has-error):not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-infos:target ~ main .card:not(.has-info) {
+          display: none;
+      }
+
+      #filter-story-errors:target ~ main .card:not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-story-warnings:target ~ main .card:not(.has-story-warning) {
+          display: none;
+      }
+
+      #filter-no-api:target ~ main .card:not(.missing-api) {
+          display: none;
+      }
+
+      #filter-doc-errors:target ~ main .card:not(.has-doc-error) {
+          display: none;
+      }
+
+      #filter-docs:target ~ main .card:has(> .tg-docs),
+      #filter-docs:target ~ main .card.is-doc {
+          display: block;
+      }
+
+      #filter-docs:target ~ main .card:not(:has(> .tg-docs)):not(.is-doc) {
+          display: none;
+      }
+
+      #filter-all:target ~ main .card {
+          display: block;
+      }
+
+      /* In errors view, hide standalone component-error cards in the regular grid (they will appear in groups) */
+      #filter-errors:target ~ main .grid .card.has-error {
+          display: none;
+      }
+
+      /* Show grouped section only in errors view */
+      #filter-errors:target ~ main .error-groups {
+          display: block;
+      }
+
+      /* Section titles */
+      .section-title {
+          font-size: 16px;
+          font-weight: 600;
+          color: var(--muted);
+          margin: 24px 0 12px;
+          padding-bottom: 8px;
+          border-bottom: 1px solid var(--border);
+      }
+      .section-title:first-child {
+          margin-top: 0;
+      }
+
+      /* When a toggle is checked, show the corresponding panel */
+      .card > .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+      
+      .card > .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+      }
+      
+      .card > .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+      }
+
+      .card > .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+      }
+
+      .card > .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+      }
+
+      .card > .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+      }
+
+      /* Add vertical spacing around panels only when any panel is visible */
+      .card > .tg-err:checked ~ .panels,
+      .card > .tg-info:checked ~ .panels,
+      .card > .tg-stories:checked ~ .panels,
+      .card > .tg-docs:checked ~ .panels,
+      .card > .tg-subcomponents:checked ~ .panels,
+      .card > .tg-content:checked ~ .panels,
+      .card > .tg-props:checked ~ .panels {
+          margin: 10px 0;
+      }
+
+      /* Optional: a subtle 1px ring on the active badge, using :has() if available */
+      @supports selector(.card:has(.tg-err:checked)) {
+          .card:has(.tg-err:checked) label[for$='-err'],
+          .card:has(.tg-info:checked) label[for$='-info'],
+          .card:has(.tg-stories:checked) label[for$='-stories'],
+          .card:has(.tg-docs:checked) label[for$='-docs'],
+          .card:has(.tg-subcomponents:checked) label[for$='-subcomponents'],
+          .card:has(.tg-content:checked) label[for$='-content'],
+          .card:has(.tg-props:checked) label[for$='-props'] {
+              box-shadow: 0 0 0 1px currentColor;
+              border-color: currentColor;
+          }
+      }
+
+      /* Wrap long lines in code blocks at ~120 characters */
+      pre, code {
+          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+      pre {
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+          word-break: break-word;
+          overflow-x: auto; /* fallback for extremely long tokens */
+          margin: 8px 0 0;
+      }
+      pre > code {
+          display: block;
+          white-space: inherit;
+          overflow-wrap: inherit;
+          word-break: inherit;
+          inline-size: min(100%, 120ch);
+      }
+
+      /* MDX content container for docs */
+      .mdx-content {
+          background: #0f131b;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          padding: 12px;
+          max-height: 400px;
+          overflow-y: auto;
+          margin-top: 8px;
+      }
+  </style>
+</head>
+<body>
+<!-- Hidden targets for the top-level filters -->
+<span id="filter-all"></span>
+<span id="filter-errors"></span>
+<span id="filter-infos"></span>
+<span id="filter-story-errors"></span>
+<span id="filter-story-warnings"></span>
+<span id="filter-no-api"></span>
+<span id="filter-doc-errors"></span>
+<span id="filter-docs"></span>
+<header>
+  <div class="wrap">
+    <h1>Manifest Debugger</h1>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">1/20 API error</a><a class="filter-pill info" data-k="infos" href="#filter-infos">4/20 infos</a><span class="filter-pill ok" aria-disabled="true">70 stories ok</span></div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="note ok" style="margin-bottom: 16px;">
+              Using <code>react-component-meta</code>. Generation took <strong>0.0s</strong>.
+            </div>
+    <h2 class="section-title">Components</h2>
+    <div class="grid" role="list">
+      
+<article
+  id="componentes-menu-de-ações"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ActionsMenu">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ActionsMenu</h2>
+      <div class="badges">
+        <label for="c-0-componentes-menu-de-a-es-props" class="badge ok as-toggle">7 prop types</label>
+        
+        <label for="c-0-componentes-menu-de-a-es-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/ActionsMenu.stories.tsx">componentes-menu-de-ações · ./src/components/ActionsMenu.stories.tsx</div>
+    
+    <div class="hint">Menu de ações do cabeçalho principal, aberto pelo botão redondo &quot;•••&quot; (Ações do cabeçalho principal, no DS). O hover vale para ícone + texto, não só o ícone.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-0-componentes-menu-de-a-es-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-0-componentes-menu-de-a-es-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">7 prop types</span>
+            </div>
+            <pre><code>Component: src/components/ActionsMenu.tsx::ActionsMenu</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>darkMode?: boolean = false
+
+/**
+ * Mobile: inclui Notificações e Chat / Mensagens, que no desktop são botões redondos próprios.
+ */
+includeShortcuts?: boolean = false
+
+onAction?: (action: string) =&gt; void
+
+onDarkModeChange?: (dark: boolean) =&gt; void
+
+onSavePasswordChange?: (on: boolean) =&gt; void
+
+profile?: &quot;health-professional&quot; | &quot;client-portal&quot; = &#39;health-professional&#39;
+
+savePassword?: boolean = false</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { ActionsMenu } from 'emed-design-system';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Profissional De Saude</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ProfissionalDeSaude = () =&gt; {
+  const [dark, setDark] = useState(false); const [cert, setCert] = useState(false);
+  return &lt;Box&gt;&lt;ActionsMenu darkMode={dark} savePassword={cert} onSavePasswordChange={setCert} onDarkModeChange={(d) =&gt; { setDark(d); document.documentElement.setAttribute(&#39;data-theme&#39;, d ? &#39;dark&#39; : &#39;light&#39;); }} /&gt;&lt;/Box&gt;;
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Mobile = () =&gt; &lt;Box h={680}&gt;&lt;ActionsMenu includeShortcuts /&gt;&lt;/Box&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Portal Do Paciente</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const PortalDoPaciente = () =&gt; &lt;Box h={300}&gt;&lt;ActionsMenu profile=&quot;client-portal&quot; /&gt;&lt;/Box&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="componentes-cartão-da-agenda"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="AppointmentCard">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> AppointmentCard</h2>
+      <div class="badges">
+        <label for="c-1-componentes-cart-o-da-agenda-props" class="badge ok as-toggle">11 prop types</label>
+        
+        <label for="c-1-componentes-cart-o-da-agenda-stories" class="badge ok as-toggle">10 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/AppointmentCard.stories.tsx">componentes-cartão-da-agenda · ./src/components/AppointmentCard.stories.tsx</div>
+    
+    <div class="hint">Cartão da agenda: um horário, com o tipo (estado do paciente ou do horário) e as características do agendamento.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-1-componentes-cart-o-da-agenda-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-1-componentes-cart-o-da-agenda-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">11 prop types</span>
+            </div>
+            <pre><code>Component: src/components/AppointmentCard.tsx::AppointmentCard</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>actions?: ReactNode
+
+/**
+ * Texto do campo Observação.
+ */
+observation?: string
+
+onView?: () =&gt; void
+
+patient?: string
+
+/**
+ * Plano ou convênio, ex.: Unimed, Particular.
+ */
+plan?: string
+
+/**
+ * Motivo, para o tipo bloqueado.
+ */
+reason?: string
+
+selected?: boolean = false
+
+size?: &quot;large&quot; | &quot;regular&quot; = &#39;large&#39;
+
+/**
+ * Tags de característica: Retorno, Procedimento, Teleconsulta, Puericultura...
+ */
+tags?: string[] = []
+
+time: string
+
+type?: &quot;default&quot; | &quot;present&quot; | &quot;canceled&quot; | &quot;error&quot; | &quot;empty&quot; | &quot;locked&quot; | &quot;informative&quot; | &quot;new-slot&quot; = &#39;default&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { AppointmentCard } from 'emed-design-system';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Agendado</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Agendado = () =&gt; (
+  &lt;AppointmentCard
+    time=&quot;08:00&quot;
+    patient=&quot;Dérick Cabral Castanheira&quot;
+    plan=&quot;Unimed&quot;
+    tags={[&#39;Retorno&#39;, &#39;Teleconsulta&#39;]}
+    onView={() =&gt; {}}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Presente</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Presente = () =&gt; (
+  &lt;AppointmentCard
+    time=&quot;07:50&quot;
+    patient=&quot;Dérick Cabral Castanheira&quot;
+    plan=&quot;Unimed&quot;
+    tags={[&#39;Retorno&#39;, &#39;Teleconsulta&#39;]}
+    onView={() =&gt; {}}
+    type=&quot;present&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Cancelado</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Cancelado = () =&gt; (
+  &lt;AppointmentCard
+    time=&quot;08:00&quot;
+    patient=&quot;Dérick Cabral Castanheira&quot;
+    plan=&quot;Unimed&quot;
+    tags={[&#39;Retorno&#39;, &#39;Teleconsulta&#39;]}
+    onView={() =&gt; {}}
+    type=&quot;canceled&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Negado Operadora</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const NegadoOperadora = () =&gt; (
+  &lt;AppointmentCard
+    time=&quot;08:00&quot;
+    patient=&quot;Dérick Cabral Castanheira&quot;
+    plan=&quot;Unimed&quot;
+    tags={[&#39;Retorno&#39;, &#39;Teleconsulta&#39;]}
+    onView={() =&gt; {}}
+    type=&quot;error&quot;
+    observation=&quot;Paciente elegível: não, em 12/12/2026&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Livre</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Livre = () =&gt; (
+  &lt;AppointmentCard
+    time=&quot;08:45&quot;
+    patient=&quot;Dérick Cabral Castanheira&quot;
+    plan=&quot;Unimed&quot;
+    tags={[]}
+    onView={() =&gt; {}}
+    type=&quot;empty&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Bloqueado</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Bloqueado = () =&gt; (
+  &lt;AppointmentCard
+    time=&quot;08:00&quot;
+    patient=&quot;Dérick Cabral Castanheira&quot;
+    plan=&quot;Unimed&quot;
+    tags={[]}
+    onView={() =&gt; {}}
+    type=&quot;locked&quot;
+    reason=&quot;Reunião da equipe&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Informativo</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Informativo = () =&gt; (
+  &lt;AppointmentCard
+    time=&quot;09:30&quot;
+    patient=&quot;Dérick Cabral Castanheira&quot;
+    plan=&quot;Unimed&quot;
+    tags={[&#39;Retorno&#39;, &#39;Teleconsulta&#39;]}
+    onView={() =&gt; {}}
+    type=&quot;informative&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Novo Horario</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const NovoHorario = () =&gt; (
+  &lt;AppointmentCard
+    time=&quot;10:15&quot;
+    patient=&quot;Dérick Cabral Castanheira&quot;
+    plan=&quot;Unimed&quot;
+    tags={[&#39;Retorno&#39;, &#39;Teleconsulta&#39;]}
+    onView={() =&gt; {}}
+    type=&quot;new-slot&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Com Observacao</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ComObservacao = () =&gt; (
+  &lt;AppointmentCard
+    time=&quot;08:00&quot;
+    patient=&quot;Dérick Cabral Castanheira&quot;
+    plan=&quot;Unimed&quot;
+    tags={[&#39;Retorno&#39;, &#39;Teleconsulta&#39;]}
+    onView={() =&gt; {}}
+    observation=&quot;O paciente possui mobilidade reduzida e precisa de outra sala para atendimento.&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Selecionado</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Selecionado = () =&gt; (
+  &lt;AppointmentCard
+    time=&quot;08:00&quot;
+    patient=&quot;Dérick Cabral Castanheira&quot;
+    plan=&quot;Unimed&quot;
+    tags={[&#39;Retorno&#39;, &#39;Teleconsulta&#39;]}
+    onView={() =&gt; {}}
+    selected
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="componentes-avatar"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="AvatarMenu">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> AvatarMenu</h2>
+      <div class="badges">
+        <label for="c-2-componentes-avatar-props" class="badge ok as-toggle">9 prop types</label>
+        
+        <label for="c-2-componentes-avatar-stories" class="badge ok as-toggle">5 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/AvatarMenu.stories.tsx">componentes-avatar · ./src/components/AvatarMenu.stories.tsx</div>
+    
+    <div class="hint">Avatar do cabeçalho principal. Abre um diálogo para escolher o consultório ou o profissional. As ações gerais (senha, modo escuro, sair) ficam no ActionsMenu.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-2-componentes-avatar-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-2-componentes-avatar-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">9 prop types</span>
+            </div>
+            <pre><code>Component: src/components/AvatarMenu.tsx::AvatarMenu</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Nome da empresa (profissional e Adm) ou número da carteirinha (portal do paciente).
+ */
+company?: string
+
+name: string
+
+onSelect?: (id: string) =&gt; void
+
+/**
+ * Opções do diálogo. Muda conforme o administrador: consultórios que ele administra ou profissionais que ele atende.
+ */
+options?: AvatarOption[] = []
+
+/**
+ * Foto. Sem foto, mostra as iniciais num círculo cinza.
+ */
+photo?: string
+
+profile?: &quot;health-professional&quot; | &quot;client-portal&quot; | &quot;admin&quot; | &quot;master&quot; = &#39;health-professional&#39;
+
+/**
+ * Linha verde: consultório (profissional), cliente (Master) ou operadora (portal do paciente).
+ */
+role?: string
+
+selectedId?: string
+
+/**
+ * Título do diálogo. Padrão: &quot;Selecionar consultório&quot;. Para profissionais: &quot;Selecionar profissional&quot;.
+ */
+title?: string = &#39;Selecionar consultório&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { AvatarMenu } from 'emed-design-system';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Profissional De Saude</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ProfissionalDeSaude = () =&gt; {
+  const [sel, setSel] = useState(&#39;campo-largo&#39;);
+  return &lt;Box&gt;&lt;AvatarMenu name=&quot;Maria Cristina&quot; company=&quot;Nome da empresa&quot; role={consultorios.find((o) =&gt; o.id === sel)?.label} options={consultorios} selectedId={sel} onSelect={setSel} /&gt;&lt;/Box&gt;;
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Portal Do Paciente</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const PortalDoPaciente = () =&gt; &lt;Box&gt;&lt;AvatarMenu profile=&quot;client-portal&quot; name=&quot;Joaquim Teixeira Mendes&quot; company=&quot;0 000 000000000000 0&quot; role=&quot;Unimed&quot; /&gt;&lt;/Box&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Administrador</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Administrador = () =&gt; &lt;Box&gt;&lt;AvatarMenu profile=&quot;admin&quot; name=&quot;Administrador&quot; company=&quot;Nome da empresa&quot; /&gt;&lt;/Box&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Master</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Master = () =&gt; {
+  const [sel, setSel] = useState(&#39;c1&#39;);
+  const clientes: AvatarOption[] = [{ id: &#39;c1&#39;, label: &#39;Cliente&#39; }, { id: &#39;c2&#39;, label: &#39;Clínica Vida&#39; }, { id: &#39;c3&#39;, label: &#39;Hospital Central&#39; }];
+  return &lt;Box&gt;&lt;AvatarMenu profile=&quot;master&quot; name=&quot;Master&quot; role={clientes.find((o) =&gt; o.id === sel)?.label} options={clientes} selectedId={sel} title=&quot;Selecionar cliente&quot; onSelect={setSel} /&gt;&lt;/Box&gt;;
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Selecionar Profissional</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const SelecionarProfissional = () =&gt; {
+  const [sel, setSel] = useState(&#39;maria&#39;);
+  return &lt;Box&gt;&lt;AvatarMenu name=&quot;Maria Cristina&quot; company=&quot;Nome da empresa&quot; role={profissionais.find((o) =&gt; o.id === sel)?.label} options={profissionais} selectedId={sel} title=&quot;Selecionar profissional&quot; onSelect={setSel} /&gt;&lt;/Box&gt;;
+};</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="componentes-badge"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Badge">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Badge</h2>
+      <div class="badges">
+        <label for="c-3-componentes-badge-props" class="badge ok as-toggle">5 prop types</label>
+        
+        <label for="c-3-componentes-badge-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Badge.stories.tsx">componentes-badge · ./src/components/Badge.stories.tsx</div>
+    
+    <div class="hint">Badge do DS: selo de contagem ou ponto. Tamanhos 8 (ponto), 16/24 (regular) e 24 (large, até 2 dígitos).</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-3-componentes-badge-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-3-componentes-badge-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">5 prop types</span>
+            </div>
+            <pre><code>Component: src/components/Badge.tsx::Badge</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Elemento ao qual o selo é preso (canto superior direito). Sem filho, o selo aparece sozinho.
+ */
+children?: ReactNode
+
+/**
+ * Número exibido. Ignorado no tamanho small (só um ponto).
+ */
+count?: number
+
+/**
+ * Texto para leitor de tela, por exemplo &quot;3 notificações novas&quot;. Obrigatório no tamanho small, que não mostra número.
+ */
+label: string
+
+size?: &quot;small&quot; | &quot;regular&quot; | &quot;large&quot; = &#39;regular&#39;
+
+/**
+ * helper: amarelo (atenção). tonal: cinza claro, ou verde claro no Night mode.
+ */
+tone?: &quot;helper&quot; | &quot;tonal&quot; = &#39;helper&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Badge, MonoIcon } from 'emed-design-system';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Tamanhos</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Tamanhos = () =&gt; (
+  &lt;div style={{ display: &#39;flex&#39;, gap: 32, alignItems: &#39;center&#39; }}&gt;
+    &lt;Badge size=&quot;small&quot; label=&quot;Há novidades&quot; /&gt;
+    &lt;Badge size=&quot;regular&quot; count={1} label=&quot;1 notificação&quot; /&gt;
+    &lt;Badge size=&quot;large&quot; count={10} label=&quot;10 notificações&quot; /&gt;
+    &lt;Badge size=&quot;large&quot; count={120} label=&quot;Mais de 99 notificações&quot; /&gt;
+    &lt;Badge size=&quot;regular&quot; count={1} tone=&quot;tonal&quot; label=&quot;1 item&quot; /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">No Botao</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const NoBotao = () =&gt; (
+  &lt;Badge count={3} size=&quot;large&quot; label=&quot;3 notificações novas&quot;&gt;
+    &lt;span style={{ display: &#39;grid&#39;, placeItems: &#39;center&#39;, width: 40, height: 40, borderRadius: &#39;50%&#39;, background: &#39;#E0E4EC&#39;, color: &#39;#5D6066&#39; }}&gt;&lt;MonoIcon name=&quot;sino&quot; size={20} /&gt;&lt;/span&gt;
+  &lt;/Badge&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="componentes-botão"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Button">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Button</h2>
+      <div class="badges">
+        <label for="c-4-componentes-bot-o-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-4-componentes-bot-o-info" class="badge info as-toggle">1 info</label>
+        <label for="c-4-componentes-bot-o-stories" class="badge ok as-toggle">10 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Button.stories.tsx">componentes-botão · ./src/components/Button.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-4-componentes-bot-o-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-4-componentes-bot-o-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-4-componentes-bot-o-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">3 prop types</span>
+            </div>
+            <pre><code>Component: src/components/Button.tsx::Button</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>loading?: boolean = false
+
+/**
+ * md: 40 px, Roboto Bold 16 (DS). sm: 36 px, Roboto Medium 14, para telas densas como a agenda.
+ */
+size?: &quot;md&quot; | &quot;sm&quot; = &#39;md&#39;
+
+variant?: &quot;filled&quot; | &quot;tonal&quot; | &quot;outline&quot; | &quot;ghost&quot; | &quot;text&quot; | &quot;pill&quot; | &quot;danger&quot; = &#39;filled&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button } from 'emed-design-system';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Filled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Filled = () =&gt; &lt;Button&gt;Agendar consulta&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Tonal</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Tonal = () =&gt; &lt;Button variant=&quot;tonal&quot;&gt;Agendar consulta&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Outline</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Outline = () =&gt; &lt;Button variant=&quot;outline&quot;&gt;Agendar consulta&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Ghost</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Ghost = () =&gt; &lt;Button variant=&quot;ghost&quot;&gt;Voltar&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Text</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Text = () =&gt; &lt;Button variant=&quot;text&quot;&gt;Ver mais&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Pill</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Pill = () =&gt; &lt;Button variant=&quot;pill&quot;&gt;Agendar consulta&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Danger</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Danger = () =&gt; &lt;Button variant=&quot;danger&quot;&gt;Cancelar consulta&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Disabled = () =&gt; &lt;Button disabled&gt;Agendar consulta&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Loading</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Loading = () =&gt; &lt;Button loading&gt;Salvando&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Estados</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Estados = () =&gt; (
+  &lt;div style={{ display: &#39;grid&#39;, gridTemplateColumns: &#39;repeat(6, max-content)&#39;, gap: &#39;16px 24px&#39;, alignItems: &#39;start&#39; }}&gt;
+    {variants.map((v) =&gt; (
+      &lt;div key={v} style={cell}&gt;
+        &lt;Button variant={v}&gt;Padrão&lt;/Button&gt;
+        &lt;Button variant={v} className=&quot;is-hover&quot; id={`h-${v}`}&gt;Hover&lt;/Button&gt;
+        &lt;Button variant={v} disabled&gt;Desabilitado&lt;/Button&gt;
+        &lt;Button variant={v} loading&gt;Carregando&lt;/Button&gt;
+        &lt;Button variant={v} size=&quot;sm&quot;&gt;Pequeno (36)&lt;/Button&gt;
+      &lt;/div&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="componentes-checkbox"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Checkbox">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Checkbox</h2>
+      <div class="badges">
+        <label for="c-5-componentes-checkbox-props" class="badge ok as-toggle">2 prop types</label>
+        
+        <label for="c-5-componentes-checkbox-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Checkbox.stories.tsx">componentes-checkbox · ./src/components/Checkbox.stories.tsx</div>
+    
+    <div class="hint">Checkbox Cell do DS (16 px): múltiplas escolhas. Estados: Default, Focus, Select, Select/Focus, Indeterminate, Disabled, e Night mode. Usa o input nativo.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-5-componentes-checkbox-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-5-componentes-checkbox-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">2 prop types</span>
+            </div>
+            <pre><code>Component: src/components/Checkbox.tsx::Checkbox</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Estado Indeterminate do DS: seleção parcial (um traço no lugar do check).
+ */
+indeterminate?: boolean = false
+
+label: ReactNode</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Checkbox } from 'emed-design-system';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Grupo</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Grupo = () =&gt; {
+  const [v, set] = useState([true, false, false]);
+  const all = v.every(Boolean), some = v.some(Boolean);
+  const labels = [&#39;Dipirona&#39;, &#39;Paracetamol&#39;, &#39;Ibuprofeno&#39;];
+  return (
+    &lt;fieldset style={{ border: 0, padding: 0, display: &#39;grid&#39;, gap: 12 }}&gt;
+      &lt;legend style={{ font: &#39;500 16px/1.5 var(--emed-font-family-base)&#39;, marginBottom: 8 }}&gt;Medicamentos&lt;/legend&gt;
+      &lt;Checkbox label=&quot;Marcar todos&quot; checked={all} indeterminate={some &amp;&amp; !all} onChange={() =&gt; set(v.map(() =&gt; !all))} /&gt;
+      {labels.map((l, i) =&gt; &lt;Checkbox key={l} label={l} checked={v[i]} onChange={() =&gt; set(v.map((x, j) =&gt; (j === i ? !x : x)))} /&gt;)}
+      &lt;Checkbox label=&quot;Indisponível&quot; disabled /&gt;
+      &lt;Checkbox label=&quot;Indisponível marcado&quot; disabled defaultChecked /&gt;
+    &lt;/fieldset&gt;
+  );
+};</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="componentes-dropdown"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Dropdown">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Dropdown</h2>
+      <div class="badges">
+        <label for="c-6-componentes-dropdown-props" class="badge ok as-toggle">5 prop types</label>
+        
+        <label for="c-6-componentes-dropdown-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Dropdown.stories.tsx">componentes-dropdown · ./src/components/Dropdown.stories.tsx</div>
+    
+    <div class="hint">Dropdown do DS: campo de escolha de uma opção. Usa o select nativo, então teclado, leitor de tela e lista no celular funcionam sem código extra. Estados: Default, Hover, Active (foco), Filled, Disabled e Error.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-6-componentes-dropdown-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-6-componentes-dropdown-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">5 prop types</span>
+            </div>
+            <pre><code>Component: src/components/Dropdown.tsx::Dropdown</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Texto de erro: pinta o campo de amarelo, mostra o ícone de erro e a mensagem em vermelho.
+ */
+error?: ReactNode
+
+label: string
+
+/**
+ * Mostra o X para limpar quando há valor (variante &quot;com X&quot; do DS).
+ */
+onClear?: () =&gt; void
+
+options: DropdownOption[]
+
+/**
+ * Texto cinza quando nada está escolhido (a &quot;Mask&quot; do DS).
+ */
+placeholder?: string = &#39;Selecione&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Dropdown } from 'emed-design-system';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Padrao</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Padrao = () =&gt; { const [v, set] = useState(&#39;&#39;); return &lt;Dropdown label=&quot;Tipo de atendimento&quot; required options={opcoes} value={v} onChange={(e) =&gt; set(e.target.value)} onClear={() =&gt; set(&#39;&#39;)} /&gt;; };</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Estados</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Estados = () =&gt; (
+  &lt;div style={{ display: &#39;grid&#39;, gap: 24 }}&gt;
+    &lt;Dropdown label=&quot;Default&quot; options={opcoes} value=&quot;&quot; onChange={() =&gt; {}} /&gt;
+    &lt;Dropdown label=&quot;Filled&quot; options={opcoes} value=&quot;c&quot; onChange={() =&gt; {}} /&gt;
+    &lt;Dropdown label=&quot;Com X&quot; options={opcoes} value=&quot;r&quot; onChange={() =&gt; {}} onClear={() =&gt; {}} /&gt;
+    &lt;Dropdown label=&quot;Disabled&quot; options={opcoes} value=&quot;&quot; disabled onChange={() =&gt; {}} /&gt;
+    &lt;Dropdown label=&quot;Error&quot; options={opcoes} value=&quot;e&quot; error=&quot;Helper text&quot; onChange={() =&gt; {}} /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="componentes-botão-de-ícone"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="IconButton">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> IconButton</h2>
+      <div class="badges">
+        <label for="c-7-componentes-bot-o-de-cone-props" class="badge ok as-toggle">6 prop types</label>
+        
+        <label for="c-7-componentes-bot-o-de-cone-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/IconButton.stories.tsx">componentes-botão-de-ícone · ./src/components/IconButton.stories.tsx</div>
+    
+    <div class="hint">Icon Button do DS. Tipos: Tonal (verde claro), Grayscale (cinza) e Ghost (só o ícone). Tamanhos: Small 32, Regular 40 e Large 56. Estados: Default, Hover, Focus, Disabled, Alerta (Ghost) e Night mode.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-7-componentes-bot-o-de-cone-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-7-componentes-bot-o-de-cone-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">6 prop types</span>
+            </div>
+            <pre><code>Component: src/components/IconButton.tsx::IconButton</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Estado Alerta do DS (só no Ghost): ícone amarelo para chamar atenção.
+ */
+alert?: boolean = false
+
+/**
+ * Ícone (MonoIcon) ou texto curto como &quot;•••&quot;.
+ */
+children: ReactNode
+
+/**
+ * Tipo visual do DS (Type).
+ */
+kind?: &quot;tonal&quot; | &quot;grayscale&quot; | &quot;ghost&quot; = &#39;grayscale&#39;
+
+/**
+ * Nome acessível do botão, já que ele só tem ícone. Ex.: &quot;Notificações&quot;.
+ */
+label: string
+
+ref?: Ref&lt;HTMLButtonElement&gt; | undefined
+
+size?: &quot;small&quot; | &quot;regular&quot; | &quot;large&quot; = &#39;regular&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { IconButton, MonoIcon } from 'emed-design-system';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Padrao</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Padrao = () =&gt; (
+  &lt;IconButton label=&quot;Notificações&quot;&gt;
+    &lt;MonoIcon name=&quot;sino&quot; size={20} /&gt;
+  &lt;/IconButton&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Todos</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Todos = () =&gt; (
+  &lt;div style={{ display: &#39;grid&#39;, gridTemplateColumns: &#39;repeat(5, max-content)&#39;, gap: 16, alignItems: &#39;center&#39; }}&gt;
+    {([&#39;tonal&#39;, &#39;grayscale&#39;, &#39;ghost&#39;] as const).flatMap((t) =&gt; ([&#39;small&#39;, &#39;regular&#39;, &#39;large&#39;] as const).map((s) =&gt; (
+      &lt;&gt;
+        &lt;IconButton key={`${t}${s}a`} label={`${t} ${s}`} kind={t} size={s}&gt;&lt;MonoIcon name=&quot;sino&quot; size={s === &#39;small&#39; ? 16 : 20} /&gt;&lt;/IconButton&gt;
+        &lt;IconButton key={`${t}${s}d`} label={`${t} ${s} desabilitado`} kind={t} size={s} disabled&gt;&lt;MonoIcon name=&quot;sino&quot; size={s === &#39;small&#39; ? 16 : 20} /&gt;&lt;/IconButton&gt;
+        &lt;IconButton key={`${t}${s}b`} label={`${t} ${s} pontos`} kind={t} size={s}&gt;•••&lt;/IconButton&gt;
+        {t === &#39;ghost&#39; ? &lt;IconButton key={`${t}${s}c`} label={`${t} ${s} alerta`} kind=&quot;ghost&quot; size={s} alert&gt;&lt;MonoIcon name=&quot;alerta&quot; size={s === &#39;small&#39; ? 16 : 20} /&gt;&lt;/IconButton&gt; : &lt;span key={`${t}${s}x`} /&gt;}
+        &lt;span key={`${t}${s}y`} /&gt;
+      &lt;/&gt;
+    )))}
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="componentes-inline-message"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="InlineMessage">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> InlineMessage</h2>
+      <div class="badges">
+        <label for="c-8-componentes-inline-message-props" class="badge ok as-toggle">3 prop types</label>
+        
+        <label for="c-8-componentes-inline-message-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/InlineMessage.stories.tsx">componentes-inline-message · ./src/components/InlineMessage.stories.tsx</div>
+    
+    <div class="hint">Inline Message do DS: faixa de uma linha dentro da página, com ícone e botão de fechar. Erro usa role=&quot;alert&quot;; os demais, role=&quot;status&quot;.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-8-componentes-inline-message-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-8-componentes-inline-message-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">3 prop types</span>
+            </div>
+            <pre><code>Component: src/components/InlineMessage.tsx::InlineMessage</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>children: ReactNode
+
+onClose?: () =&gt; void
+
+tone?: &quot;warning&quot; | &quot;helper&quot; | &quot;success&quot; = &#39;helper&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { InlineMessage } from 'emed-design-system';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Todos</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Todos = () =&gt; (
+  &lt;div style={{ display: &#39;grid&#39;, gap: 16, width: 718 }}&gt;
+    &lt;InlineMessage tone=&quot;warning&quot; onClose={() =&gt; {}}&gt;Não foi possível salvar este horário.&lt;/InlineMessage&gt;
+    &lt;InlineMessage tone=&quot;helper&quot; onClose={() =&gt; {}}&gt;Revise este campo&lt;/InlineMessage&gt;
+    &lt;InlineMessage tone=&quot;success&quot; onClose={() =&gt; {}}&gt;Sucesso...&lt;/InlineMessage&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sem Fechar</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const SemFechar = () =&gt; (
+  &lt;InlineMessage tone=&quot;helper&quot;&gt;
+    Horário compartilhado com outro profissional.
+  &lt;/InlineMessage&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="componentes-item-de-menu"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="MenuItem">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> MenuItem</h2>
+      <div class="badges">
+        <label for="c-9-componentes-item-de-menu-props" class="badge ok as-toggle">4 prop types</label>
+        
+        <label for="c-9-componentes-item-de-menu-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/MenuItem.stories.tsx">componentes-item-de-menu · ./src/components/MenuItem.stories.tsx</div>
+    
+    <div class="hint">Menu-Item do DS (cabeçalho principal): 6 estados (Default, Hover, Focus, Active, Active/Hover, Active/Focus), com e sem seta e ícone, claro e Night mode.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-9-componentes-item-de-menu-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-9-componentes-item-de-menu-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">4 prop types</span>
+            </div>
+            <pre><code>Component: src/components/MenuItem.tsx::MenuItem</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * State Active do DS: item da página atual (texto verde e linha de 2 px embaixo).
+ */
+active?: boolean = false
+
+/**
+ * Só para documentar: força o visual de um estado sem interagir.
+ */
+forceState?: &quot;hover&quot; | &quot;focus&quot;
+
+/**
+ * Property Icon do DS: ícone antes do texto.
+ */
+icon?: ReactNode
+
+/**
+ * Property Tree do DS: mostra a seta de submenu.
+ */
+tree?: boolean = false</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { MenuItem } from 'emed-design-system';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Estados</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Estados = () =&gt; (
+  &lt;div style={{ display: &#39;grid&#39;, gridTemplateColumns: &#39;120px repeat(2, 1fr)&#39;, gap: &#39;16px 32px&#39;, alignItems: &#39;center&#39;, padding: 24, background: &#39;var(--emed-color-surface-default)&#39;, color: &#39;var(--emed-color-text-default)&#39;, fontFamily: &#39;var(--emed-font-family-base), sans-serif&#39;, fontSize: 12 }}&gt;
+    &lt;span /&gt;&lt;strong&gt;Sem submenu (Tree = No)&lt;/strong&gt;&lt;strong&gt;Com submenu (Tree = Yes)&lt;/strong&gt;
+    {states.map((s) =&gt; (
+      &lt;&gt;
+        &lt;span key={s.label}&gt;{s.label}&lt;/span&gt;
+        &lt;div&gt;&lt;MenuItem {...s.props}&gt;Menu Item&lt;/MenuItem&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;MenuItem tree {...s.props}&gt;Menu Item&lt;/MenuItem&gt;&lt;/div&gt;
+      &lt;/&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Padrao</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Padrao = () =&gt; &lt;MenuItem tree&gt;Agenda&lt;/MenuItem&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Ativo</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Ativo = () =&gt; &lt;MenuItem active&gt;Agenda&lt;/MenuItem&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="componentes-cabeçalho-de-página"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="PageHeader">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> PageHeader</h2>
+      <div class="badges">
+        <label for="c-10-componentes-cabe-alho-de-p-gina-props" class="badge ok as-toggle">6 prop types</label>
+        
+        <label for="c-10-componentes-cabe-alho-de-p-gina-stories" class="badge ok as-toggle">4 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/PageHeader.stories.tsx">componentes-cabeçalho-de-página · ./src/components/PageHeader.stories.tsx</div>
+    
+    <div class="hint">Cabeçalho de página do DS (Header): primeira linha (breadcrumb, voltar ou nenhuma), título e texto de apoio.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-10-componentes-cabe-alho-de-p-gina-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-10-componentes-cabe-alho-de-p-gina-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">6 prop types</span>
+            </div>
+            <pre><code>Component: src/components/PageHeader.tsx::PageHeader</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>actions?: ReactNode
+
+/**
+ * BgColor do DS: White ou Gray.
+ */
+background?: &quot;white&quot; | &quot;gray&quot; = &#39;white&#39;
+
+/**
+ * Navegação estrutural (Breadcrumb). Cada item menos o último pode ter link.
+ */
+breadcrumb?: { label: string; href?: string | undefined; }[]
+
+/**
+ * Primeira linha &quot;&lt;-&quot;: botão Voltar no lugar do breadcrumb.
+ */
+onBack?: () =&gt; void
+
+subtitle?: string
+
+title: string</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button, PageHeader, PatientHeader } from 'emed-design-system';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Com Breadcrumb</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ComBreadcrumb = () =&gt; (
+  &lt;PageHeader
+    title=&quot;Novo usuário&quot;
+    subtitle=&quot;Gerencie os cadastros do sistema eMed&quot;
+    breadcrumb={[{ label: &#39;Início&#39;, href: &#39;#&#39; }, { label: &#39;Cadastros&#39;, href: &#39;#&#39; }, { label: &#39;Novo usuário&#39; }]}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Com Voltar</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ComVoltar = () =&gt; (
+  &lt;PageHeader
+    title=&quot;Pendências de auditoria&quot;
+    subtitle=&quot;Lista de mensagens enviadas para a auditoria&quot;
+    onBack={() =&gt; {}}
+    background=&quot;gray&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sem Primeira Linha</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const SemPrimeiraLinha = () =&gt; (
+  &lt;PageHeader
+    title=&quot;Cadastros&quot;
+    subtitle=&quot;O que vamos cadastrar hoje?&quot;
+    actions={&lt;Button&gt;Novo cadastro&lt;/Button&gt;}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Prontuario</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Prontuario = () =&gt; &lt;PatientHeader name=&quot;Francisca Carolina Almeida&quot; age=&quot;38 anos, 10 meses e 24 dias&quot; sex=&quot;Feminino&quot; document=&quot;000-000-000.00&quot; plan=&quot;Unimed&quot; hasRes problems={[&#39;A32&#39;, &#39;J22&#39;, &#39;A77&#39;]} moreProblems={8} elapsed=&quot;25:01&quot; onPause={() =&gt; {}} onFinish={() =&gt; {}} onBackToAgenda={() =&gt; {}} /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="componentes-radio"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Radio">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Radio</h2>
+      <div class="badges">
+        <label for="c-11-componentes-radio-props" class="badge ok as-toggle">2 prop types</label>
+        
+        <label for="c-11-componentes-radio-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Radio.stories.tsx">componentes-radio · ./src/components/Radio.stories.tsx</div>
+    
+    <div class="hint">Radio Button do DS (16 px): escolha única entre várias opções. Estados: Rest, Hover, Active, Active Hover, Disabled, e Night mode. Usa o input nativo, então teclado e leitor de tela funcionam sem código extra.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-11-componentes-radio-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-11-componentes-radio-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">2 prop types</span>
+            </div>
+            <pre><code>Component: src/components/Radio.tsx::Radio</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>description?: ReactNode
+
+label: ReactNode</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Radio } from 'emed-design-system';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Grupo</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Grupo = () =&gt; {
+  const [v, set] = useState(&#39;a&#39;);
+  return (
+    &lt;fieldset style={{ border: 0, padding: 0, display: &#39;grid&#39;, gap: 12 }}&gt;
+      &lt;legend style={{ font: &#39;500 16px/1.5 var(--emed-font-family-base)&#39;, marginBottom: 8 }}&gt;Atendimento&lt;/legend&gt;
+      {[[&#39;a&#39;, &#39;Consulta&#39;], [&#39;b&#39;, &#39;Retorno&#39;], [&#39;c&#39;, &#39;Exame&#39;]].map(([id, l]) =&gt; &lt;Radio key={id} name=&quot;tipo&quot; label={l} checked={v === id} onChange={() =&gt; set(id)} /&gt;)}
+      &lt;Radio name=&quot;tipo&quot; label=&quot;Procedimento (indisponível)&quot; disabled /&gt;
+    &lt;/fieldset&gt;
+  );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Com Descricao</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ComDescricao = () =&gt; (
+  &lt;Radio
+    name=&quot;x&quot;
+    label=&quot;Consultório Centro&quot;
+    description=&quot;Av. Brasil, 800&quot;
+    defaultChecked
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="componentes-abas-com-rolagem"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ScrollTabs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ScrollTabs</h2>
+      <div class="badges">
+        <label for="c-12-componentes-abas-com-rolagem-props" class="badge ok as-toggle">3 prop types</label>
+        
+        <label for="c-12-componentes-abas-com-rolagem-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/ScrollTabs.stories.tsx">componentes-abas-com-rolagem · ./src/components/ScrollTabs.stories.tsx</div>
+    
+    <div class="hint">Abas do DS (Tab) com rolagem horizontal: a aba ativa sempre fica visível, com setas de teclado.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-12-componentes-abas-com-rolagem-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-12-componentes-abas-com-rolagem-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">3 prop types</span>
+            </div>
+            <pre><code>Component: src/components/ScrollTabs.tsx::ScrollTabs</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>active: number
+
+onChange: (index: number) =&gt; void
+
+tabs: (string | TabItem)[]</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { ScrollTabs } from 'emed-design-system';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Abas Do Prontuario</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const AbasDoProntuario = () =&gt; {
+  const [a, setA] = useState(0);
+  return &lt;ScrollTabs active={a} onChange={setA} tabs={[&#39;Atendimento&#39;, &#39;Ficha do paciente&#39;, &#39;Pré-natal gestante&#39;, &#39;Plano de cuidado&#39;, &#39;Puericultura&#39;, &#39;Solicitação de exames e cirurgias&#39;, &#39;Idoso bem cuidado&#39;, { label: &#39;Formulários&#39;, isNew: true }, { label: &#39;Familiar e Genograma&#39;, disabled: true }]} /&gt;;
+};</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="componentes-barra-de-pesquisa"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="SearchBar">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> SearchBar</h2>
+      <div class="badges">
+        <label for="c-13-componentes-barra-de-pesquisa-props" class="badge ok as-toggle">3 prop types</label>
+        
+        <label for="c-13-componentes-barra-de-pesquisa-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/SearchBar.stories.tsx">componentes-barra-de-pesquisa · ./src/components/SearchBar.stories.tsx</div>
+    
+    <div class="hint">Search Bar do DS (320 x 40, pílula): Default, Active (foco), Filling/Filled (com X para limpar) e Disabled, mais Night mode.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-13-componentes-barra-de-pesquisa-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-13-componentes-barra-de-pesquisa-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">3 prop types</span>
+            </div>
+            <pre><code>Component: src/components/SearchBar.tsx::SearchBar</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Nome acessível do campo, já que ele não tem rótulo visível. Ex.: &quot;Pesquisar paciente&quot;.
+ */
+label: string
+
+onClear?: () =&gt; void
+
+value: string</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { SearchBar } from 'emed-design-system';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Padrao</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Padrao = () =&gt; { const [v, set] = useState(&#39;&#39;); return &lt;SearchBar label=&quot;Pesquisar paciente&quot; value={v} onChange={(e) =&gt; set(e.target.value)} onClear={() =&gt; set(&#39;&#39;)} /&gt;; };</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Estados</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Estados = () =&gt; (
+  &lt;div style={{ display: &#39;grid&#39;, gap: 16 }}&gt;
+    &lt;SearchBar label=&quot;Vazio&quot; value=&quot;&quot; onChange={() =&gt; {}} /&gt;
+    &lt;SearchBar label=&quot;Preenchido&quot; value=&quot;Maria&quot; onChange={() =&gt; {}} onClear={() =&gt; {}} /&gt;
+    &lt;SearchBar label=&quot;Desabilitado&quot; value=&quot;&quot; disabled onChange={() =&gt; {}} /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="componentes-assistente-de-cadastro"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Stepper">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Stepper</h2>
+      <div class="badges">
+        <label for="c-14-componentes-assistente-de-cadastro-props" class="badge ok as-toggle">3 prop types</label>
+        
+        <label for="c-14-componentes-assistente-de-cadastro-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Stepper.stories.tsx">componentes-assistente-de-cadastro · ./src/components/Stepper.stories.tsx</div>
+    
+    <div class="hint">Assistente de cadastro do DS: etapas em Stepper Cell, com os estados Default, Concluído e Erro.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-14-componentes-assistente-de-cadastro-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-14-componentes-assistente-de-cadastro-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">3 prop types</span>
+            </div>
+            <pre><code>Component: src/components/Stepper.tsx::Stepper</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>layout?: &quot;side&quot; | &quot;accordion&quot; = &#39;side&#39;
+
+onFinish?: () =&gt; void
+
+steps: Step[]</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Stepper, TextField } from 'emed-design-system';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Cadastro</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Cadastro = () =&gt; {
+  return (
+    &lt;Stepper layout=&quot;side&quot;
+      steps={[
+        { title: &#39;Identificação do paciente&#39;, validate: () =&gt; ((document.getElementById(&#39;carteirinha&#39;) as HTMLInputElement | null)?.value ? null : &#39;O número da carteirinha é obrigatório&#39;),
+          content: &lt;div style={{ display: &#39;grid&#39;, gap: 12 }}&gt;&lt;TextField id=&quot;carteirinha&quot; label=&quot;Número da carteirinha&quot; required placeholder=&quot;0 0000 000000000000 0&quot; /&gt;&lt;TextField label=&quot;CPF&quot; placeholder=&quot;000.000.000-00&quot; /&gt;&lt;/div&gt; },
+        { title: &#39;Consultório e profissional&#39;, content: &lt;TextField label=&quot;Profissional&quot; placeholder=&quot;Selecionar&quot; /&gt; },
+        { title: &#39;Agendamento&#39;, content: &lt;TextField label=&quot;Data&quot; placeholder=&quot;11/01/2020&quot; /&gt; },
+        { title: &#39;Confirmação do agendamento&#39;, content: &lt;p&gt;Confira os dados e conclua o cadastro.&lt;/p&gt; },
+      ]}
+    /&gt;
+  );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Cadastro Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const CadastroMobile = () =&gt; (
+  &lt;Stepper layout=&quot;accordion&quot; steps={[
+    { title: &#39;Identificação do paciente&#39;, content: &lt;TextField label=&quot;Número da carteirinha&quot; placeholder=&quot;0 0000 000000000000 0&quot; /&gt; },
+    { title: &#39;Profissionais&#39;, content: &lt;TextField label=&quot;Profissional&quot; placeholder=&quot;Selecionar&quot; /&gt; },
+    { title: &#39;Salas&#39;, content: &lt;TextField label=&quot;Sala&quot; placeholder=&quot;Selecionar&quot; /&gt; },
+  ]} /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="componentes-switch"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Switch">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Switch</h2>
+      <div class="badges">
+        <label for="c-15-componentes-switch-props" class="badge ok as-toggle">4 prop types</label>
+        
+        <label for="c-15-componentes-switch-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Switch.stories.tsx">componentes-switch · ./src/components/Switch.stories.tsx</div>
+    
+    <div class="hint">Switch (on/off com efeito instantâneo). Estados do DS: Rest, Hover, Focus, Active, Active Hover, Active Focus, Disabled, e Night mode.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-15-componentes-switch-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-15-componentes-switch-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">4 prop types</span>
+            </div>
+            <pre><code>Component: src/components/Switch.tsx::Switch</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>checked: boolean
+
+forceState?: &quot;hover&quot; | &quot;focus&quot;
+
+/**
+ * Texto ao lado do Switch (no DS: &quot;Ativado&quot; / &quot;Desativado&quot;).
+ */
+label?: string
+
+onChange?: (checked: boolean) =&gt; void</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Switch } from 'emed-design-system';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Padrao</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Padrao = () =&gt; { const [on, set] = useState(false); return &lt;Switch checked={on} onChange={set} label={on ? &#39;Ativado&#39; : &#39;Desativado&#39;} /&gt;; };</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Estados</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Estados = () =&gt; (
+  &lt;div style={grid}&gt;
+    {[false, true].flatMap((on) =&gt; [
+      &lt;Switch key={`r${on}`} checked={on} label={on ? &#39;Ativado&#39; : &#39;Desativado&#39;} /&gt;,
+      &lt;Switch key={`h${on}`} checked={on} forceState=&quot;hover&quot; label=&quot;Hover&quot; /&gt;,
+      &lt;Switch key={`f${on}`} checked={on} forceState=&quot;focus&quot; label=&quot;Focus&quot; /&gt;,
+      &lt;Switch key={`d${on}`} checked={on} disabled label=&quot;Disabled&quot; /&gt;,
+    ])}
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="componentes-tag-e-chip"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Tagechip">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Tagechip</h2>
+      <div class="badges">
+        <label for="c-16-componentes-tag-e-chip-props" class="badge ok as-toggle">3 prop types</label>
+        
+        <label for="c-16-componentes-tag-e-chip-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Tag.stories.tsx">componentes-tag-e-chip · ./src/components/Tag.stories.tsx</div>
+    
+    <div class="hint">Tag: informa um estado. Não é clicável.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-16-componentes-tag-e-chip-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-16-componentes-tag-e-chip-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">3 prop types</span>
+            </div>
+            <pre><code>Component: src/components/Tag.tsx::Tag</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>children: ReactNode
+
+style?: &quot;fill&quot; | &quot;light&quot; | &quot;outline&quot; = &#39;light&#39;
+
+tone?: &quot;green&quot; | &quot;yellow&quot; | &quot;red&quot; | &quot;system&quot; | &quot;gray&quot; = &#39;gray&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Chip, Tag } from 'emed-design-system';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Tags</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Tags = () =&gt; (
+  &lt;div style={{ display: &#39;grid&#39;, gap: 12 }}&gt;
+    {styles.map((s) =&gt; (
+      &lt;div key={s} style={{ display: &#39;flex&#39;, gap: 8 }}&gt;
+        {tones.map((t) =&gt; &lt;Tag key={t} tone={t} style={s}&gt;{t === &#39;gray&#39; ? &#39;Retorno&#39; : t === &#39;green&#39; ? &#39;Confirmado&#39; : t === &#39;yellow&#39; ? &#39;Próximo&#39; : t === &#39;red&#39; ? &#39;Atrasado&#39; : &#39;Teleconsulta&#39;}&lt;/Tag&gt;)}
+      &lt;/div&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Chips</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Chips = () =&gt; {
+  const [sel, setSel] = useState(&#39;Todos&#39;);
+  return &lt;div style={{ display: &#39;flex&#39;, gap: 8 }}&gt;{[&#39;Todos&#39;, &#39;Dra. Ana&#39;, &#39;Dr. Paulo&#39;].map((n) =&gt; &lt;Chip key={n} selected={sel === n} onClick={() =&gt; setSel(n)}&gt;{n}&lt;/Chip&gt;)}&lt;Chip disabled&gt;Indisponível&lt;/Chip&gt;&lt;/div&gt;;
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Colored Chips</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ColoredChips = () =&gt; (
+  &lt;div style={{ display: &#39;flex&#39;, gap: 8 }}&gt;
+    &lt;Chip tone=&quot;success&quot; selected&gt;Confirmado&lt;/Chip&gt;&lt;Chip tone=&quot;warning&quot; selected&gt;Pendente&lt;/Chip&gt;&lt;Chip tone=&quot;error&quot; selected&gt;Faltou&lt;/Chip&gt;&lt;Chip tone=&quot;success&quot;&gt;Confirmado&lt;/Chip&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="componentes-campo-de-texto"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="TextField">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> TextField</h2>
+      <div class="badges">
+        <label for="c-17-componentes-campo-de-texto-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-17-componentes-campo-de-texto-info" class="badge info as-toggle">1 info</label>
+        <label for="c-17-componentes-campo-de-texto-stories" class="badge ok as-toggle">6 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/TextField.stories.tsx">componentes-campo-de-texto · ./src/components/TextField.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-17-componentes-campo-de-texto-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-17-componentes-campo-de-texto-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-17-componentes-campo-de-texto-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">4 prop types</span>
+            </div>
+            <pre><code>Component: src/components/TextField.tsx::TextField</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Estado Error do DS: mensagem de erro, anel de alerta.
+ */
+error?: string
+
+/**
+ * Estado Feedback do DS: mensagem de confirmação.
+ */
+feedback?: string
+
+hint?: string
+
+label: string</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { TextField } from 'emed-design-system';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; &lt;TextField label=&quot;Número da carteirinha&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Required</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Required = () =&gt; &lt;TextField label=&quot;Número da carteirinha&quot; required /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Hint</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithHint = () =&gt; (
+  &lt;TextField label=&quot;Número da carteirinha&quot; hint=&quot;Como está na carteirinha.&quot; /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Error</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithError = () =&gt; (
+  &lt;TextField
+    label=&quot;Número da carteirinha&quot;
+    required
+    error=&quot;O número da carteirinha é obrigatório&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Feedback</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithFeedback = () =&gt; (
+  &lt;TextField
+    label=&quot;Número da carteirinha&quot;
+    defaultValue=&quot;0 0000 000000000000 0&quot;
+    feedback=&quot;Carteirinha válida&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Disabled = () =&gt; (
+  &lt;TextField
+    label=&quot;Número da carteirinha&quot;
+    disabled
+    defaultValue=&quot;0 0000 000000000000 0&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="componentes-toast-e-mensagem"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Toast">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Toast</h2>
+      <div class="badges">
+        <label for="c-18-componentes-toast-e-mensagem-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-18-componentes-toast-e-mensagem-info" class="badge info as-toggle">1 info</label>
+        <label for="c-18-componentes-toast-e-mensagem-stories" class="badge ok as-toggle">4 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Toast.stories.tsx">componentes-toast-e-mensagem · ./src/components/Toast.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-18-componentes-toast-e-mensagem-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-18-componentes-toast-e-mensagem-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-18-componentes-toast-e-mensagem-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">4 prop types</span>
+            </div>
+            <pre><code>Component: src/components/Toast.tsx::Toast</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>children?: ReactNode
+
+onClose?: () =&gt; void
+
+title: string
+
+tone?: &quot;success&quot; | &quot;warning&quot; | &quot;helper&quot; | &quot;info&quot; = &#39;info&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Toast } from 'emed-design-system';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Info</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Info = () =&gt; (
+  &lt;Toast title=&quot;Agenda atualizada&quot; tone=&quot;info&quot; onClose={() =&gt; {}}&gt;
+    Os horários foram sincronizados.
+  &lt;/Toast&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Success</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Success = () =&gt; (
+  &lt;Toast title=&quot;Cadastro concluído&quot; tone=&quot;success&quot; onClose={() =&gt; {}}&gt;
+    Paciente cadastrado com sucesso.
+  &lt;/Toast&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Helper</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Helper = () =&gt; (
+  &lt;Toast title=&quot;Paciente aguarda há 20 min&quot; tone=&quot;helper&quot; onClose={() =&gt; {}}&gt;
+    Paciente avisado por mensagem.
+  &lt;/Toast&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Warning</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Warning = () =&gt; (
+  &lt;Toast title=&quot;Não foi possível salvar&quot; tone=&quot;warning&quot; onClose={() =&gt; {}}&gt;
+    Confira a conexão e tente de novo.
+  &lt;/Toast&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="vitrine-visão-geral"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Visãogeral">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Visãogeral</h2>
+      <div class="badges">
+        <label for="c-19-vitrine-vis-o-geral-err" class="badge err as-toggle">API error</label>
+        <label for="c-19-vitrine-vis-o-geral-info" class="badge info as-toggle">1 info</label>
+        <label for="c-19-vitrine-vis-o-geral-stories" class="badge ok as-toggle">4 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Vitrine.stories.tsx">vitrine-visão-geral · ./src/components/Vitrine.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-19-vitrine-vis-o-geral-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-19-vitrine-vis-o-geral-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-19-vitrine-vis-o-geral-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+src/components/Vitrine.stories.tsx: (14:0)
+&gt; 14 | const meta: Meta = {
+     | ^
+
+./src/components/Vitrine.stories.tsx:
+import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;;
+import { useState } from &#39;react&#39;;
+import { Button } from &#39;./Button&#39;;
+import { Tag, Chip } from &#39;./Tag&#39;;
+import { TextField } from &#39;./TextField&#39;;
+import { Toast } from &#39;./Toast&#39;;
+import { AppointmentCard } from &#39;./AppointmentCard&#39;;
+import { MainHeader } from &#39;./MainHeader&#39;;
+import { ScrollTabs } from &#39;./ScrollTabs&#39;;
+import { PageHeader } from &#39;./PageHeader&#39;;
+import { AvatarMenu } from &#39;./AvatarMenu&#39;;
+import { ActionsMenu } from &#39;./ActionsMenu&#39;;
+
+const meta: Meta = {
+  title: &#39;Vitrine/Visão geral&#39;,
+  parameters: { layout: &#39;fullscreen&#39;, docs: { description: { component: &#39;Os componentes juntos, para ver o sistema como um todo. Alterne o tema na barra superior.&#39; } } },
+};
+export default meta;
+
+const box: React.CSSProperties = { padding: 32, background: &#39;var(--emed-color-surface-default)&#39;, color: &#39;var(--emed-color-text-default)&#39;, fontFamily: &#39;var(--emed-font-family-base), sans-serif&#39; };
+const h: React.CSSProperties = { margin: &#39;0 0 12px&#39;, fontSize: 14, fontWeight: 600, color: &#39;var(--emed-color-text-muted)&#39;, textTransform: &#39;uppercase&#39;, letterSpacing: 1 };
+const row: React.CSSProperties = { display: &#39;flex&#39;, gap: 12, flexWrap: &#39;wrap&#39;, alignItems: &#39;center&#39; };
+
+export const Botoes: StoryObj = {
+  render: () =&gt; (
+    &lt;div style={{ ...box, width: 900 }}&gt;
+      &lt;p style={h}&gt;Botões&lt;/p&gt;
+      &lt;div style={row}&gt;&lt;Button&gt;Filled&lt;/Button&gt;&lt;Button variant=&quot;tonal&quot;&gt;Tonal&lt;/Button&gt;&lt;Button variant=&quot;outline&quot;&gt;Outline&lt;/Button&gt;&lt;Button variant=&quot;ghost&quot;&gt;Ghost&lt;/Button&gt;&lt;Button variant=&quot;pill&quot;&gt;Pill&lt;/Button&gt;&lt;Button variant=&quot;text&quot;&gt;Text&lt;/Button&gt;&lt;Button variant=&quot;danger&quot;&gt;Danger&lt;/Button&gt;&lt;/div&gt;
+      &lt;p style={{ ...h, marginTop: 24 }}&gt;Estados&lt;/p&gt;
+      &lt;div style={row}&gt;&lt;Button&gt;Padrão&lt;/Button&gt;&lt;Button disabled&gt;Desabilitado&lt;/Button&gt;&lt;Button loading&gt;Carregando&lt;/Button&gt;&lt;Button variant=&quot;outline&quot; disabled&gt;Desabilitado&lt;/Button&gt;&lt;/div&gt;
+      &lt;p style={{ ...h, marginTop: 24 }}&gt;Tag e chip&lt;/p&gt;
+      &lt;div style={row}&gt;&lt;Tag tone=&quot;gray&quot;&gt;Retorno&lt;/Tag&gt;&lt;Tag tone=&quot;green&quot; style=&quot;fill&quot;&gt;Confirmado&lt;/Tag&gt;&lt;Tag tone=&quot;yellow&quot;&gt;Próximo&lt;/Tag&gt;&lt;Tag tone=&quot;red&quot; style=&quot;fill&quot;&gt;Atrasado&lt;/Tag&gt;&lt;Tag tone=&quot;system&quot; style=&quot;outline&quot;&gt;Teleconsulta&lt;/Tag&gt;&lt;Chip selected&gt;Todos&lt;/Chip&gt;&lt;Chip&gt;Dra. Ana&lt;/Chip&gt;&lt;Chip tone=&quot;error&quot; selected&gt;Faltou&lt;/Chip&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  ),
+};
+
+export const Formulario: StoryObj = {
+  render: () =&gt; (
+    &lt;div style={{ ...box, width: 900 }}&gt;
+      &lt;p style={h}&gt;Campo de texto e mensagens&lt;/p&gt;
+      &lt;div style={{ ...row, alignItems: &#39;flex-start&#39; }}&gt;
+        &lt;TextField label=&quot;Número da carteirinha&quot; required defaultValue=&quot;0 0000 000000000000 0&quot; feedback=&quot;Carteirinha válida&quot; /&gt;
+        &lt;TextField label=&quot;CPF&quot; required error=&quot;O CPF é obrigatório&quot; /&gt;
+        &lt;TextField label=&quot;E-mail&quot; disabled defaultValue=&quot;usuario@mail.com&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div style={{ ...row, marginTop: 24, alignItems: &#39;flex-start&#39; }}&gt;
+        &lt;Toast onClose={() =&gt; {}} tone=&quot;success&quot; title=&quot;Cadastro concluído&quot;&gt;Paciente cadastrado com sucesso.&lt;/Toast&gt;
+        &lt;Toast onClose={() =&gt; {}} tone=&quot;warning&quot; title=&quot;Não foi possível salvar&quot;&gt;Confira a conexão e tente de novo.&lt;/Toast&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  ),
+};
+
+export const Agenda: StoryObj = {
+  render: () =&gt; (
+    &lt;div style={{ ...box, width: 820, display: &#39;grid&#39;, gap: 8 }}&gt;
+      &lt;p style={h}&gt;Cartão da agenda: tipos&lt;/p&gt;
+      &lt;AppointmentCard time=&quot;07:50&quot; type=&quot;present&quot; patient=&quot;Dérick Cabral Castanheira&quot; plan=&quot;Unimed&quot; tags={[&#39;Retorno&#39;]} onView={() =&gt; {}} /&gt;
+      &lt;AppointmentCard time=&quot;08:00&quot; patient=&quot;Maria Oliveira&quot; plan=&quot;Particular&quot; tags={[&#39;Procedimento&#39;, &#39;Teleconsulta&#39;]} observation=&quot;O paciente possui mobilidade reduzida e precisa de outra sala.&quot; onView={() =&gt; {}} /&gt;
+      &lt;AppointmentCard time=&quot;08:30&quot; type=&quot;error&quot; patient=&quot;José Abílio Viana&quot; plan=&quot;Unimed&quot; onView={() =&gt; {}} /&gt;
+      &lt;AppointmentCard time=&quot;08:45&quot; type=&quot;empty&quot; /&gt;
+      &lt;AppointmentCard time=&quot;09:00&quot; type=&quot;locked&quot; reason=&quot;Reunião da equipe&quot; /&gt;
+      &lt;AppointmentCard time=&quot;09:30&quot; type=&quot;canceled&quot; patient=&quot;Ana Paula Souza&quot; plan=&quot;Unimed&quot; /&gt;
+    &lt;/div&gt;
+  ),
+};
+
+export const Cabecalho: StoryObj = {
+  render: () =&gt; {
+    const [a, setA] = useState(0);
+    const [dark, setDark] = useState(false);
+    return (
+      &lt;div style={{ ...box, padding: 0, width: 1100, minHeight: 420 }}&gt;
+        &lt;MainHeader active=&quot;Agenda&quot; items={[{ label: &#39;Início&#39; }, { label: &#39;Agenda&#39;, menu: true }, { label: &#39;Pacientes&#39;, menu: true }, { label: &#39;Configurações&#39;, menu: true }, { label: &#39;Cadastros&#39;, menu: true }, { label: &#39;Relatórios&#39; }]}
+          user={&lt;AvatarMenu name=&quot;Maria Cristina&quot; company=&quot;Nome da empresa&quot; role=&quot;Consultório Campo Largo&quot; selectedId=&quot;campo-largo&quot; options={[{ id: &#39;campo-largo&#39;, label: &#39;Consultório Campo Largo&#39; }, { id: &#39;centro&#39;, label: &#39;Consultório Centro&#39; }]} /&gt;}
+          actions={&lt;ActionsMenu darkMode={dark} onDarkModeChange={(d) =&gt; { setDark(d); document.documentElement.setAttribute(&#39;data-theme&#39;, d ? &#39;dark&#39; : &#39;light&#39;); }} /&gt;} /&gt;
+        &lt;main&gt;
+        &lt;PageHeader title=&quot;Novo usuário&quot; subtitle=&quot;Gerencie os cadastros do sistema eMed&quot; breadcrumb={[{ label: &#39;Início&#39;, href: &#39;#&#39; }, { label: &#39;Cadastros&#39;, href: &#39;#&#39; }, { label: &#39;Novo usuário&#39; }]} actions={&lt;Button&gt;Salvar e avançar&lt;/Button&gt;} /&gt;
+        &lt;div style={{ padding: &#39;0 63px&#39; }}&gt;
+          &lt;ScrollTabs active={a} onChange={setA} tabs={[&#39;Atendimento&#39;, &#39;Ficha do paciente&#39;, &#39;Pré-natal gestante&#39;, &#39;Plano de cuidado&#39;, &#39;Puericultura&#39;, &#39;Solicitação de exames e cirurgias&#39;, &#39;Idoso bem cuidado&#39;, { label: &#39;Formulários&#39;, isNew: true }]} /&gt;
+        &lt;/div&gt;
+        &lt;/main&gt;
+      &lt;/div&gt;
+    );
+  },
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import {
+  ActionsMenu,
+  AppointmentCard,
+  AvatarMenu,
+  Button,
+  Chip,
+  MainHeader,
+  PageHeader,
+  ScrollTabs,
+  Tag,
+  TextField,
+  Toast,
+} from 'emed-design-system';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Botoes</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Botoes = () =&gt; (
+  &lt;div style={{ ...box, width: 900 }}&gt;
+    &lt;p style={h}&gt;Botões&lt;/p&gt;
+    &lt;div style={row}&gt;&lt;Button&gt;Filled&lt;/Button&gt;&lt;Button variant=&quot;tonal&quot;&gt;Tonal&lt;/Button&gt;&lt;Button variant=&quot;outline&quot;&gt;Outline&lt;/Button&gt;&lt;Button variant=&quot;ghost&quot;&gt;Ghost&lt;/Button&gt;&lt;Button variant=&quot;pill&quot;&gt;Pill&lt;/Button&gt;&lt;Button variant=&quot;text&quot;&gt;Text&lt;/Button&gt;&lt;Button variant=&quot;danger&quot;&gt;Danger&lt;/Button&gt;&lt;/div&gt;
+    &lt;p style={{ ...h, marginTop: 24 }}&gt;Estados&lt;/p&gt;
+    &lt;div style={row}&gt;&lt;Button&gt;Padrão&lt;/Button&gt;&lt;Button disabled&gt;Desabilitado&lt;/Button&gt;&lt;Button loading&gt;Carregando&lt;/Button&gt;&lt;Button variant=&quot;outline&quot; disabled&gt;Desabilitado&lt;/Button&gt;&lt;/div&gt;
+    &lt;p style={{ ...h, marginTop: 24 }}&gt;Tag e chip&lt;/p&gt;
+    &lt;div style={row}&gt;&lt;Tag tone=&quot;gray&quot;&gt;Retorno&lt;/Tag&gt;&lt;Tag tone=&quot;green&quot; style=&quot;fill&quot;&gt;Confirmado&lt;/Tag&gt;&lt;Tag tone=&quot;yellow&quot;&gt;Próximo&lt;/Tag&gt;&lt;Tag tone=&quot;red&quot; style=&quot;fill&quot;&gt;Atrasado&lt;/Tag&gt;&lt;Tag tone=&quot;system&quot; style=&quot;outline&quot;&gt;Teleconsulta&lt;/Tag&gt;&lt;Chip selected&gt;Todos&lt;/Chip&gt;&lt;Chip&gt;Dra. Ana&lt;/Chip&gt;&lt;Chip tone=&quot;error&quot; selected&gt;Faltou&lt;/Chip&gt;&lt;/div&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Formulario</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Formulario = () =&gt; (
+  &lt;div style={{ ...box, width: 900 }}&gt;
+    &lt;p style={h}&gt;Campo de texto e mensagens&lt;/p&gt;
+    &lt;div style={{ ...row, alignItems: &#39;flex-start&#39; }}&gt;
+      &lt;TextField label=&quot;Número da carteirinha&quot; required defaultValue=&quot;0 0000 000000000000 0&quot; feedback=&quot;Carteirinha válida&quot; /&gt;
+      &lt;TextField label=&quot;CPF&quot; required error=&quot;O CPF é obrigatório&quot; /&gt;
+      &lt;TextField label=&quot;E-mail&quot; disabled defaultValue=&quot;usuario@mail.com&quot; /&gt;
+    &lt;/div&gt;
+    &lt;div style={{ ...row, marginTop: 24, alignItems: &#39;flex-start&#39; }}&gt;
+      &lt;Toast onClose={() =&gt; {}} tone=&quot;success&quot; title=&quot;Cadastro concluído&quot;&gt;Paciente cadastrado com sucesso.&lt;/Toast&gt;
+      &lt;Toast onClose={() =&gt; {}} tone=&quot;warning&quot; title=&quot;Não foi possível salvar&quot;&gt;Confira a conexão e tente de novo.&lt;/Toast&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Agenda</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Agenda = () =&gt; (
+  &lt;div style={{ ...box, width: 820, display: &#39;grid&#39;, gap: 8 }}&gt;
+    &lt;p style={h}&gt;Cartão da agenda: tipos&lt;/p&gt;
+    &lt;AppointmentCard time=&quot;07:50&quot; type=&quot;present&quot; patient=&quot;Dérick Cabral Castanheira&quot; plan=&quot;Unimed&quot; tags={[&#39;Retorno&#39;]} onView={() =&gt; {}} /&gt;
+    &lt;AppointmentCard time=&quot;08:00&quot; patient=&quot;Maria Oliveira&quot; plan=&quot;Particular&quot; tags={[&#39;Procedimento&#39;, &#39;Teleconsulta&#39;]} observation=&quot;O paciente possui mobilidade reduzida e precisa de outra sala.&quot; onView={() =&gt; {}} /&gt;
+    &lt;AppointmentCard time=&quot;08:30&quot; type=&quot;error&quot; patient=&quot;José Abílio Viana&quot; plan=&quot;Unimed&quot; onView={() =&gt; {}} /&gt;
+    &lt;AppointmentCard time=&quot;08:45&quot; type=&quot;empty&quot; /&gt;
+    &lt;AppointmentCard time=&quot;09:00&quot; type=&quot;locked&quot; reason=&quot;Reunião da equipe&quot; /&gt;
+    &lt;AppointmentCard time=&quot;09:30&quot; type=&quot;canceled&quot; patient=&quot;Ana Paula Souza&quot; plan=&quot;Unimed&quot; /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Cabecalho</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Cabecalho = () =&gt; {
+  const [a, setA] = useState(0);
+  const [dark, setDark] = useState(false);
+  return (
+    &lt;div style={{ ...box, padding: 0, width: 1100, minHeight: 420 }}&gt;
+      &lt;MainHeader active=&quot;Agenda&quot; items={[{ label: &#39;Início&#39; }, { label: &#39;Agenda&#39;, menu: true }, { label: &#39;Pacientes&#39;, menu: true }, { label: &#39;Configurações&#39;, menu: true }, { label: &#39;Cadastros&#39;, menu: true }, { label: &#39;Relatórios&#39; }]}
+        user={&lt;AvatarMenu name=&quot;Maria Cristina&quot; company=&quot;Nome da empresa&quot; role=&quot;Consultório Campo Largo&quot; selectedId=&quot;campo-largo&quot; options={[{ id: &#39;campo-largo&#39;, label: &#39;Consultório Campo Largo&#39; }, { id: &#39;centro&#39;, label: &#39;Consultório Centro&#39; }]} /&gt;}
+        actions={&lt;ActionsMenu darkMode={dark} onDarkModeChange={(d) =&gt; { setDark(d); document.documentElement.setAttribute(&#39;data-theme&#39;, d ? &#39;dark&#39; : &#39;light&#39;); }} /&gt;} /&gt;
+      &lt;main&gt;
+      &lt;PageHeader title=&quot;Novo usuário&quot; subtitle=&quot;Gerencie os cadastros do sistema eMed&quot; breadcrumb={[{ label: &#39;Início&#39;, href: &#39;#&#39; }, { label: &#39;Cadastros&#39;, href: &#39;#&#39; }, { label: &#39;Novo usuário&#39; }]} actions={&lt;Button&gt;Salvar e avançar&lt;/Button&gt;} /&gt;
+      &lt;div style={{ padding: &#39;0 63px&#39; }}&gt;
+        &lt;ScrollTabs active={a} onChange={setA} tabs={[&#39;Atendimento&#39;, &#39;Ficha do paciente&#39;, &#39;Pré-natal gestante&#39;, &#39;Plano de cuidado&#39;, &#39;Puericultura&#39;, &#39;Solicitação de exames e cirurgias&#39;, &#39;Idoso bem cuidado&#39;, { label: &#39;Formulários&#39;, isNew: true }]} /&gt;
+      &lt;/div&gt;
+      &lt;/main&gt;
+    &lt;/div&gt;
+  );
+};</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+    </div>
+    <div class="error-groups" role="region" aria-label="API error groups">
+        <section class="group">
+          <input id="no-component-found-toggle" class="group-tg" type="checkbox" hidden />
+          <label for="no-component-found-toggle" class="group-header">
+            <span class="caret">▸</span>
+            <span class="group-title">No component found</span>
+            <span class="group-count">1</span>
+          </label>
+          <div class="group-cards">
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Visãogeral">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Visãogeral</h2>
+      <div class="badges">
+        <label for="c-error-0-vitrine-vis-o-geral-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-0-vitrine-vis-o-geral-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-0-vitrine-vis-o-geral-stories" class="badge ok as-toggle">4 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Vitrine.stories.tsx">vitrine-visão-geral · ./src/components/Vitrine.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-0-vitrine-vis-o-geral-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-0-vitrine-vis-o-geral-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-0-vitrine-vis-o-geral-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+src/components/Vitrine.stories.tsx: (14:0)
+&gt; 14 | const meta: Meta = {
+     | ^
+
+./src/components/Vitrine.stories.tsx:
+import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;;
+import { useState } from &#39;react&#39;;
+import { Button } from &#39;./Button&#39;;
+import { Tag, Chip } from &#39;./Tag&#39;;
+import { TextField } from &#39;./TextField&#39;;
+import { Toast } from &#39;./Toast&#39;;
+import { AppointmentCard } from &#39;./AppointmentCard&#39;;
+import { MainHeader } from &#39;./MainHeader&#39;;
+import { ScrollTabs } from &#39;./ScrollTabs&#39;;
+import { PageHeader } from &#39;./PageHeader&#39;;
+import { AvatarMenu } from &#39;./AvatarMenu&#39;;
+import { ActionsMenu } from &#39;./ActionsMenu&#39;;
+
+const meta: Meta = {
+  title: &#39;Vitrine/Visão geral&#39;,
+  parameters: { layout: &#39;fullscreen&#39;, docs: { description: { component: &#39;Os componentes juntos, para ver o sistema como um todo. Alterne o tema na barra superior.&#39; } } },
+};
+export default meta;
+
+const box: React.CSSProperties = { padding: 32, background: &#39;var(--emed-color-surface-default)&#39;, color: &#39;var(--emed-color-text-default)&#39;, fontFamily: &#39;var(--emed-font-family-base), sans-serif&#39; };
+const h: React.CSSProperties = { margin: &#39;0 0 12px&#39;, fontSize: 14, fontWeight: 600, color: &#39;var(--emed-color-text-muted)&#39;, textTransform: &#39;uppercase&#39;, letterSpacing: 1 };
+const row: React.CSSProperties = { display: &#39;flex&#39;, gap: 12, flexWrap: &#39;wrap&#39;, alignItems: &#39;center&#39; };
+
+export const Botoes: StoryObj = {
+  render: () =&gt; (
+    &lt;div style={{ ...box, width: 900 }}&gt;
+      &lt;p style={h}&gt;Botões&lt;/p&gt;
+      &lt;div style={row}&gt;&lt;Button&gt;Filled&lt;/Button&gt;&lt;Button variant=&quot;tonal&quot;&gt;Tonal&lt;/Button&gt;&lt;Button variant=&quot;outline&quot;&gt;Outline&lt;/Button&gt;&lt;Button variant=&quot;ghost&quot;&gt;Ghost&lt;/Button&gt;&lt;Button variant=&quot;pill&quot;&gt;Pill&lt;/Button&gt;&lt;Button variant=&quot;text&quot;&gt;Text&lt;/Button&gt;&lt;Button variant=&quot;danger&quot;&gt;Danger&lt;/Button&gt;&lt;/div&gt;
+      &lt;p style={{ ...h, marginTop: 24 }}&gt;Estados&lt;/p&gt;
+      &lt;div style={row}&gt;&lt;Button&gt;Padrão&lt;/Button&gt;&lt;Button disabled&gt;Desabilitado&lt;/Button&gt;&lt;Button loading&gt;Carregando&lt;/Button&gt;&lt;Button variant=&quot;outline&quot; disabled&gt;Desabilitado&lt;/Button&gt;&lt;/div&gt;
+      &lt;p style={{ ...h, marginTop: 24 }}&gt;Tag e chip&lt;/p&gt;
+      &lt;div style={row}&gt;&lt;Tag tone=&quot;gray&quot;&gt;Retorno&lt;/Tag&gt;&lt;Tag tone=&quot;green&quot; style=&quot;fill&quot;&gt;Confirmado&lt;/Tag&gt;&lt;Tag tone=&quot;yellow&quot;&gt;Próximo&lt;/Tag&gt;&lt;Tag tone=&quot;red&quot; style=&quot;fill&quot;&gt;Atrasado&lt;/Tag&gt;&lt;Tag tone=&quot;system&quot; style=&quot;outline&quot;&gt;Teleconsulta&lt;/Tag&gt;&lt;Chip selected&gt;Todos&lt;/Chip&gt;&lt;Chip&gt;Dra. Ana&lt;/Chip&gt;&lt;Chip tone=&quot;error&quot; selected&gt;Faltou&lt;/Chip&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  ),
+};
+
+export const Formulario: StoryObj = {
+  render: () =&gt; (
+    &lt;div style={{ ...box, width: 900 }}&gt;
+      &lt;p style={h}&gt;Campo de texto e mensagens&lt;/p&gt;
+      &lt;div style={{ ...row, alignItems: &#39;flex-start&#39; }}&gt;
+        &lt;TextField label=&quot;Número da carteirinha&quot; required defaultValue=&quot;0 0000 000000000000 0&quot; feedback=&quot;Carteirinha válida&quot; /&gt;
+        &lt;TextField label=&quot;CPF&quot; required error=&quot;O CPF é obrigatório&quot; /&gt;
+        &lt;TextField label=&quot;E-mail&quot; disabled defaultValue=&quot;usuario@mail.com&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div style={{ ...row, marginTop: 24, alignItems: &#39;flex-start&#39; }}&gt;
+        &lt;Toast onClose={() =&gt; {}} tone=&quot;success&quot; title=&quot;Cadastro concluído&quot;&gt;Paciente cadastrado com sucesso.&lt;/Toast&gt;
+        &lt;Toast onClose={() =&gt; {}} tone=&quot;warning&quot; title=&quot;Não foi possível salvar&quot;&gt;Confira a conexão e tente de novo.&lt;/Toast&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  ),
+};
+
+export const Agenda: StoryObj = {
+  render: () =&gt; (
+    &lt;div style={{ ...box, width: 820, display: &#39;grid&#39;, gap: 8 }}&gt;
+      &lt;p style={h}&gt;Cartão da agenda: tipos&lt;/p&gt;
+      &lt;AppointmentCard time=&quot;07:50&quot; type=&quot;present&quot; patient=&quot;Dérick Cabral Castanheira&quot; plan=&quot;Unimed&quot; tags={[&#39;Retorno&#39;]} onView={() =&gt; {}} /&gt;
+      &lt;AppointmentCard time=&quot;08:00&quot; patient=&quot;Maria Oliveira&quot; plan=&quot;Particular&quot; tags={[&#39;Procedimento&#39;, &#39;Teleconsulta&#39;]} observation=&quot;O paciente possui mobilidade reduzida e precisa de outra sala.&quot; onView={() =&gt; {}} /&gt;
+      &lt;AppointmentCard time=&quot;08:30&quot; type=&quot;error&quot; patient=&quot;José Abílio Viana&quot; plan=&quot;Unimed&quot; onView={() =&gt; {}} /&gt;
+      &lt;AppointmentCard time=&quot;08:45&quot; type=&quot;empty&quot; /&gt;
+      &lt;AppointmentCard time=&quot;09:00&quot; type=&quot;locked&quot; reason=&quot;Reunião da equipe&quot; /&gt;
+      &lt;AppointmentCard time=&quot;09:30&quot; type=&quot;canceled&quot; patient=&quot;Ana Paula Souza&quot; plan=&quot;Unimed&quot; /&gt;
+    &lt;/div&gt;
+  ),
+};
+
+export const Cabecalho: StoryObj = {
+  render: () =&gt; {
+    const [a, setA] = useState(0);
+    const [dark, setDark] = useState(false);
+    return (
+      &lt;div style={{ ...box, padding: 0, width: 1100, minHeight: 420 }}&gt;
+        &lt;MainHeader active=&quot;Agenda&quot; items={[{ label: &#39;Início&#39; }, { label: &#39;Agenda&#39;, menu: true }, { label: &#39;Pacientes&#39;, menu: true }, { label: &#39;Configurações&#39;, menu: true }, { label: &#39;Cadastros&#39;, menu: true }, { label: &#39;Relatórios&#39; }]}
+          user={&lt;AvatarMenu name=&quot;Maria Cristina&quot; company=&quot;Nome da empresa&quot; role=&quot;Consultório Campo Largo&quot; selectedId=&quot;campo-largo&quot; options={[{ id: &#39;campo-largo&#39;, label: &#39;Consultório Campo Largo&#39; }, { id: &#39;centro&#39;, label: &#39;Consultório Centro&#39; }]} /&gt;}
+          actions={&lt;ActionsMenu darkMode={dark} onDarkModeChange={(d) =&gt; { setDark(d); document.documentElement.setAttribute(&#39;data-theme&#39;, d ? &#39;dark&#39; : &#39;light&#39;); }} /&gt;} /&gt;
+        &lt;main&gt;
+        &lt;PageHeader title=&quot;Novo usuário&quot; subtitle=&quot;Gerencie os cadastros do sistema eMed&quot; breadcrumb={[{ label: &#39;Início&#39;, href: &#39;#&#39; }, { label: &#39;Cadastros&#39;, href: &#39;#&#39; }, { label: &#39;Novo usuário&#39; }]} actions={&lt;Button&gt;Salvar e avançar&lt;/Button&gt;} /&gt;
+        &lt;div style={{ padding: &#39;0 63px&#39; }}&gt;
+          &lt;ScrollTabs active={a} onChange={setA} tabs={[&#39;Atendimento&#39;, &#39;Ficha do paciente&#39;, &#39;Pré-natal gestante&#39;, &#39;Plano de cuidado&#39;, &#39;Puericultura&#39;, &#39;Solicitação de exames e cirurgias&#39;, &#39;Idoso bem cuidado&#39;, { label: &#39;Formulários&#39;, isNew: true }]} /&gt;
+        &lt;/div&gt;
+        &lt;/main&gt;
+      &lt;/div&gt;
+    );
+  },
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import {
+  ActionsMenu,
+  AppointmentCard,
+  AvatarMenu,
+  Button,
+  Chip,
+  MainHeader,
+  PageHeader,
+  ScrollTabs,
+  Tag,
+  TextField,
+  Toast,
+} from 'emed-design-system';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Botoes</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Botoes = () =&gt; (
+  &lt;div style={{ ...box, width: 900 }}&gt;
+    &lt;p style={h}&gt;Botões&lt;/p&gt;
+    &lt;div style={row}&gt;&lt;Button&gt;Filled&lt;/Button&gt;&lt;Button variant=&quot;tonal&quot;&gt;Tonal&lt;/Button&gt;&lt;Button variant=&quot;outline&quot;&gt;Outline&lt;/Button&gt;&lt;Button variant=&quot;ghost&quot;&gt;Ghost&lt;/Button&gt;&lt;Button variant=&quot;pill&quot;&gt;Pill&lt;/Button&gt;&lt;Button variant=&quot;text&quot;&gt;Text&lt;/Button&gt;&lt;Button variant=&quot;danger&quot;&gt;Danger&lt;/Button&gt;&lt;/div&gt;
+    &lt;p style={{ ...h, marginTop: 24 }}&gt;Estados&lt;/p&gt;
+    &lt;div style={row}&gt;&lt;Button&gt;Padrão&lt;/Button&gt;&lt;Button disabled&gt;Desabilitado&lt;/Button&gt;&lt;Button loading&gt;Carregando&lt;/Button&gt;&lt;Button variant=&quot;outline&quot; disabled&gt;Desabilitado&lt;/Button&gt;&lt;/div&gt;
+    &lt;p style={{ ...h, marginTop: 24 }}&gt;Tag e chip&lt;/p&gt;
+    &lt;div style={row}&gt;&lt;Tag tone=&quot;gray&quot;&gt;Retorno&lt;/Tag&gt;&lt;Tag tone=&quot;green&quot; style=&quot;fill&quot;&gt;Confirmado&lt;/Tag&gt;&lt;Tag tone=&quot;yellow&quot;&gt;Próximo&lt;/Tag&gt;&lt;Tag tone=&quot;red&quot; style=&quot;fill&quot;&gt;Atrasado&lt;/Tag&gt;&lt;Tag tone=&quot;system&quot; style=&quot;outline&quot;&gt;Teleconsulta&lt;/Tag&gt;&lt;Chip selected&gt;Todos&lt;/Chip&gt;&lt;Chip&gt;Dra. Ana&lt;/Chip&gt;&lt;Chip tone=&quot;error&quot; selected&gt;Faltou&lt;/Chip&gt;&lt;/div&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Formulario</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Formulario = () =&gt; (
+  &lt;div style={{ ...box, width: 900 }}&gt;
+    &lt;p style={h}&gt;Campo de texto e mensagens&lt;/p&gt;
+    &lt;div style={{ ...row, alignItems: &#39;flex-start&#39; }}&gt;
+      &lt;TextField label=&quot;Número da carteirinha&quot; required defaultValue=&quot;0 0000 000000000000 0&quot; feedback=&quot;Carteirinha válida&quot; /&gt;
+      &lt;TextField label=&quot;CPF&quot; required error=&quot;O CPF é obrigatório&quot; /&gt;
+      &lt;TextField label=&quot;E-mail&quot; disabled defaultValue=&quot;usuario@mail.com&quot; /&gt;
+    &lt;/div&gt;
+    &lt;div style={{ ...row, marginTop: 24, alignItems: &#39;flex-start&#39; }}&gt;
+      &lt;Toast onClose={() =&gt; {}} tone=&quot;success&quot; title=&quot;Cadastro concluído&quot;&gt;Paciente cadastrado com sucesso.&lt;/Toast&gt;
+      &lt;Toast onClose={() =&gt; {}} tone=&quot;warning&quot; title=&quot;Não foi possível salvar&quot;&gt;Confira a conexão e tente de novo.&lt;/Toast&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Agenda</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Agenda = () =&gt; (
+  &lt;div style={{ ...box, width: 820, display: &#39;grid&#39;, gap: 8 }}&gt;
+    &lt;p style={h}&gt;Cartão da agenda: tipos&lt;/p&gt;
+    &lt;AppointmentCard time=&quot;07:50&quot; type=&quot;present&quot; patient=&quot;Dérick Cabral Castanheira&quot; plan=&quot;Unimed&quot; tags={[&#39;Retorno&#39;]} onView={() =&gt; {}} /&gt;
+    &lt;AppointmentCard time=&quot;08:00&quot; patient=&quot;Maria Oliveira&quot; plan=&quot;Particular&quot; tags={[&#39;Procedimento&#39;, &#39;Teleconsulta&#39;]} observation=&quot;O paciente possui mobilidade reduzida e precisa de outra sala.&quot; onView={() =&gt; {}} /&gt;
+    &lt;AppointmentCard time=&quot;08:30&quot; type=&quot;error&quot; patient=&quot;José Abílio Viana&quot; plan=&quot;Unimed&quot; onView={() =&gt; {}} /&gt;
+    &lt;AppointmentCard time=&quot;08:45&quot; type=&quot;empty&quot; /&gt;
+    &lt;AppointmentCard time=&quot;09:00&quot; type=&quot;locked&quot; reason=&quot;Reunião da equipe&quot; /&gt;
+    &lt;AppointmentCard time=&quot;09:30&quot; type=&quot;canceled&quot; patient=&quot;Ana Paula Souza&quot; plan=&quot;Unimed&quot; /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Cabecalho</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Cabecalho = () =&gt; {
+  const [a, setA] = useState(0);
+  const [dark, setDark] = useState(false);
+  return (
+    &lt;div style={{ ...box, padding: 0, width: 1100, minHeight: 420 }}&gt;
+      &lt;MainHeader active=&quot;Agenda&quot; items={[{ label: &#39;Início&#39; }, { label: &#39;Agenda&#39;, menu: true }, { label: &#39;Pacientes&#39;, menu: true }, { label: &#39;Configurações&#39;, menu: true }, { label: &#39;Cadastros&#39;, menu: true }, { label: &#39;Relatórios&#39; }]}
+        user={&lt;AvatarMenu name=&quot;Maria Cristina&quot; company=&quot;Nome da empresa&quot; role=&quot;Consultório Campo Largo&quot; selectedId=&quot;campo-largo&quot; options={[{ id: &#39;campo-largo&#39;, label: &#39;Consultório Campo Largo&#39; }, { id: &#39;centro&#39;, label: &#39;Consultório Centro&#39; }]} /&gt;}
+        actions={&lt;ActionsMenu darkMode={dark} onDarkModeChange={(d) =&gt; { setDark(d); document.documentElement.setAttribute(&#39;data-theme&#39;, d ? &#39;dark&#39; : &#39;light&#39;); }} /&gt;} /&gt;
+      &lt;main&gt;
+      &lt;PageHeader title=&quot;Novo usuário&quot; subtitle=&quot;Gerencie os cadastros do sistema eMed&quot; breadcrumb={[{ label: &#39;Início&#39;, href: &#39;#&#39; }, { label: &#39;Cadastros&#39;, href: &#39;#&#39; }, { label: &#39;Novo usuário&#39; }]} actions={&lt;Button&gt;Salvar e avançar&lt;/Button&gt;} /&gt;
+      &lt;div style={{ padding: &#39;0 63px&#39; }}&gt;
+        &lt;ScrollTabs active={a} onChange={setA} tabs={[&#39;Atendimento&#39;, &#39;Ficha do paciente&#39;, &#39;Pré-natal gestante&#39;, &#39;Plano de cuidado&#39;, &#39;Puericultura&#39;, &#39;Solicitação de exames e cirurgias&#39;, &#39;Idoso bem cuidado&#39;, { label: &#39;Formulários&#39;, isNew: true }]} /&gt;
+      &lt;/div&gt;
+      &lt;/main&gt;
+    &lt;/div&gt;
+  );
+};</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article></div>
+        </section>
+      </div>
+    
+    
+  </div>
+</main>
+</body>
+</html>  

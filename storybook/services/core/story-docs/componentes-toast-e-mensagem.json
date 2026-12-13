@@ -1,0 +1,201 @@
+{
+  "components": {
+    "componentes-toast-e-mensagem": {
+      "id": "componentes-toast-e-mensagem",
+      "name": "Toast",
+      "path": "./src/components/Toast.stories.tsx",
+      "import": "import { Toast } from 'emed-design-system';",
+      "stories": {
+        "componentes-toast-e-mensagem--info": {
+          "id": "componentes-toast-e-mensagem--info",
+          "name": "Info",
+          "snippet": "const Info = () => (\n  <Toast title=\"Agenda atualizada\" tone=\"info\" onClose={() => {}}>\n    Os horários foram sincronizados.\n  </Toast>\n);",
+          "template": [
+            "const Info = () => (\n  <Toast",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Agenda atualizada\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"info\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": " onClose={() => {}}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "tone",
+                "onClose",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Os horários foram sincronizados.",
+              "space": "\n    "
+            },
+            "\n  </Toast>\n);"
+          ]
+        },
+        "componentes-toast-e-mensagem--success": {
+          "id": "componentes-toast-e-mensagem--success",
+          "name": "Success",
+          "snippet": "const Success = () => (\n  <Toast title=\"Cadastro concluído\" tone=\"success\" onClose={() => {}}>\n    Paciente cadastrado com sucesso.\n  </Toast>\n);",
+          "template": [
+            "const Success = () => (\n  <Toast",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Cadastro concluído\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"success\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": " onClose={() => {}}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "tone",
+                "onClose",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Paciente cadastrado com sucesso.",
+              "space": "\n    "
+            },
+            "\n  </Toast>\n);"
+          ]
+        },
+        "componentes-toast-e-mensagem--helper": {
+          "id": "componentes-toast-e-mensagem--helper",
+          "name": "Helper",
+          "snippet": "const Helper = () => (\n  <Toast title=\"Paciente aguarda há 20 min\" tone=\"helper\" onClose={() => {}}>\n    Paciente avisado por mensagem.\n  </Toast>\n);",
+          "template": [
+            "const Helper = () => (\n  <Toast",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Paciente aguarda há 20 min\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"helper\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": " onClose={() => {}}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "tone",
+                "onClose",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Paciente avisado por mensagem.",
+              "space": "\n    "
+            },
+            "\n  </Toast>\n);"
+          ]
+        },
+        "componentes-toast-e-mensagem--warning": {
+          "id": "componentes-toast-e-mensagem--warning",
+          "name": "Warning",
+          "snippet": "const Warning = () => (\n  <Toast title=\"Não foi possível salvar\" tone=\"warning\" onClose={() => {}}>\n    Confira a conexão e tente de novo.\n  </Toast>\n);",
+          "template": [
+            "const Warning = () => (\n  <Toast",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Não foi possível salvar\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"warning\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": " onClose={() => {}}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "tone",
+                "onClose",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Confira a conexão e tente de novo.",
+              "space": "\n    "
+            },
+            "\n  </Toast>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

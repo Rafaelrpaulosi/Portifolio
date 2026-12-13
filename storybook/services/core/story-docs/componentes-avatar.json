@@ -1,0 +1,53 @@
+{
+  "components": {
+    "componentes-avatar": {
+      "id": "componentes-avatar",
+      "name": "AvatarMenu",
+      "path": "./src/components/AvatarMenu.stories.tsx",
+      "import": "import { AvatarMenu } from 'emed-design-system';",
+      "stories": {
+        "componentes-avatar--profissional-de-saude": {
+          "id": "componentes-avatar--profissional-de-saude",
+          "name": "Profissional De Saude",
+          "snippet": "const ProfissionalDeSaude = () => {\n  const [sel, setSel] = useState('campo-largo');\n  return <Box><AvatarMenu name=\"Maria Cristina\" company=\"Nome da empresa\" role={consultorios.find((o) => o.id === sel)?.label} options={consultorios} selectedId={sel} onSelect={setSel} /></Box>;\n};",
+          "template": [
+            "const ProfissionalDeSaude = () => {\n  const [sel, setSel] = useState('campo-largo');\n  return <Box><AvatarMenu name=\"Maria Cristina\" company=\"Nome da empresa\" role={consultorios.find((o) => o.id === sel)?.label} options={consultorios} selectedId={sel} onSelect={setSel} /></Box>;\n};"
+          ]
+        },
+        "componentes-avatar--portal-do-paciente": {
+          "id": "componentes-avatar--portal-do-paciente",
+          "name": "Portal Do Paciente",
+          "snippet": "const PortalDoPaciente = () => <Box><AvatarMenu profile=\"client-portal\" name=\"Joaquim Teixeira Mendes\" company=\"0 000 000000000000 0\" role=\"Unimed\" /></Box>;",
+          "template": [
+            "const PortalDoPaciente = () => <Box><AvatarMenu profile=\"client-portal\" name=\"Joaquim Teixeira Mendes\" company=\"0 000 000000000000 0\" role=\"Unimed\" /></Box>;"
+          ]
+        },
+        "componentes-avatar--administrador": {
+          "id": "componentes-avatar--administrador",
+          "name": "Administrador",
+          "snippet": "const Administrador = () => <Box><AvatarMenu profile=\"admin\" name=\"Administrador\" company=\"Nome da empresa\" /></Box>;",
+          "template": [
+            "const Administrador = () => <Box><AvatarMenu profile=\"admin\" name=\"Administrador\" company=\"Nome da empresa\" /></Box>;"
+          ]
+        },
+        "componentes-avatar--master": {
+          "id": "componentes-avatar--master",
+          "name": "Master",
+          "snippet": "const Master = () => {\n  const [sel, setSel] = useState('c1');\n  const clientes: AvatarOption[] = [{ id: 'c1', label: 'Cliente' }, { id: 'c2', label: 'Clínica Vida' }, { id: 'c3', label: 'Hospital Central' }];\n  return <Box><AvatarMenu profile=\"master\" name=\"Master\" role={clientes.find((o) => o.id === sel)?.label} options={clientes} selectedId={sel} title=\"Selecionar cliente\" onSelect={setSel} /></Box>;\n};",
+          "template": [
+            "const Master = () => {\n  const [sel, setSel] = useState('c1');\n  const clientes: AvatarOption[] = [{ id: 'c1', label: 'Cliente' }, { id: 'c2', label: 'Clínica Vida' }, { id: 'c3', label: 'Hospital Central' }];\n  return <Box><AvatarMenu profile=\"master\" name=\"Master\" role={clientes.find((o) => o.id === sel)?.label} options={clientes} selectedId={sel} title=\"Selecionar cliente\" onSelect={setSel} /></Box>;\n};"
+          ]
+        },
+        "componentes-avatar--selecionar-profissional": {
+          "id": "componentes-avatar--selecionar-profissional",
+          "name": "Selecionar Profissional",
+          "snippet": "const SelecionarProfissional = () => {\n  const [sel, setSel] = useState('maria');\n  return <Box><AvatarMenu name=\"Maria Cristina\" company=\"Nome da empresa\" role={profissionais.find((o) => o.id === sel)?.label} options={profissionais} selectedId={sel} title=\"Selecionar profissional\" onSelect={setSel} /></Box>;\n};",
+          "template": [
+            "const SelecionarProfissional = () => {\n  const [sel, setSel] = useState('maria');\n  return <Box><AvatarMenu name=\"Maria Cristina\" company=\"Nome da empresa\" role={profissionais.find((o) => o.id === sel)?.label} options={profissionais} selectedId={sel} title=\"Selecionar profissional\" onSelect={setSel} /></Box>;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -23,7 +23,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230D0D0D'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='700' text-anchor='middle' fill='%23C8F060'%3ERP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="img/hero-bg.webp">
+<link rel="preload" as="image" href="img/hero/dispositivos-4k.webp" imagesrcset="img/hero/dispositivos-960.webp 960w, img/hero/dispositivos-1920.webp 1920w, img/hero/dispositivos-4k.webp 3840w" imagesizes="100vw">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Rafael Paulosi","jobTitle":"Product Designer","url":"https://rafaelrpaulosi.github.io/Portifolio/","sameAs":["https://www.linkedin.com/in/rafaelpaulosi","https://medium.com/@rafael.rpaulosi"],"knowsAbout":["Product Design","UX Design","Design Systems","UX Research","IA aplicada ao design"]}</script>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Roboto:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <noscript><style>.cards-animating .project-card{opacity:1!important;transform:none!important;} .cards-animating .card-img-wrap img{opacity:1!important;}</style></noscript>
@@ -36,7 +36,7 @@
   --hero-gradient: linear-gradient(to right,rgba(13,13,13,1) 0%,rgba(13,13,13,0.85) 40%,rgba(13,13,13,0.3) 70%,rgba(13,13,13,0.15) 100%);
 }
 [data-theme="light"]{
-  --bg:#F5F3EE;--surface:#FFFFFF;--surface2:#EFEFEA;
+  --bg:#FAFAF8;--surface:#FFFFFF;--surface2:#EFEFEA;
   --border:rgba(0,0,0,0.08);--border-hover:rgba(0,0,0,0.18);
   --text:#1A1814;--muted:#55524A;--accent:#466400;--accent-ink:#FFFFFF;
   --hero-gradient: linear-gradient(to right,rgba(245,243,238,1) 0%,rgba(245,243,238,0.9) 42%,rgba(245,243,238,0.5) 72%,rgba(245,243,238,0.35) 100%);
@@ -1516,9 +1516,9 @@ footer {
 .ev26{padding:0 var(--pad) 40px !important;border-top:1px solid var(--border);}
 .ev26 h2,.ev26 h3,.ev26 h4{font-weight:400;margin:0;}
 .ev26>*{max-width:1280px;margin-left:auto;margin-right:auto;box-sizing:border-box;}
-.ev26-hero{padding:112px 0 80px;}
+.ev26-hero{padding:64px 0 48px;}
 .ev26-tag{display:inline-block;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;font-weight:700;background:var(--accent);color:var(--accent-ink);padding:8px 16px;border-radius:999px;}
-.ev26-title{font-family:"Playfair Display",serif;font-size:clamp(44px,7vw,96px);line-height:1.02;letter-spacing:-0.02em;color:var(--text);margin:28px 0 28px !important;}
+.ev26-title{font-family:"Playfair Display",serif;font-size:clamp(32px,3.4vw,48px);line-height:1.12;letter-spacing:-0.02em;color:var(--text);margin:20px 0 !important;}
 .ev26-lead{font-size:18px;line-height:1.7;color:var(--muted);max-width:760px;margin:0;}
 .ev26-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-top:56px;}
 .ev26-stats--3{grid-template-columns:repeat(3,1fr);margin-top:32px;}
@@ -1569,7 +1569,7 @@ footer {
   .ev26-contrast,.ev26-stats--3{grid-template-columns:1fr;}
 }
 @media(max-width:900px){
-  .ev26-hero{padding:72px 0 48px;}
+  .ev26-hero{padding:48px 0 32px;}
   .ev26-duo,.ev26-who,.ev26-errs{grid-template-columns:1fr;}
   .ev26-sec{padding:48px 0;}
 }
@@ -1789,9 +1789,14 @@ body > footer{max-width:none !important;padding-left:max(var(--pad), calc((100% 
 @media(max-width:1000px){.hp-icons{grid-template-columns:repeat(6,minmax(0,1fr)) !important;}}
 @media(max-width:700px){.hp-icons{grid-template-columns:repeat(4,minmax(0,1fr)) !important;}}
 
-/* Faixas alternadas: tema e tema oposto */
-html:not([data-theme="light"]) :is(#projetos,#sobre,#outros,#formacao,.case-content .sg-section,.case-content .resultados-section,#evolucao-2026){--bg:#F5F3EE;--surface:#FFFFFF;--surface2:#EFEFEA;--border:rgba(0,0,0,0.08);--border-hover:rgba(0,0,0,0.18);--text:#1A1814;--muted:#55524A;--accent:#466400;--accent-ink:#FFFFFF;background:var(--bg) !important;color:var(--text);color-scheme:light;}
-html[data-theme="light"] :is(#projetos,#sobre,#outros,#formacao,.case-content .sg-section,.case-content .resultados-section,#evolucao-2026){--bg:#0D0D0D;--surface:#161616;--surface2:#1E1E1E;--border:rgba(255,255,255,0.08);--border-hover:rgba(255,255,255,0.18);--text:#F0EDE6;--muted:#9C9C94;--accent:#C8F060;--accent-ink:#0D0D0D;background:var(--bg) !important;color:var(--text);color-scheme:dark;}
+/* Contraste por seção: cinzas no modo sombra, pastéis no modo luz. */
+:is(#projetos,#formacao,.case-content .sg-section){--bg:#181818;--surface:#222222;--surface2:#2B2B2B;background:var(--bg) !important;}
+:is(#sobre,#estudos,.case-content .resultados-section){--bg:#232323;--surface:#2C2C2C;--surface2:#353535;background:var(--bg) !important;}
+:is(#outros,#evolucao-2026){--bg:#141414;--surface:#202020;--surface2:#292929;background:var(--bg) !important;}
+[data-theme="light"] :is(#projetos,#formacao,.case-content .sg-section){--bg:#EEF4EF;--surface:#FFFFFF;--surface2:#E3EDE5;}
+[data-theme="light"] :is(#sobre,#estudos,.case-content .resultados-section){--bg:#F1EFF7;--surface:#FFFFFF;--surface2:#E7E3F0;}
+[data-theme="light"] :is(#outros,#evolucao-2026){--bg:#F9F1E7;--surface:#FFFFFF;--surface2:#F0E5D7;}
+
 :is(#projetos,#sobre,#outros,#formacao,.case-content .sg-section,.case-content .resultados-section,#evolucao-2026){border-top:0 !important;border-bottom:0 !important;}
 /* Biblioteca de ícones exportada do Figma */
 .hp-icons{grid-template-columns:repeat(10,minmax(0,1fr)) !important;gap:8px !important;}
@@ -1837,8 +1842,8 @@ html[data-theme="light"] :is(#projetos,#sobre,#outros,#formacao,.case-content .s
 .agl-tile{padding:0 !important;}
 .agl .agl-tile img{width:100% !important;height:100% !important;max-width:none !important;max-height:none !important;object-fit:contain !important;object-position:center !important;transform:none !important;border-radius:0 !important;}
 .agl-tile{background:var(--tb,#FFFFFF) !important;border-radius:24px !important;overflow:hidden !important;}
-/* Topo no formato Apple: texto menor sobre a imagem */
-.hero.hero--apple{background:var(--bg) !important;background-image:none !important;min-height:0 !important;display:grid !important;grid-template-columns:minmax(0,1fr);padding:96px var(--pad) 64px !important;text-align:center;-webkit-mask-image:none !important;mask-image:none !important;}
+/* Topo: fotografia escura dos dispositivos, com texto no respiro da imagem. */
+.hero.hero--apple{color:var(--text);background:var(--bg) !important;background-image:none !important;min-height:0 !important;display:grid !important;grid-template-columns:minmax(0,1fr);padding:96px var(--pad) 64px !important;text-align:center;-webkit-mask-image:none !important;mask-image:none !important;}
 .hero--apple::before{display:none !important;}
 .hx-top{grid-area:1/1;align-self:start;position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;max-width:820px;margin:0 auto;padding-top:28px;}
 .hero--apple .hero-disponivel{align-self:center !important;margin:0 0 16px !important;font-size:12px !important;}
@@ -1847,12 +1852,13 @@ html[data-theme="light"] :is(#projetos,#sobre,#outros,#formacao,.case-content .s
 .hx-sub{font-size:15px;line-height:1.55;color:var(--muted);max-width:560px;margin:0;}
 .hero--apple .hero-cta{justify-content:center;margin-top:20px;}
 .hero--apple .hero-cta .ev26-btn{height:42px;padding:0 20px;font-size:14px;}
-.hx-devices{grid-area:1/1;--dw:100vw;width:var(--dw);max-width:none;margin:0 0 0 calc((100% - var(--dw)) / 2);position:relative;z-index:1;}
-.hx-devices::after{content:"";position:absolute;left:0;right:0;top:0;height:78%;background:linear-gradient(var(--bg) 0%,var(--bg) 40%,color-mix(in srgb,var(--bg) 70%,transparent) 58%,transparent 100%);pointer-events:none;}
+.hx-devices{grid-area:2/1;--dw:100vw;width:var(--dw);max-width:none;margin:-13vw 0 0 calc((100% - var(--dw)) / 2);position:relative;z-index:1;}
+.hx-devices::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,transparent 16%,transparent 94%,var(--bg) 100%);pointer-events:none;}
 .hx-devices img{display:block;width:100%;height:auto;}
 .hx-devices img.is-fallback{aspect-ratio:2/1;object-fit:cover;object-position:center 70%;border-radius:0;}
-.hero--apple .hero-stats{grid-row:2;justify-self:center;display:inline-flex !important;margin:36px auto 0 !important;}
-@media(max-width:800px){.hx-top{grid-area:auto;padding-top:20px;}.hx-devices{grid-area:auto;--dw:100vw;margin-top:28px;}.hx-devices::after{display:none;}.hx-devices img.is-fallback{border-radius:0;}.hero--apple .hero-stats{grid-row:auto;}.hero.hero--apple{padding:96px 20px 48px !important;}.hero--apple .hx-title{font-size:clamp(32px,9vw,44px);}}
+[data-theme="light"] .hx-devices::after{display:block;background:linear-gradient(180deg,var(--bg) 0%,transparent 20%,transparent 96%,var(--bg) 100%);}
+.hero--apple .hero-stats{grid-row:3;justify-self:center;display:inline-flex !important;margin:36px auto 0 !important;}
+@media(max-width:800px){.hx-top{grid-area:auto;padding-top:20px;}.hx-devices{grid-area:auto;--dw:100vw;margin-top:0;}.hx-devices::after{display:none;}.hx-devices img.is-fallback{border-radius:0;}.hero--apple .hero-stats{grid-row:auto;}.hero.hero--apple{padding:96px 20px 48px !important;}.hero--apple .hx-title{font-size:clamp(32px,9vw,44px);}}
 /* Ajustes da rodada final do detector */
 .intro-section .intro-text{max-width:62ch !important;}
 .resultados-text .section-body{max-width:60ch !important;}
@@ -2227,6 +2233,67 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
 }
 .hero-year{color:var(--text);padding:14px 8px;border-radius:100px;border:1px solid var(--border-hover);background:var(--surface);background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
 </style>
+<style>
+/* Legendas dos exemplos: alinhadas às imagens, fora de contornos. */
+.ev26 .ev26-panel.ev26-example{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;border:0 !important;}
+.ev26 .ev26-example figcaption{width:min(100%,var(--example-width));margin:18px 0 0 !important;padding:0 0 24px;text-align:left;font-size:14px !important;line-height:1.6;}
+.ev26 .ev26-example figcaption b{display:block;margin-bottom:4px;font-weight:600;}
+.ev26 .ev26-example figcaption span{display:block;color:var(--muted);}
+.ev26 .ev26-duo:has(.ev26-example){gap:32px;align-items:start;}
+</style>
+<style>
+/* Marcas em movimento atrás dos números do topo. */
+.hx-brands{grid-row:3;position:relative;isolation:isolate;width:100vw;min-height:156px;margin:24px 0 0 calc((100% - 100vw)/2);display:grid;place-items:center;}
+.hx-brand-marquee{position:absolute;inset:0;display:flex;align-items:center;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);}
+.hx-brand-track{display:flex;width:max-content;animation:hx-brand-scroll 64s linear infinite;will-change:transform;}
+.hx-brand-group{display:flex;align-items:center;flex:0 0 auto;gap:64px;padding:0 64px 0 0;margin:0;list-style:none;}
+.hx-brand-group li{display:flex;align-items:center;justify-content:center;flex:0 0 200px;width:200px;height:80px;}
+.hx-brands{--brand-ink:var(--text);--brand-opacity:1;}
+.hx-brand-logo{display:block;width:135px;height:42px;color:var(--brand-ink);fill:currentColor;opacity:var(--brand-opacity);shape-rendering:geometricPrecision;}
+.hx-brand-logo--yuni,.hx-brand-logo--nexdom{height:46.5px;}
+
+.hero--apple .hx-brands .hero-stats{position:relative;z-index:1;grid-row:auto;justify-self:center;margin:0 !important;}
+.hx-brands-toggle{position:absolute;z-index:2;right:clamp(20px,4vw,64px);bottom:0;display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid var(--border);border-radius:50%;background:var(--bg);color:var(--muted);cursor:pointer;}
+.hx-brands-toggle:hover{color:var(--text);border-color:var(--border-hover);}
+.hx-brands-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:4px;}
+.hx-brands-toggle svg{width:14px;height:14px;grid-area:1/1;}
+.hx-brand-play{display:none;}
+.hx-brands[data-paused="true"] .hx-brand-track,.hx-brand-marquee:hover .hx-brand-track{animation-play-state:paused;}
+.hx-brands[data-paused="true"] .hx-brand-pause{display:none;}
+.hx-brands[data-paused="true"] .hx-brand-play{display:block;}
+@keyframes hx-brand-scroll{to{transform:translateX(-50%);}}
+@media(max-width:600px){.hx-brands{grid-row:auto;min-height:196px;margin-top:16px;}.hx-brand-marquee{inset:0 0 auto;height:96px;}.hx-brand-group{gap:40px;padding-right:40px;}.hx-brand-group li{flex-basis:160px;width:160px;}.hx-brand-logo{width:108px;height:36px;}.hx-brand-logo--yuni,.hx-brand-logo--nexdom{height:40.5px;}.hero--apple .hx-brands .hero-stats{align-self:end;margin-bottom:16px !important;}.hx-brands-toggle{bottom:116px;}}
+@media(prefers-reduced-motion:reduce){.hx-brand-track{animation:none;will-change:auto;}.hx-brands-toggle{display:none;}}
+</style>
+<style>
+/* Imagens de destaque sem contorno externo; abas sobre o fundo do tema. */
+.em1 .em1-shot{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;border:0 !important;border-radius:0 !important;background:transparent !important;box-shadow:none !important;}
+.em1 .em1-shot img{box-shadow:none !important;}
+.em1 .em1-hl--wide{grid-template-columns:minmax(0,1fr);}
+.em1 .em1-tabs{width:100%;min-width:0;padding:0 !important;border-radius:0 !important;background:transparent !important;overflow-x:auto !important;overflow-y:hidden !important;scrollbar-color:var(--border-hover) transparent;}
+.em1-tabs-strip{--em1-tab-accent:#54A275;display:flex;justify-content:space-between;gap:24px;width:1440px;height:34px;padding:0 64px;border-bottom:1px solid var(--border);font-family:"Roboto",Arial,sans-serif;font-size:14px;line-height:20px;color:var(--muted);}
+.em1-tabs-strip span{position:relative;display:flex;align-items:center;flex:0 0 auto;white-space:nowrap;}
+.em1-tabs-strip .em1-tab-active{color:var(--em1-tab-accent);font-weight:500;}
+.em1-tab-active::after{content:"";position:absolute;left:-16px;right:-16px;bottom:-1px;height:3px;border-radius:99px;background:var(--em1-tab-accent);}
+</style>
+<style>
+/* Contorno sobre a área exata da captura, sem recortar os cantos originais. */
+.em1 .em1-shot:not(.em1-tabs){position:relative;--shot-radius:clamp(2px,.65vw,8px);}
+.em1 .em1-shot:not(.em1-tabs)::after{content:"";position:absolute;inset:0;box-sizing:border-box;border:1px solid var(--border);border-radius:var(--shot-radius);pointer-events:none;}
+.em1 .em1-shot:not(.em1-tabs) img{border-radius:var(--shot-radius) !important;}
+.em1 .em1-shot.em1-shot--bare img{border-radius:0 !important;}
+</style>
+<style>
+/* Catálogo real do Design System, incluído nos arquivos do portfólio. */
+.ev26-storybook{scroll-margin-top:96px;}
+.ev26-storybook-head{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:20px;}
+.ev26-storybook-head .ev26-btn{flex-shrink:0;gap:10px;}
+.ev26-storybook-head svg{width:16px;height:16px;}
+.ev26-storybook .ev26-p{max-width:760px;}
+.ev26-storybook-frame{height:560px;margin-top:28px;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--surface);}
+.ev26-storybook-frame iframe{display:block;width:100%;height:100%;border:0;}
+@media(max-width:700px){.ev26-storybook-head{align-items:flex-start;flex-direction:column;gap:20px;}.ev26-storybook-frame{height:560px;border-radius:12px;}}
+</style>
 </head>
 <body>
 
@@ -2263,12 +2330,47 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
   </div>
   </div>
   <figure class="hx-devices">
-    <img src="img/hero/dispositivos.webp" onerror="this.onerror=null;this.src='img/hero-bg.webp';this.classList.add('is-fallback')" width="2400" height="1200" loading="eager" fetchpriority="high" decoding="async" alt="Computador com o eMed4all, celular com o app da Unimed e iPad com o tCuida">
+    <img src="img/hero/dispositivos-4k.webp" srcset="img/hero/dispositivos-960.webp 960w, img/hero/dispositivos-1920.webp 1920w, img/hero/dispositivos-4k.webp 3840w" sizes="100vw" onerror="this.onerror=null;this.src='img/hero-bg.webp';this.classList.add('is-fallback')" width="3840" height="1920" loading="eager" fetchpriority="high" decoding="async" alt="MacBook com o eMed4all, iPhone com o aplicativo da Unimed e iPad com o tCuida sobre uma mesa">
   </figure>
-  <div class="hero-stats">
+  <div class="hx-brands" data-paused="false">
+    <div class="hx-brand-marquee" role="region" aria-label="Marcas e produtos">
+      <div class="hx-brand-track">
+      <ul class="hx-brand-group">
+        <li><svg class="hx-brand-logo hx-brand-logo--unimed" viewBox="0 0 2000 737" role="img" aria-label="Unimed do Brasil" focusable="false"><use href="img/marcas/vetor/marcas.svg#unimed"></use></svg></li>
+        <li><svg class="hx-brand-logo hx-brand-logo--seguros" viewBox="0 0 2000 480" role="img" aria-label="Seguros Unimed" focusable="false"><use href="img/marcas/vetor/marcas.svg#seguros"></use></svg></li>
+        <li><svg class="hx-brand-logo hx-brand-logo--yuni" viewBox="0 0 2000 1174" role="img" aria-label="Yuni Digital" focusable="false"><use href="img/marcas/vetor/marcas.svg#yuni"></use></svg></li>
+        <li><svg class="hx-brand-logo hx-brand-logo--emed" viewBox="0 0 500 106" role="img" aria-label="eMedBR" focusable="false"><use href="img/marcas/vetor/marcas.svg#emed"></use></svg></li>
+        <li><svg class="hx-brand-logo hx-brand-logo--plataforma" viewBox="0 0 2000 621" role="img" aria-label="Plataforma Sinergia Unimed" focusable="false"><use href="img/marcas/vetor/marcas.svg#plataforma"></use></svg></li>
+        <li><svg class="hx-brand-logo hx-brand-logo--prontu" viewBox="0 0 2000 389" role="img" aria-label="Prontu+" focusable="false"><use href="img/marcas/vetor/marcas.svg#prontu"></use></svg></li>
+        <li><svg class="hx-brand-logo hx-brand-logo--interall" viewBox="0 0 2000 283" role="img" aria-label="Interall" focusable="false"><use href="img/marcas/vetor/marcas.svg#interall"></use></svg></li>
+        <li><svg class="hx-brand-logo hx-brand-logo--nexdom" viewBox="0 0 2000 1040" role="img" aria-label="Nexdom" focusable="false"><use href="img/marcas/vetor/marcas.svg#nexdom"></use></svg></li>
+        <li><svg class="hx-brand-logo hx-brand-logo--faculdade" viewBox="0 0 2000 737" role="img" aria-label="Faculdade Unimed" focusable="false"><use href="img/marcas/vetor/marcas.svg#faculdade"></use></svg></li>
+        <li><svg class="hx-brand-logo hx-brand-logo--biodoc" viewBox="0 0 2000 450" role="img" aria-label="Biodoc" focusable="false"><use href="img/marcas/vetor/marcas.svg#biodoc"></use></svg></li>
+      </ul>
+      <ul class="hx-brand-group" aria-hidden="true">
+        <li><svg class="hx-brand-logo hx-brand-logo--unimed" viewBox="0 0 2000 737" aria-hidden="true" focusable="false"><use href="img/marcas/vetor/marcas.svg#unimed"></use></svg></li>
+        <li><svg class="hx-brand-logo hx-brand-logo--seguros" viewBox="0 0 2000 480" aria-hidden="true" focusable="false"><use href="img/marcas/vetor/marcas.svg#seguros"></use></svg></li>
+        <li><svg class="hx-brand-logo hx-brand-logo--yuni" viewBox="0 0 2000 1174" aria-hidden="true" focusable="false"><use href="img/marcas/vetor/marcas.svg#yuni"></use></svg></li>
+        <li><svg class="hx-brand-logo hx-brand-logo--emed" viewBox="0 0 500 106" aria-hidden="true" focusable="false"><use href="img/marcas/vetor/marcas.svg#emed"></use></svg></li>
+        <li><svg class="hx-brand-logo hx-brand-logo--plataforma" viewBox="0 0 2000 621" aria-hidden="true" focusable="false"><use href="img/marcas/vetor/marcas.svg#plataforma"></use></svg></li>
+        <li><svg class="hx-brand-logo hx-brand-logo--prontu" viewBox="0 0 2000 389" aria-hidden="true" focusable="false"><use href="img/marcas/vetor/marcas.svg#prontu"></use></svg></li>
+        <li><svg class="hx-brand-logo hx-brand-logo--interall" viewBox="0 0 2000 283" aria-hidden="true" focusable="false"><use href="img/marcas/vetor/marcas.svg#interall"></use></svg></li>
+        <li><svg class="hx-brand-logo hx-brand-logo--nexdom" viewBox="0 0 2000 1040" aria-hidden="true" focusable="false"><use href="img/marcas/vetor/marcas.svg#nexdom"></use></svg></li>
+        <li><svg class="hx-brand-logo hx-brand-logo--faculdade" viewBox="0 0 2000 737" aria-hidden="true" focusable="false"><use href="img/marcas/vetor/marcas.svg#faculdade"></use></svg></li>
+        <li><svg class="hx-brand-logo hx-brand-logo--biodoc" viewBox="0 0 2000 450" role="img" aria-label="Biodoc" focusable="false"><use href="img/marcas/vetor/marcas.svg#biodoc"></use></svg></li>
+      </ul>
+      </div>
+    </div>
+    <div class="hero-stats">
       <div class="stat-item"><div class="stat-num">+2M</div><div class="stat-label">Downloads</div></div>
       <div class="stat-item"><div class="stat-num">+200</div><div class="stat-label">Unimeds</div></div>
       <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">Projetos</div></div>
+    </div>
+    <button class="hx-brands-toggle" type="button" onclick="toggleBrandMotion(this)" aria-label="Pausar movimento das marcas" title="Pausar movimento das marcas">
+      <svg class="hx-brand-pause" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5.5 3v10M10.5 3v10"/></svg>
+      <svg class="hx-brand-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3l8 5-8 5z"/></svg>
+    </button>
+  </div>
 </section>
 
 <section id="projetos" class="selector-section">
@@ -2554,7 +2656,7 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
           <p>As 9 áreas do prontuário lado a lado, sem se perder. A faixa abaixo está no tamanho real; role para o lado.</p>
         </div>
         <figure class="em1-shot em1-tabs" tabindex="0" aria-label="Abas do prontuário, role para o lado">
-          <img src="img/emed/ds2026/abas_prontuario.webp" width="1440" height="34" loading="lazy" decoding="async" alt="Abas do prontuário: Atendimento, Ficha do paciente, Pré-natal gestante, Plano de cuidado, Puericultura, Solicitação de exames e cirurgias, Idoso bem cuidado, Formulários (ativa) e Familiar e Genograma">
+          <div class="em1-tabs-strip" role="img" aria-label="Abas do prontuário: Atendimento, Ficha do paciente, Pré-natal gestante, Plano de cuidado, Puericultura, Solicitação de exames e cirurgias, Idoso bem cuidado, Formulários (ativa) e Familiar e Genograma"><span>Atendimento</span><span>Ficha do paciente</span><span>Pré-natal gestante</span><span>Plano de cuidado</span><span>Puericultura</span><span>Solicitação de exames e cirurgias</span><span>Idoso bem cuidado</span><span class="em1-tab-active">Formulários</span><span>Familiar e Genograma</span></div>
         </figure>
       </div>
     </div>
@@ -2612,7 +2714,7 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
 
     <div class="ev26-hero">
       <span class="ev26-tag">Parte 2 · Dezembro de 2026</span>
-      <h2 class="ev26-title">Evolução 2026<br>com IA</h2>
+      <h2 class="ev26-title">Evolução 2026 com IA</h2>
       <p class="ev26-lead">O mesmo valor era digitado duas vezes, uma no Figma e outra no código, e as duas pontas se afastavam. Voltei ao Design System para que os dois lados lessem a mesma fonte. Fiz isso sozinho, em dezembro de 2026, com o Claude Code, depois de sair da Univision.</p>
       <div class="ev26-stats">
         <div><b>20</b><span>componentes em React</span></div>
@@ -2621,6 +2723,18 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
         <div><b>0</b><span>violações no teste de acessibilidade</span></div>
       </div>
     </div>
+
+
+    <section class="ev26-sec ev26-storybook" id="ev26-storybook" aria-labelledby="ev26-storybook-title">
+      <div class="ev26-storybook-head">
+        <h3 class="ev26-h" id="ev26-storybook-title">Explore o Storybook.</h3>
+        <a class="ev26-btn" data-storybook-link href="storybook/index.html?path=/story/componentes-checkbox--grupo" target="_blank" rel="noopener">Abrir Storybook<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </div>
+      <p class="ev26-p">Os componentes reais, com variantes, estados e os modos claro e escuro. Navegue pelos 70 exemplos no catálogo abaixo ou abra em uma nova aba.</p>
+      <div class="ev26-storybook-frame">
+        <iframe data-storybook-frame data-storybook-src="storybook/index.html?path=/story/componentes-checkbox--grupo&amp;panel=false" src="storybook/index.html?path=/story/componentes-checkbox--grupo&amp;panel=false" title="Storybook do Design System eMed, catálogo interativo de componentes" loading="lazy"></iframe>
+      </div>
+    </section>
 
     <div class="ev26-sec" id="ev26-verificacao">
       <div class="ev26-head"><h3 class="ev26-h">O teste de contraste achou falhas no sistema original.</h3></div>
@@ -2688,23 +2802,23 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
     <div class="ev26-sec">
       <div class="ev26-head"><h3 class="ev26-h">Refeitos olhando o desenho do Figma.</h3></div>
       <p class="ev26-p">Na primeira versão a IA só leu as medidas do original, e o resultado não parecia com as minhas telas. Refiz cada componente a partir do desenho real, do botão ao menu dos três pontinhos.</p>
-      <figure class="ev26-panel ev26-panel--wide">
+      <figure class="ev26-panel ev26-panel--wide ev26-example" style="--example-width:900px">
         <img src="img/emed/ds2026/figma_agenda.webp" width="900" height="775" style="width:900px" loading="lazy" decoding="async" alt="Tela da agenda do eMed4all desenhada no Figma: filtros à esquerda e lista de horários com status, tags e botões">
-        <figcaption><b>Agenda no Figma</b> · os status, tags e botões que o Design System precisa cobrir</figcaption>
+        <figcaption><b>Agenda no Figma</b><span>os status, tags e botões que o Design System precisa cobrir</span></figcaption>
       </figure>
       <div class="ev26-duo">
-        <figure class="ev26-panel">
+        <figure class="ev26-panel ev26-example" style="--example-width:645px">
           <img src="img/emed/ds2026/agenda_light.webp" width="645" height="465" style="width:645px" loading="lazy" decoding="async" alt="Cartão da agenda em código com os tipos Presente, Agendado, Negado pela operadora, Livre, Bloqueado e Cancelado">
-          <figcaption><b>Cartão da agenda em código</b> · 6 dos tipos, com os estados do Figma</figcaption>
+          <figcaption><b>Cartão da agenda em código</b><span>6 dos tipos, com os estados do Figma</span></figcaption>
         </figure>
-        <figure class="ev26-panel">
+        <figure class="ev26-panel ev26-example" style="--example-width:350px">
           <img src="img/emed/ds2026/menu_acoes_light.webp" width="350" height="420" style="width:350px" loading="lazy" decoding="async" alt="Menu de ações aberto pelos três pontinhos, em código">
-          <figcaption><b>Menu de ações em código</b> · com a chave de Modo escuro</figcaption>
+          <figcaption><b>Menu de ações em código</b><span>com a chave de Modo escuro</span></figcaption>
         </figure>
       </div>
-      <figure class="ev26-panel ev26-panel--wide">
+      <figure class="ev26-panel ev26-panel--wide ev26-example" style="--example-width:741px">
         <img src="img/emed/ds2026/botoes_estados_light.webp" width="741" height="204" style="width:741px" loading="lazy" decoding="async" alt="Botões em código: filled, tonal, outline, ghost, pill e danger, nos estados padrão, hover, desabilitado e carregando">
-        <figcaption><b>Botões em código</b> · 6 variantes, 4 estados, tamanhos 40 e 36</figcaption>
+        <figcaption><b>Botões em código</b><span>6 variantes, 4 estados, tamanhos 40 e 36</span></figcaption>
       </figure>
     </div>
 
@@ -2756,7 +2870,7 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
         <li>De cada componente do original li só a primeira variante. Hover e pressionado são interpretação minha.</li>
         <li>O teste automático não substitui teste com usuários nem com leitor de tela real.</li>
         <li>Não comparo com o tempo de um designer sem IA: esse tempo eu não medi.</li>
-        <li>O repositório e o Storybook ainda não estão publicados.</li>
+        <li>O Storybook pode ser explorado neste portfólio. A publicação do repositório ainda está pendente.</li>
       </ul>
     </div>
 
@@ -3215,8 +3329,41 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
 </footer>
 
 <script>
+function toggleBrandMotion(button) {
+  const band = button.closest('.hx-brands');
+  const paused = band.dataset.paused !== 'true';
+  band.dataset.paused = String(paused);
+  const label = paused ? 'Retomar movimento das marcas' : 'Pausar movimento das marcas';
+  button.setAttribute('aria-label', label);
+  button.setAttribute('title', label);
+}
+function syncPortfolioStorybook(light) {
+  const frame = document.querySelector("[data-storybook-frame]");
+  if (!frame) return;
+  const theme = light ? "light" : "dark";
+  if (frame.dataset.theme === theme) return;
+  let url = new URL(frame.dataset.storybookSrc, document.baseURI);
+  try {
+    const current = new URL(frame.contentWindow.location.href);
+    if (current.origin === url.origin && current.pathname === url.pathname) url = current;
+  } catch (e) {}
+  url.searchParams.set("globals", "theme:" + theme);
+  frame.dataset.theme = theme;
+  frame.src = url.href;
+  const link = document.querySelector("[data-storybook-link]");
+  url.searchParams.delete("panel");
+  if (link) link.href = url.href;
+}
 function applyThemeUi() {
   const light = document.documentElement.getAttribute('data-theme') === 'light';
+  syncPortfolioStorybook(light);
+  const heroImage = document.querySelector('.hx-devices img');
+  if (heroImage) {
+    const heroSrc = light ? 'img/hero/dispositivos-light-4k.webp' : 'img/hero/dispositivos-4k.webp';
+    const heroSrcset = light ? 'img/hero/dispositivos-light-960.webp 960w, img/hero/dispositivos-light-1920.webp 1920w, img/hero/dispositivos-light-4k.webp 3840w' : 'img/hero/dispositivos-960.webp 960w, img/hero/dispositivos-1920.webp 1920w, img/hero/dispositivos-4k.webp 3840w';
+    if (heroImage.getAttribute('srcset') !== heroSrcset) heroImage.srcset = heroSrcset;
+    if (heroImage.getAttribute('src') !== heroSrc) heroImage.src = heroSrc;
+  }
   const btn = document.getElementById('themeBtn');
   if (!btn) return;
   const t = light ? 'Mudar para o tema escuro' : 'Mudar para o tema claro';

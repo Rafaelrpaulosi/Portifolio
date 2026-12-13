@@ -1,0 +1,354 @@
+{
+  "components": {
+    "componentes-avatar": {
+      "id": "componentes-avatar",
+      "path": "./src/components/AvatarMenu.stories.tsx",
+      "name": "AvatarMenu",
+      "description": "Avatar do cabeçalho principal. Abre um diálogo para escolher o consultório ou o profissional. As ações gerais (senha, modo escuro, sair) ficam no ActionsMenu.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AvatarMenu",
+        "exportName": "AvatarMenu",
+        "filePath": "src/components/AvatarMenu.tsx",
+        "props": {
+          "name": {
+            "name": "name",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarMenuProps",
+              "fileName": "src/components/AvatarMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarMenuProps",
+                "fileName": "src/components/AvatarMenu.tsx"
+              }
+            ]
+          },
+          "profile": {
+            "name": "profile",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"health-professional\" | \"client-portal\" | \"admin\" | \"master\"",
+              "value": [
+                {
+                  "value": "\"health-professional\""
+                },
+                {
+                  "value": "\"client-portal\""
+                },
+                {
+                  "value": "\"admin\""
+                },
+                {
+                  "value": "\"master\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'health-professional'"
+            },
+            "parent": {
+              "name": "AvatarMenuProps",
+              "fileName": "src/components/AvatarMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarMenuProps",
+                "fileName": "src/components/AvatarMenu.tsx"
+              }
+            ]
+          },
+          "company": {
+            "name": "company",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Nome da empresa (profissional e Adm) ou número da carteirinha (portal do paciente).",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarMenuProps",
+              "fileName": "src/components/AvatarMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarMenuProps",
+                "fileName": "src/components/AvatarMenu.tsx"
+              }
+            ]
+          },
+          "role": {
+            "name": "role",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Linha verde: consultório (profissional), cliente (Master) ou operadora (portal do paciente).",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarMenuProps",
+              "fileName": "src/components/AvatarMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarMenuProps",
+                "fileName": "src/components/AvatarMenu.tsx"
+              }
+            ]
+          },
+          "photo": {
+            "name": "photo",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Foto. Sem foto, mostra as iniciais num círculo cinza.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarMenuProps",
+              "fileName": "src/components/AvatarMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarMenuProps",
+                "fileName": "src/components/AvatarMenu.tsx"
+              }
+            ]
+          },
+          "options": {
+            "name": "options",
+            "required": false,
+            "type": {
+              "name": "AvatarOption[]",
+              "element": {
+                "name": "AvatarOption"
+              }
+            },
+            "description": "Opções do diálogo. Muda conforme o administrador: consultórios que ele administra ou profissionais que ele atende.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "AvatarMenuProps",
+              "fileName": "src/components/AvatarMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarMenuProps",
+                "fileName": "src/components/AvatarMenu.tsx"
+              }
+            ]
+          },
+          "selectedId": {
+            "name": "selectedId",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarMenuProps",
+              "fileName": "src/components/AvatarMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarMenuProps",
+                "fileName": "src/components/AvatarMenu.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Título do diálogo. Padrão: \"Selecionar consultório\". Para profissionais: \"Selecionar profissional\".",
+            "defaultValue": {
+              "value": "'Selecionar consultório'"
+            },
+            "parent": {
+              "name": "AvatarMenuProps",
+              "fileName": "src/components/AvatarMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarMenuProps",
+                "fileName": "src/components/AvatarMenu.tsx"
+              }
+            ]
+          },
+          "onSelect": {
+            "name": "onSelect",
+            "required": false,
+            "type": {
+              "name": "(id: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarMenuProps",
+              "fileName": "src/components/AvatarMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarMenuProps",
+                "fileName": "src/components/AvatarMenu.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "name": {
+          "name": "name",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "profile": {
+          "name": "profile",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"health-professional\" | \"client-portal\" | \"admin\" | \"master\"",
+            "name": "enum",
+            "value": [
+              "health-professional",
+              "client-portal",
+              "admin",
+              "master"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"health-professional\" | \"client-portal\" | \"admin\" | \"master\""
+            },
+            "defaultValue": {
+              "summary": "'health-professional'"
+            }
+          }
+        },
+        "company": {
+          "name": "company",
+          "description": "Nome da empresa (profissional e Adm) ou número da carteirinha (portal do paciente).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "role": {
+          "name": "role",
+          "description": "Linha verde: consultório (profissional), cliente (Master) ou operadora (portal do paciente).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "photo": {
+          "name": "photo",
+          "description": "Foto. Sem foto, mostra as iniciais num círculo cinza.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "options": {
+          "name": "options",
+          "description": "Opções do diálogo. Muda conforme o administrador: consultórios que ele administra ou profissionais que ele atende.",
+          "type": {
+            "required": false,
+            "raw": "AvatarOption[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "AvatarOption"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "AvatarOption[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "selectedId": {
+          "name": "selectedId",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Título do diálogo. Padrão: \"Selecionar consultório\". Para profissionais: \"Selecionar profissional\".",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Selecionar consultório'"
+            }
+          }
+        },
+        "onSelect": {
+          "name": "onSelect",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(id: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "components": {
+    "componentes-cabeçalho-de-página": {
+      "id": "componentes-cabeçalho-de-página",
+      "path": "./src/components/PageHeader.stories.tsx",
+      "name": "PageHeader",
+      "description": "Cabeçalho de página do DS (Header): primeira linha (breadcrumb, voltar ou nenhuma), título e texto de apoio.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PageHeader",
+        "exportName": "PageHeader",
+        "filePath": "src/components/PageHeader.tsx",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PageHeaderProps",
+              "fileName": "src/components/PageHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PageHeaderProps",
+                "fileName": "src/components/PageHeader.tsx"
+              }
+            ]
+          },
+          "subtitle": {
+            "name": "subtitle",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PageHeaderProps",
+              "fileName": "src/components/PageHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PageHeaderProps",
+                "fileName": "src/components/PageHeader.tsx"
+              }
+            ]
+          },
+          "breadcrumb": {
+            "name": "breadcrumb",
+            "required": false,
+            "type": {
+              "name": "{ label: string; href?: string | undefined; }[]",
+              "element": {
+                "name": "{ label: string; href?: string | undefined; }"
+              }
+            },
+            "description": "Navegação estrutural (Breadcrumb). Cada item menos o último pode ter link.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PageHeaderProps",
+              "fileName": "src/components/PageHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PageHeaderProps",
+                "fileName": "src/components/PageHeader.tsx"
+              }
+            ]
+          },
+          "onBack": {
+            "name": "onBack",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Primeira linha \"<-\": botão Voltar no lugar do breadcrumb.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PageHeaderProps",
+              "fileName": "src/components/PageHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PageHeaderProps",
+                "fileName": "src/components/PageHeader.tsx"
+              }
+            ]
+          },
+          "background": {
+            "name": "background",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"white\" | \"gray\"",
+              "value": [
+                {
+                  "value": "\"white\""
+                },
+                {
+                  "value": "\"gray\""
+                }
+              ]
+            },
+            "description": "BgColor do DS: White ou Gray.",
+            "defaultValue": {
+              "value": "'white'"
+            },
+            "parent": {
+              "name": "PageHeaderProps",
+              "fileName": "src/components/PageHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PageHeaderProps",
+                "fileName": "src/components/PageHeader.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PageHeaderProps",
+              "fileName": "src/components/PageHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PageHeaderProps",
+                "fileName": "src/components/PageHeader.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "subtitle": {
+          "name": "subtitle",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "breadcrumb": {
+          "name": "breadcrumb",
+          "description": "Navegação estrutural (Breadcrumb). Cada item menos o último pode ter link.",
+          "type": {
+            "required": false,
+            "raw": "{ label: string; href?: string | undefined; }[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "{ label: string; href?: string | undefined; }"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "{ label: string; href?: string | undefined; }[]"
+            }
+          }
+        },
+        "onBack": {
+          "name": "onBack",
+          "description": "Primeira linha \"<-\": botão Voltar no lugar do breadcrumb.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "background": {
+          "name": "background",
+          "description": "BgColor do DS: White ou Gray.",
+          "type": {
+            "required": false,
+            "raw": "\"white\" | \"gray\"",
+            "name": "enum",
+            "value": [
+              "white",
+              "gray"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"white\" | \"gray\""
+            },
+            "defaultValue": {
+              "summary": "'white'"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}
