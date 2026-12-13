@@ -1633,13 +1633,16 @@ a.project-card:focus-visible{outline:2px solid var(--accent);outline-offset:-2px
 .hab-groups h3{font-size:15px;font-weight:600;color:var(--text);margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--border);}
 .hab-groups ul{list-style:none;margin:0;padding:0;}
 .hab-groups li{font-size:15px;color:var(--muted);padding:6px 0;}
-.contato{padding:120px var(--pad) 96px !important;border-top:1px solid var(--border);}
+.contato{padding:88px var(--pad) 56px !important;border-top:1px solid var(--border);}
 .contato-in{max-width:1280px;margin:0 auto;}
+.contato-title{font-family:"Playfair Display",serif;font-weight:400;font-size:clamp(28px,3.2vw,40px);line-height:1.15;color:var(--text);margin:0;}
+.contato .hp-head{margin-bottom:24px;}
+.contato-list a{text-underline-offset:4px;}
 .contato-list{list-style:none;margin:16px 0 0;padding:0;}
-.contato-list li{display:grid;grid-template-columns:140px minmax(0,1fr) auto;align-items:center;gap:16px;min-height:72px;border-top:1px solid var(--border);}
+.contato-list li{display:grid;grid-template-columns:140px minmax(0,1fr) auto;align-items:center;gap:16px;min-height:56px;border-top:1px solid var(--border);}
 .contato-list li:last-child{border-bottom:1px solid var(--border);}
 .contato-k{font-size:14px;color:var(--muted);}
-.contato-list a{font-size:clamp(18px,2vw,24px);color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;padding:10px 0;}
+.contato-list a{font-size:16px;color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;padding:10px 0;}
 .contato-list a:hover{color:var(--accent);}
 .contato-copy{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--border-hover);background:transparent;color:var(--text);font:inherit;font-size:14px;cursor:pointer;}
 .contato-copy:hover{border-color:var(--text);}
@@ -1675,6 +1678,7 @@ a.project-card:focus-visible{outline:2px solid var(--accent);outline-offset:-2px
 .sg-screens-block .hp-head{margin-top:96px;}
 @media(max-width:1000px){.desafios-list,.desafios-grid--solo .desafios-list{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}}
 @media(max-width:640px){.desafios-list,.desafios-grid--solo .desafios-list{grid-template-columns:minmax(0,1fr) !important;}}
+body > footer{max-width:none !important;padding-left:max(var(--pad), calc((100% - 1280px) / 2)) !important;padding-right:max(var(--pad), calc((100% - 1280px) / 2)) !important;}
 /* Ajustes da rodada final do detector */
 .intro-section .intro-text{max-width:62ch !important;}
 .resultados-text .section-body{max-width:60ch !important;}
@@ -3032,7 +3036,7 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
 <section id="contato" class="contato">
   <div class="contato-in">
     <div class="hp-head">
-      <h2 class="hp-title">Vamos conversar.</h2>
+      <h2 class="contato-title">Vamos conversar.</h2>
       <p class="hp-note">Disponível para Product Designer, remoto ou híbrido. Respondo em até um dia útil.</p>
     </div>
     <ul class="contato-list">
