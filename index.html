@@ -1847,10 +1847,10 @@ html[data-theme="light"] :is(#projetos,#sobre,#outros,#formacao,.case-content .s
 .hx-sub{font-size:15px;line-height:1.55;color:var(--muted);max-width:560px;margin:0;}
 .hero--apple .hero-cta{justify-content:center;margin-top:20px;}
 .hero--apple .hero-cta .ev26-btn{height:42px;padding:0 20px;font-size:14px;}
-.hx-devices{grid-area:1/1;--dw:min(calc(100vw - 8vw), 1760px);width:var(--dw);max-width:none;margin:0 0 0 calc((100% - var(--dw)) / 2);position:relative;z-index:1;}
+.hx-devices{grid-area:1/1;--dw:100vw;width:var(--dw);max-width:none;margin:0 0 0 calc((100% - var(--dw)) / 2);position:relative;z-index:1;}
 .hx-devices::after{content:"";position:absolute;left:0;right:0;top:0;height:78%;background:linear-gradient(var(--bg) 0%,var(--bg) 40%,color-mix(in srgb,var(--bg) 70%,transparent) 58%,transparent 100%);pointer-events:none;}
 .hx-devices img{display:block;width:100%;height:auto;}
-.hx-devices img.is-fallback{aspect-ratio:2/1;object-fit:cover;object-position:center 70%;border-radius:20px;}
+.hx-devices img.is-fallback{aspect-ratio:2/1;object-fit:cover;object-position:center 70%;border-radius:0;}
 .hero--apple .hero-stats{grid-row:2;justify-self:center;display:inline-flex !important;margin:36px auto 0 !important;}
 @media(max-width:800px){.hx-top{grid-area:auto;padding-top:20px;}.hx-devices{grid-area:auto;--dw:100vw;margin-top:28px;}.hx-devices::after{display:none;}.hx-devices img.is-fallback{border-radius:0;}.hero--apple .hero-stats{grid-row:auto;}.hero.hero--apple{padding:96px 20px 48px !important;}.hero--apple .hx-title{font-size:clamp(32px,9vw,44px);}}
 /* Ajustes da rodada final do detector */
