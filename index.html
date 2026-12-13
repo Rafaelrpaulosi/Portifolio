@@ -1700,20 +1700,33 @@ body > footer{max-width:none !important;padding-left:max(var(--pad), calc((100% 
 @media(max-width:900px){.cx-row{grid-template-columns:1fr;gap:18px;}}
 @media(max-width:480px){.cx-sw figcaption{grid-template-columns:1fr;}.cx-sw figcaption code{justify-self:start;}}
 
-/* iMac 24" para as telas do eMed */
-#emedCarousel{max-width:1040px;margin-left:auto;margin-right:auto;}
-#emedCarousel .carousel-track-wrap{position:relative;padding:0;border:16px solid #F4F4F1;border-bottom-width:16px;background:#F4F4F1;border-radius:20px 20px 0 0;box-shadow:none;}
-#emedCarousel .carousel-track{border-radius:4px;}
-#emedCarousel .carousel-slide{overflow:hidden;aspect-ratio:16/9;}
-#emedCarousel .carousel-slide img{aspect-ratio:auto !important;max-height:none !important;width:100% !important;height:100% !important;object-fit:cover !important;object-position:top center !important;border-radius:0 !important;}
-#emedCarousel .mon-neck{height:68px;width:100%;margin:0;border-radius:0 0 20px 20px;background:linear-gradient(180deg,#B9DFC8 0%,#A6D3B8 100%);box-shadow:0 30px 60px -24px rgba(0,0,0,.45);clip-path:none;}
-#emedCarousel .mon-foot{width:22%;height:92px;margin:0 auto;border-radius:0 0 6px 6px;background:linear-gradient(90deg,#7DBE98,#A9D7BC 50%,#7DBE98);clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);box-shadow:none;position:relative;}
-#emedCarousel .mon-foot::after{content:"";display:block;position:absolute;left:-30%;right:-30%;bottom:-10px;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent);}
-#emedCarousel .carousel-btn{top:calc(50% - 90px);}
-#emedCarousel .carousel-prev{left:-24px;}
-#emedCarousel .carousel-next{right:-24px;}
-[data-theme="light"] #emedCarousel .carousel-track-wrap{box-shadow:0 0 0 1px rgba(0,0,0,.05);}
-@media(max-width:700px){#emedCarousel .carousel-track-wrap{border-width:7px;border-radius:12px 12px 0 0;}#emedCarousel .mon-neck{height:30px;border-radius:0 0 12px 12px;}#emedCarousel .mon-foot{height:44px;}#emedCarousel .carousel-prev{left:-8px;}#emedCarousel .carousel-next{right:-8px;}#emedCarousel .carousel-btn{width:40px;height:40px;top:auto;bottom:0;transform:none;}#emedCarousel .carousel-prev{left:calc(50% - 110px);}#emedCarousel .carousel-next{right:calc(50% - 110px);}#emedCarousel{padding-bottom:60px;}}
+
+/* Carrossel no estilo Apple */
+.apc{width:100vw;max-width:none !important;margin:64px 0 0 calc(50% - 50vw) !important;padding:0 !important;--cw:min(1180px,84vw);}
+.apc-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:0 calc((100vw - var(--cw)) / 2);scrollbar-width:none;outline:none;}
+.apc-track::-webkit-scrollbar{display:none;}
+.apc-track:focus-visible{outline:2px solid var(--accent);outline-offset:4px;}
+.apc-card{position:relative;flex:0 0 var(--cw);height:clamp(380px,44vw,660px);margin:0;border-radius:28px;background:#000;overflow:hidden;scroll-snap-align:center;cursor:pointer;opacity:.45;transition:opacity .5s ease;}
+.apc-card.is-active{opacity:1;cursor:default;}
+.apc-card figcaption{position:relative;z-index:1;max-width:30ch;margin:0 auto;padding:52px 24px 0;text-align:center;font-family:"Inter",system-ui,sans-serif;font-size:clamp(19px,2vw,28px);line-height:1.3;font-weight:500;color:#A1A1A6;letter-spacing:-0.01em;}
+.apc-card figcaption b{color:#F5F5F7;font-weight:600;}
+.apc-mac{position:absolute;left:50%;transform:translateX(-50%);top:clamp(150px,15vw,200px);bottom:0;width:72%;padding:12px 12px 0;background:#0c0c0d;border:1.5px solid #3a3a3c;border-bottom:0;border-radius:22px 22px 0 0;box-sizing:border-box;}
+.apc-mac::before{content:"";position:absolute;left:50%;top:0;width:13%;height:16px;transform:translateX(-50%);background:#0c0c0d;border-radius:0 0 9px 9px;z-index:2;}
+.apc-screen{height:100%;border-radius:10px 10px 0 0;overflow:hidden;background:#EEF0F4;}
+.apc .apc-screen img{display:block;width:100% !important;height:auto !important;max-height:none !important;aspect-ratio:auto !important;object-fit:contain !important;border-radius:0 !important;}
+.apc-ctrl{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:28px;}
+.apc-dots{display:flex;align-items:center;gap:12px;height:56px;padding:0 24px;border-radius:999px;background:var(--surface2);}
+.apc-dot{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:var(--muted);opacity:.7;cursor:pointer;transition:width .35s cubic-bezier(.16,1,.3,1),opacity .2s;}
+.apc-dot::after{content:"";display:block;margin:-18px;height:44px;}
+.apc-dot.is-on{width:36px;opacity:1;background:var(--text);}
+.apc-dot:focus-visible,.apc-play:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+.apc-play{width:56px;height:56px;border:0;border-radius:50%;background:var(--surface2);color:var(--text);display:grid;place-items:center;cursor:pointer;}
+.apc-play svg{width:22px;height:22px;fill:currentColor;}
+.apc-play .i-play{display:none;}
+.apc-play[data-state="paused"] .i-play{display:block;}
+.apc-play[data-state="paused"] .i-pause{display:none;}
+@media(max-width:700px){.apc{--cw:88vw;margin-top:40px !important;}.apc-track{gap:10px;}.apc-card{height:360px;border-radius:20px;}.apc-card figcaption{padding:28px 18px 0;font-size:17px;}.apc-mac{width:90%;top:132px;padding:7px 7px 0;border-radius:14px 14px 0 0;}.apc-mac::before{height:10px;}.apc-dots{height:48px;padding:0 18px;}.apc-play{width:48px;height:48px;}}
+@media(prefers-reduced-motion:reduce){.apc-track{scroll-behavior:auto;}.apc-card,.apc-dot{transition:none;}}
 /* Painel único para toda tela de produto */
 .ev26-panel,.em1-shot,.em1-shot--bare,.hp-card{background:#fff !important;border:0 !important;border-radius:18px !important;padding:28px !important;box-shadow:0 1px 2px rgba(0,0,0,.06),0 16px 40px -20px rgba(0,0,0,.35) !important;overflow:hidden;}
 .em1-shot--bare img{box-shadow:none !important;}
@@ -2474,26 +2487,32 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
       <div class="r-metric"><div class="r-metric-num">10+</div><div class="r-metric-label">Módulos clínicos com a mesma linguagem</div></div>
       <div class="r-metric"><div class="r-metric-num">TCC</div><div class="r-metric-label">O mesmo Design System virou a base do meu trabalho de conclusão de curso</div></div>
     </div>
-    <div class="emed-carousel" id="emedCarousel">
-      <div class="carousel-track-wrap">
-        <div class="carousel-track" id="emedTrack">
-          <div class="carousel-slide"><img src="img/emed/Emed_1.webp" alt="eMed4all - Dashboard Inicio" width="2000" height="1581" loading="lazy"></div>
-          <div class="carousel-slide"><img src="img/emed/Emed_2.webp" alt="eMed4all - Agenda proximos pacientes" width="2000" height="1581" loading="lazy"></div>
-          <div class="carousel-slide"><img src="img/emed/Emed_3.webp" alt="eMed4all - Historico do paciente" width="2000" height="1552" loading="lazy"></div>
-          <div class="carousel-slide"><img src="img/emed/Emed_4.webp" alt="eMed4all - Horarios disponiveis" width="2000" height="1552" loading="lazy"></div>
-          <div class="carousel-slide"><img src="img/emed/Emed_5.webp" alt="eMed4all - Prontuario e formularios" width="2000" height="1552" loading="lazy"></div>
-        </div>
+    <div class="apc" id="emedShow" role="region" aria-roledescription="carrossel" aria-label="Telas do eMed4all">
+      <div class="apc-track" tabindex="0">
+        <figure class="apc-card is-active" role="group" aria-roledescription="slide" aria-label="1 de 5">
+          <figcaption><b>Início.</b> Exames, prontuários pendentes e financeiro do consultório numa tela só.</figcaption>
+          <div class="apc-mac" aria-hidden="false"><div class="apc-screen"><img src="img/emed/Emed_1.webp" width="2000" height="1581" loading="lazy" decoding="async" alt="Início do eMed4all com indicadores, exames solicitados, financeiro e busca de paciente"></div></div>
+        </figure>
+        <figure class="apc-card" role="group" aria-roledescription="slide" aria-label="2 de 5">
+          <figcaption><b>Agenda.</b> O status de cada paciente na clínica, de relance.</figcaption>
+          <div class="apc-mac" aria-hidden="false"><div class="apc-screen"><img src="img/emed/Emed_2.webp" width="2000" height="1581" loading="lazy" decoding="async" alt="Agenda com os próximos pacientes e o status de cada um"></div></div>
+        </figure>
+        <figure class="apc-card" role="group" aria-roledescription="slide" aria-label="3 de 5">
+          <figcaption><b>Histórico do paciente.</b> Cada atendimento, falta e cancelamento com data e hora.</figcaption>
+          <div class="apc-mac" aria-hidden="false"><div class="apc-screen"><img src="img/emed/Emed_3.webp" width="2000" height="1552" loading="lazy" decoding="async" alt="Histórico do paciente com atendimentos, faltas e cancelamentos"></div></div>
+        </figure>
+        <figure class="apc-card" role="group" aria-roledescription="slide" aria-label="4 de 5">
+          <figcaption><b>Horários disponíveis.</b> Um clique no horário livre gera o encaixe.</figcaption>
+          <div class="apc-mac" aria-hidden="false"><div class="apc-screen"><img src="img/emed/Emed_4.webp" width="2000" height="1552" loading="lazy" decoding="async" alt="Horários disponíveis do profissional para gerar um encaixe"></div></div>
+        </figure>
+        <figure class="apc-card" role="group" aria-roledescription="slide" aria-label="5 de 5">
+          <figcaption><b>Prontuário em abas.</b> Formulários, lembretes, medicamentos e vacinas lado a lado.</figcaption>
+          <div class="apc-mac" aria-hidden="false"><div class="apc-screen"><img src="img/emed/Emed_5.webp" width="2000" height="1552" loading="lazy" decoding="async" alt="Prontuário em abas com formulários, lembretes, medicamentos e vacinas"></div></div>
+        </figure>
       </div>
-      <div class="mon-neck" aria-hidden="true"></div>
-      <div class="mon-foot" aria-hidden="true"></div>
-      <button class="carousel-btn carousel-prev" onclick="emedMove(-1)" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
-      <button class="carousel-btn carousel-next" onclick="emedMove(1)" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
-      <div class="carousel-dots" id="emedDots">
-        <span class="dot active" onclick="emedGoTo(0)"></span>
-        <span class="dot" onclick="emedGoTo(1)"></span>
-        <span class="dot" onclick="emedGoTo(2)"></span>
-        <span class="dot" onclick="emedGoTo(3)"></span>
-        <span class="dot" onclick="emedGoTo(4)"></span>
+      <div class="apc-ctrl">
+        <div class="apc-dots"><button type="button" class="apc-dot is-on" aria-label="Tela 1 de 5" aria-current="true"></button><button type="button" class="apc-dot" aria-label="Tela 2 de 5"></button><button type="button" class="apc-dot" aria-label="Tela 3 de 5"></button><button type="button" class="apc-dot" aria-label="Tela 4 de 5"></button><button type="button" class="apc-dot" aria-label="Tela 5 de 5"></button></div>
+        <button type="button" class="apc-play" aria-label="Pausar" data-state="playing"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
       </div>
     </div>
   </div>
@@ -3394,6 +3413,27 @@ function tcuidaGoTo(idx) {
 </script>
 <script>
 function emedJump(id){var el=document.getElementById(id);if(!el)return true;var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;el.scrollIntoView({behavior:r?'auto':'smooth',block:'start'});return false;}
+</script>
+<script>
+(function(){
+  var root=document.getElementById('emedShow'); if(!root) return;
+  var track=root.querySelector('.apc-track'), cards=[].slice.call(root.querySelectorAll('.apc-card')), dots=[].slice.call(root.querySelectorAll('.apc-dot')), play=root.querySelector('.apc-play');
+  var idx=0, timer=null, inView=false, reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mark(i){ idx=i; cards.forEach(function(c,k){c.classList.toggle('is-active',k===i);}); dots.forEach(function(d,k){d.classList.toggle('is-on',k===i); if(k===i)d.setAttribute('aria-current','true'); else d.removeAttribute('aria-current');}); }
+  function go(i){ i=(i+cards.length)%cards.length; var c=cards[i]; track.scrollTo({left:c.offsetLeft-(track.clientWidth-c.offsetWidth)/2,behavior:reduce?'auto':'smooth'}); mark(i); }
+  var raf=null;
+  track.addEventListener('scroll',function(){ if(raf) return; raf=requestAnimationFrame(function(){ raf=null; var mid=track.scrollLeft+track.clientWidth/2, best=0, bd=1e9; cards.forEach(function(c,k){var d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid); if(d<bd){bd=d;best=k;}}); if(best!==idx) mark(best); }); });
+  dots.forEach(function(d,k){ d.addEventListener('click',function(){ stop(); go(k); }); });
+  cards.forEach(function(c,k){ c.addEventListener('click',function(){ if(k!==idx){ stop(); go(k); } }); });
+  track.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){stop();go(idx+1);e.preventDefault();} if(e.key==='ArrowLeft'){stop();go(idx-1);e.preventDefault();} });
+  function tick(){ if(inView && !document.hidden) go(idx+1); }
+  function start(){ if(timer) return; timer=setInterval(tick,5000); play.setAttribute('data-state','playing'); play.setAttribute('aria-label','Pausar'); }
+  function stop(){ clearInterval(timer); timer=null; play.setAttribute('data-state','paused'); play.setAttribute('aria-label','Reproduzir'); }
+  play.addEventListener('click',function(){ if(timer) stop(); else { start(); go(idx+1); } });
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(en){ inView=en[0].isIntersecting; },{threshold:0.4}).observe(root); } else { inView=true; }
+  if(reduce) stop(); else start();
+  window.addEventListener('resize',function(){ go(idx); });
+})();
 </script>
 </body>
 
