@@ -1700,19 +1700,20 @@ body > footer{max-width:none !important;padding-left:max(var(--pad), calc((100% 
 @media(max-width:900px){.cx-row{grid-template-columns:1fr;gap:18px;}}
 @media(max-width:480px){.cx-sw figcaption{grid-template-columns:1fr;}.cx-sw figcaption code{justify-self:start;}}
 
-/* Monitor de mesa para as telas do eMed */
-#emedCarousel{max-width:1080px;margin-left:auto;margin-right:auto;}
-#emedCarousel .carousel-track-wrap{position:relative;padding:0;border:14px solid #222327;border-bottom-width:30px;background:#222327;border-radius:18px;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 30px 60px -20px rgba(0,0,0,.55),0 12px 24px -12px rgba(0,0,0,.4);}
-#emedCarousel .carousel-track{border-radius:6px;}
-#emedCarousel .carousel-slide{overflow:hidden;border-radius:6px;}
-#emedCarousel .carousel-slide img{aspect-ratio:auto !important;max-height:none !important;object-fit:contain !important;height:auto !important;width:100% !important;border-radius:0 !important;}
-#emedCarousel .mon-neck{width:15%;height:64px;margin:0 auto;background:linear-gradient(90deg,#1c1d20,#34363b 50%,#1c1d20);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);}
-#emedCarousel .mon-foot{width:34%;height:12px;margin:0 auto;border-radius:6px 6px 10px 10px;background:linear-gradient(180deg,#3a3c41,#1e1f22);box-shadow:0 18px 30px -10px rgba(0,0,0,.5);}
-[data-theme="light"] #emedCarousel .carousel-track-wrap{box-shadow:0 30px 60px -24px rgba(0,0,0,.35),0 10px 20px -12px rgba(0,0,0,.25);}
-#emedCarousel .carousel-btn{top:calc(50% - 50px);}
+/* iMac 24" para as telas do eMed */
+#emedCarousel{max-width:1040px;margin-left:auto;margin-right:auto;}
+#emedCarousel .carousel-track-wrap{position:relative;padding:0;border:16px solid #F4F4F1;border-bottom-width:16px;background:#F4F4F1;border-radius:20px 20px 0 0;box-shadow:none;}
+#emedCarousel .carousel-track{border-radius:4px;}
+#emedCarousel .carousel-slide{overflow:hidden;aspect-ratio:16/9;}
+#emedCarousel .carousel-slide img{aspect-ratio:auto !important;max-height:none !important;width:100% !important;height:100% !important;object-fit:cover !important;object-position:top center !important;border-radius:0 !important;}
+#emedCarousel .mon-neck{height:68px;width:100%;margin:0;border-radius:0 0 20px 20px;background:linear-gradient(180deg,#B9DFC8 0%,#A6D3B8 100%);box-shadow:0 30px 60px -24px rgba(0,0,0,.45);clip-path:none;}
+#emedCarousel .mon-foot{width:22%;height:92px;margin:0 auto;border-radius:0 0 6px 6px;background:linear-gradient(90deg,#7DBE98,#A9D7BC 50%,#7DBE98);clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);box-shadow:none;position:relative;}
+#emedCarousel .mon-foot::after{content:"";display:block;position:absolute;left:-30%;right:-30%;bottom:-10px;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent);}
+#emedCarousel .carousel-btn{top:calc(50% - 90px);}
 #emedCarousel .carousel-prev{left:-24px;}
 #emedCarousel .carousel-next{right:-24px;}
-@media(max-width:700px){#emedCarousel .carousel-track-wrap{border-width:8px 8px 18px;border-radius:12px;}#emedCarousel .mon-neck{height:36px;}#emedCarousel .carousel-prev{left:-8px;}#emedCarousel .carousel-next{right:-8px;}#emedCarousel .carousel-btn{width:40px;height:40px;top:calc(50% - 30px);}}
+[data-theme="light"] #emedCarousel .carousel-track-wrap{box-shadow:0 0 0 1px rgba(0,0,0,.05);}
+@media(max-width:700px){#emedCarousel .carousel-track-wrap{border-width:7px;border-radius:12px 12px 0 0;}#emedCarousel .mon-neck{height:30px;border-radius:0 0 12px 12px;}#emedCarousel .mon-foot{height:44px;}#emedCarousel .carousel-prev{left:-8px;}#emedCarousel .carousel-next{right:-8px;}#emedCarousel .carousel-btn{width:40px;height:40px;top:auto;bottom:0;transform:none;}#emedCarousel .carousel-prev{left:calc(50% - 110px);}#emedCarousel .carousel-next{right:calc(50% - 110px);}#emedCarousel{padding-bottom:60px;}}
 /* Painel único para toda tela de produto */
 .ev26-panel,.em1-shot,.em1-shot--bare,.hp-card{background:#fff !important;border:0 !important;border-radius:18px !important;padding:28px !important;box-shadow:0 1px 2px rgba(0,0,0,.06),0 16px 40px -20px rgba(0,0,0,.35) !important;overflow:hidden;}
 .em1-shot--bare img{box-shadow:none !important;}
