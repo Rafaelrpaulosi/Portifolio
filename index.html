@@ -1611,6 +1611,54 @@ footer {
 #case-emed .sg-color-item-cat,#case-emed .sg-color-item-values span{opacity:1 !important;}
 #case-emed .resultados-section .section-heading{margin-top:0;}
 
+
+/* Legendas em painel branco: nítidas em monitor comum */
+.ev26-panel figcaption,.hp-card-h span,.hp-btnrows span,.em1-shot figcaption{font-size:15px !important;line-height:1.55;color:#3D4046 !important;-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;}
+.ev26-panel figcaption b,.hp-card-h b{color:#14171C !important;font-weight:600;-webkit-font-smoothing:auto;}
+/* ===== Fase 2: estrutura ===== */
+a.project-card{display:block;color:inherit;text-decoration:none;}
+a.project-card:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;}
+.hero-cta{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px;margin-top:36px;}
+.nav-cv{color:var(--text) !important;}
+.case-next{padding:0 var(--pad);margin:0;}
+.case-next a{position:relative;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto auto;column-gap:32px;max-width:1280px;margin:0 auto;padding:56px 0;border-top:1px solid var(--border);color:inherit;text-decoration:none;}
+.case-next-k{font-size:13px;color:var(--muted);margin-bottom:12px;}
+.case-next-t{font-family:"Playfair Display",serif;font-size:clamp(32px,4.4vw,60px);line-height:1.05;color:var(--text);transition:color .25s;}
+.case-next-d{font-size:15px;color:var(--muted);margin-top:12px;}
+.case-next svg{grid-column:2;grid-row:1/4;align-self:center;width:44px;height:44px;color:var(--accent);transition:transform .3s cubic-bezier(.16,1,.3,1);}
+.case-next a:hover .case-next-t{color:var(--accent);}
+.case-next a:hover svg{transform:translateX(6px);}
+.case-next a:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:8px;}
+.hab-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:8px;}
+.hab-groups h3{font-size:15px;font-weight:600;color:var(--text);margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+.hab-groups ul{list-style:none;margin:0;padding:0;}
+.hab-groups li{font-size:15px;color:var(--muted);padding:6px 0;}
+.contato{padding:120px var(--pad) 96px !important;border-top:1px solid var(--border);}
+.contato-in{max-width:1280px;margin:0 auto;}
+.contato-list{list-style:none;margin:16px 0 0;padding:0;}
+.contato-list li{display:grid;grid-template-columns:140px minmax(0,1fr) auto;align-items:center;gap:16px;min-height:72px;border-top:1px solid var(--border);}
+.contato-list li:last-child{border-bottom:1px solid var(--border);}
+.contato-k{font-size:14px;color:var(--muted);}
+.contato-list a{font-size:clamp(18px,2vw,24px);color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;padding:10px 0;}
+.contato-list a:hover{color:var(--accent);}
+.contato-copy{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--border-hover);background:transparent;color:var(--text);font:inherit;font-size:14px;cursor:pointer;}
+.contato-copy:hover{border-color:var(--text);}
+.contato-copy:focus-visible,.contato-list a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+.footer-links{flex-wrap:wrap;gap:4px 24px !important;}
+.footer-links a{display:inline-flex;align-items:center;min-height:44px;}
+/* textos mínimos de 12 px */
+.traj-hoje,.selector-label,.card-tag,.card-num,.formacao-col-title,.habilidades-title,.sobre-label,.sobre-label span,.section-eyebrow,.intro-label,.meta-label,.outro-num,.formacao-period{font-size:12px !important;}
+.em1-jump{min-height:44px;}
+@media(max-width:768px){
+  footer{flex-direction:column !important;align-items:flex-start !important;gap:8px !important;}
+  .sobre-links a,p.estudos-mais a{display:inline-flex;align-items:center;min-height:44px;}
+  .hab-groups{grid-template-columns:1fr;gap:24px;}
+  .contato-list li{grid-template-columns:1fr;row-gap:4px;padding:14px 0;}
+  .contato-list a{font-size:18px;}
+  .contato-copy{justify-self:start;}
+  .contato-k{grid-column:1/-1;}
+  .case-next svg{width:32px;height:32px;}
+}
 /* ===== Formato HP (Design System do eMed) ===== */
 .hpds{max-width:1280px;margin:0 auto;padding:24px 0 40px;}
 .hpds img{aspect-ratio:auto !important;max-height:none !important;object-fit:contain !important;height:auto !important;max-width:100% !important;display:block;border-radius:0 !important;}
@@ -1992,15 +2040,12 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
 <nav>
   <a href="#" class="nav-logo">Rafael Paulosi</a>
   <div class="nav-links" id="navLinks">
+    <a href="#projetos">Projetos</a>
     <a href="#sobre">Sobre</a>
     <a href="#trajetoria">Trajetória</a>
-    <a href="#projetos">Projetos</a>
-    <a href="#outros">Outros projetos</a>
-    <a href="#estudos">Estudos</a>
     <a href="#formacao">Formação</a>
-    <a href="assets/Rafael_Paulosi_Curriculo_2026.pdf" download>Currículo</a>
-    <a href="https://www.linkedin.com/in/rafaelpaulosi" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="mailto:rafael.rpaulosi@gmail.com">Contato</a>
+    <a href="#contato">Contato</a>
+    <a href="assets/Rafael_Paulosi_Curriculo_2026.pdf" download class="nav-cv">Currículo</a>
   </div>
   <div class="nav-actions">
     <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn" type="button" aria-label="Mudar para o tema claro" title="Mudar para o tema claro">
@@ -2019,134 +2064,47 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
   <div class="hero-eyebrow" style="position:relative;z-index:1;">Product Designer · UX Designer · IA aplicada ao Design</div>
   <h1 class="hero-title" style="position:relative;z-index:1;">3 anos dentro do<br>ecossistema <em>Unimed</em></h1>
   <div class="hero-meta" style="position:relative;z-index:1;">
-    <p class="hero-desc">De redesign de sistema legado com Design System do zero à convergência de três apps num único SuperApp nacional com +2M de downloads, três anos resolvendo problemas reais de produto no coração da saúde digital brasileira.</p>
+    <p class="hero-desc">De redesign de sistema legado com Design System do zero à convergência de centenas de apps locais num único app nacional com +2M de downloads, três anos resolvendo problemas reais de produto no coração da saúde digital brasileira.</p>
     <div class="hero-stats">
       <div class="stat-item"><div class="stat-num">+2M</div><div class="stat-label">Downloads</div></div>
       <div class="stat-item"><div class="stat-num">+200</div><div class="stat-label">Unimeds</div></div>
       <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">Projetos</div></div>
     </div>
   </div>
+  <div class="hero-cta">
+    <a class="ev26-btn" href="#projetos">Ver cases</a>
+    <a class="ev26-btn ev26-btn--ghost" href="assets/Rafael_Paulosi_Curriculo_2026.pdf" download>Baixar currículo</a>
+  </div>
   <div class="hero-line"></div>
-</section>
-
-<!-- SOBRE MIM -->
-<section id="sobre" class="outros-section sobre-section">
-  <div class="section-header">
-    <h2 class="section-header-title">Sobre mim</h2>
-    <span class="section-header-sub">Quem está por trás dos projetos</span>
-  </div>
-  <div class="sobre-grid">
-    <figure class="sobre-card">
-      <img src="img/about/rafael.webp" width="1200" height="1500" loading="lazy" decoding="async" alt="Retrato de Rafael Paulosi, de óculos e suéter cinza, olhando para a câmera">
-      <div class="sobre-shade"></div>
-      <div class="sobre-label">Rafael Paulosi<span>Product Designer</span></div>
-    </figure>
-    <div class="sobre-texto">
-      <h3 class="sobre-titulo">Do corte de vídeo ao <em>fluxo de produto</em></h3>
-      <ol class="sobre-cap">
-        <li>
-          <div class="sobre-cap-head"><span class="sobre-cap-num">01</span><span class="sobre-cap-nome">Imagem</span></div>
-          <p>Comecei a trabalhar com imagem antes de trabalhar com interface. Por mais de três anos fui editor de vídeo no grupo Barbieiro Comunicações, e ali aprendi o que ainda guia o meu design: ritmo, composição e a capacidade de provocar emoção com poucos elementos. Um corte errado quebra a cena, e um passo errado quebra um fluxo.</p>
-        </li>
-        <li>
-          <div class="sobre-cap-head"><span class="sobre-cap-num">02</span><span class="sobre-cap-nome">Código e UX</span></div>
-          <p>Depois fui para a Engenharia de Computação, onde conheci documentação, levantamento de requisitos, programação, engenharia de software e APIs. Foi ali que aprendi a falar a língua de quem desenvolve. Em seguida veio o UX: fiz o curso de UX, UI e Product Design do UX Unicórnio, com pesquisa, estratégia e interface, e comecei a carreira como júnior. Desde então evoluí na prática, projeto a projeto, até o design de produto.</p>
-        </li>
-        <li>
-          <div class="sobre-cap-head"><span class="sobre-cap-num">03</span><span class="sobre-cap-nome">Produto</span></div>
-          <p>Aprendi que tela bonita, sozinha, não faz um bom software. Trabalho com análise cognitiva, redução de atrito e com as heurísticas de Nielsen e Norman para embasar cada decisão. No ecossistema Unimed, construí Design Systems do zero e fui o UX Designer da convergência de centenas de aplicativos locais em um SuperApp com mais de 2 milhões de downloads, junto com a squad, e fiquei como designer responsável na reta final.</p>
-        </li>
-        <li>
-          <div class="sobre-cap-head"><span class="sobre-cap-num">04</span><span class="sobre-cap-nome">IA</span></div>
-          <p>Depois somei a IA a essa base. Hoje curso o IAUX Lab e o IA Creative, para acelerar o processo sem deixar a interface com cara de IA. Busco interfaces que funcionem, atendam aos requisitos e reduzam perdas e atrito. Também busco que passem emoção: quem olha sente que o fluxo conduziu com eficiência, sem aquela aparência genérica em que tudo parece igual. Uma interface bonita, sem cara de IA e rápida de entregar. É isso que eu prezo.</p>
-        </li>
-      </ol>
-      <div class="sobre-stats">
-        <div class="sobre-stat"><b>+2M</b><span>downloads no SuperApp Unimed</span></div>
-        <div class="sobre-stat"><b>Centenas</b><span>de apps locais unificados em um só</span></div>
-        <div class="sobre-stat"><b>100+</b><span>fluxos redesenhados no eMed4all</span></div>
-      </div>
-      <div class="sobre-meta">
-        <span>Ponta Grossa, PR</span>
-        <span>Remoto ou híbrido</span>
-        <span>Engenharia de Computação</span>
-        <span>UX, UI e Product Design (UX Unicórnio)</span>
-      </div>
-      <div class="sobre-links">
-        <div class="sobre-links-label">Links</div>
-        <a href="assets/Rafael_Paulosi_Curriculo_2026.pdf" download>Baixar currículo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6"/></svg></a>
-        <a href="https://www.linkedin.com/in/rafaelpaulosi" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-        <a href="https://medium.com/@rafael.rpaulosi" target="_blank" rel="noopener">Medium <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-        <a href="mailto:rafael.rpaulosi@gmail.com">E-mail <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TRAJETORIA -->
-<section id="trajetoria" class="outros-section">
-  <div class="section-header">
-    <h2 class="section-header-title">Trajetória</h2>
-    <span class="section-header-sub">Do vídeo ao produto digital</span>
-  </div>
-  <div class="traj-grid">
-    <div class="traj-label"><i></i>Linha do tempo</div>
-    <ol class="traj-list">
-        <li class="traj-item">
-          <div class="traj-ano">2011 a 2014</div>
-          <div class="traj-titulo">Editor de vídeo<span class="traj-org">Grupo Barbieiro Comunicações</span></div>
-          <p class="traj-desc">Ritmo, composição e emoção com poucos elementos.</p>
-        </li>
-        <li class="traj-item">
-          <div class="traj-ano">2014</div>
-          <div class="traj-titulo">Engenharia de Computação<span class="traj-org">UEPG</span></div>
-          <p class="traj-desc">Requisitos, programação, engenharia de software e APIs.</p>
-        </li>
-        <li class="traj-item">
-          <div class="traj-ano">2019 a 2021</div>
-          <div class="traj-titulo">Desenvolvimento e suporte técnico<span class="traj-org">NTI UEPG e Inovais</span></div>
-          <p class="traj-desc">PHP, WordPress e Laravel. Suporte nível 2 e QA.</p>
-        </li>
-        <li class="traj-item">
-          <div class="traj-ano">2021</div>
-          <div class="traj-titulo">UX, UI e Product Design<span class="traj-org">UX Unicórnio</span></div>
-          <p class="traj-desc">Pesquisa, estratégia e interface. Case Edooca.</p>
-        </li>
-        <li class="traj-item">
-          <div class="traj-ano">2021 a 2023</div>
-          <div class="traj-titulo">Analista de Requisitos e UX<span class="traj-org">KMM by nstech</span></div>
-          <p class="traj-desc">ERPs de logística (TMS, WMS e YMS) para Rumo e Brado Logística.</p>
-        </li>
-        <li class="traj-item">
-          <div class="traj-ano">2023 a 2025</div>
-          <div class="traj-titulo">Product Designer<span class="traj-org">Univision</span></div>
-          <p class="traj-desc">eMed4all, tCuida e Design System do zero.</p>
-        </li>
-        <li class="traj-item">
-          <div class="traj-ano">2025 a 2026</div>
-          <div class="traj-titulo">Product Designer<span class="traj-org">Yuni Digital</span></div>
-          <p class="traj-desc">UX Designer na convergência de centenas de apps locais em um só app nacional (+2M de downloads).</p>
-        </li>
-        <li class="traj-item is-hoje">
-          <div class="traj-ano">2025</div>
-          <div class="traj-titulo">IA aplicada ao design<span class="traj-hoje">Hoje</span><span class="traj-org">IAUX Lab e IA Creative</span></div>
-          <p class="traj-desc">IA no processo, sem cara de IA na interface.</p>
-        </li>
-    </ol>
-  </div>
 </section>
 
 <section id="projetos" class="selector-section">
   <div class="container">
-  <div class="selector-label">Selecione um projeto</div>
+  <div class="selector-label" id="sel-label">Escolha um case</div>
   <div class="project-cards cards-animating">
 
-    <div class="project-card active" onclick="showProject('yuni', this)">
-      <div class="card-img-wrap">
-        <img src="img/superApp/superapp-preview.webp" alt="SuperApp Unimed" width="1400" height="1050" loading="eager" fetchpriority="high">
+
+    <a class="project-card active" href="#case-emed" data-case="emed" aria-current="true">
+      <div class="card-img-wrap"><img src="img/emed/emed-preview.webp" alt="eMed4all" width="1600" height="1200" loading="eager">
       </div>
       <div class="card-info">
-        <div class="card-num">01 · Yuni Digital · 2025–2026</div>
+        <div class="card-num">01 · Univision · 2023–2025</div>
+        <div class="card-name">eMed4all</div>
+        <div class="card-desc">Das planilhas de volta ao sistema: Design System do zero e a evolução com IA em 2026</div>
+        <div class="card-tags">
+          <span class="card-tag">Design System</span>
+          <span class="card-tag">HealthTech</span>
+          <span class="card-tag">Web</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="project-card" href="#case-yuni" data-case="yuni">
+      <div class="card-img-wrap">
+        <img src="img/superApp/superapp-preview.webp" alt="SuperApp Unimed" width="1400" height="1050" loading="lazy">
+      </div>
+      <div class="card-info">
+        <div class="card-num">02 · Yuni Digital · 2025–2026</div>
         <div class="card-name">SuperApp Unimed</div>
         <div class="card-desc">De centenas de apps locais a um produto nacional unificado</div>
         <div class="card-tags">
@@ -2155,14 +2113,14 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
           <span class="card-tag">Sinergia</span>
         </div>
       </div>
-    </div>
+    </a>
 
-    <div class="project-card" onclick="showProject('tcuida', this)">
+    <a class="project-card" href="#case-tcuida" data-case="tcuida">
       <div class="card-img-wrap">
         <img src="img/tcuida/tcuida-preview.webp" alt="tCuida / Minha Saúde" width="1920" height="1440" loading="lazy">
       </div>
       <div class="card-info">
-        <div class="card-num">02 · Univision · 2023–2025</div>
+        <div class="card-num">03 · Univision · 2023–2025</div>
         <div class="card-name">tCuida / Minha Saúde</div>
         <div class="card-desc">Plataforma B2B2C de cuidado antecipado para beneficiários Unimed</div>
         <div class="card-tags">
@@ -2171,28 +2129,13 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
           <span class="card-tag">Preventivo</span>
         </div>
       </div>
-    </div>
-
-    <div class="project-card" onclick="showProject('emed', this)">
-      <div class="card-img-wrap"><img src="img/emed/emed-preview.webp" alt="eMed4all" width="1600" height="1200" loading="lazy">
-      </div>
-      <div class="card-info">
-        <div class="card-num">03 · Univision · 2023–2025</div>
-        <div class="card-name">eMed4all</div>
-        <div class="card-desc">Redesign de sistema legado com Design System do zero, menos chamados, mais adesões</div>
-        <div class="card-tags">
-          <span class="card-tag">Design System</span>
-          <span class="card-tag">HealthTech</span>
-          <span class="card-tag">Web</span>
-        </div>
-      </div>
-    </div>
+    </a>
 
   </div>
 </section>
 
 <!-- CASE: eMED4ALL -->
-<div id="case-emed" class="case-content">
+<div id="case-emed" class="case-content active">
 
   <div class="intro-section">
     <div>
@@ -2656,6 +2599,9 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
 
 </div>
 
+  <div class="case-next" role="navigation" aria-label="Próximo case">
+    <a href="#case-yuni" data-case="yuni"><span class="case-next-k">Próximo case</span><span class="case-next-t">SuperApp Unimed</span><span class="case-next-d">De centenas de apps locais a um produto nacional unificado</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+  </div>
 </div>
 
 <!-- CASE: tCUIDA -->
@@ -2859,16 +2805,19 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
       </div>
 
 
+  <div class="case-next" role="navigation" aria-label="Próximo case">
+    <a href="#case-emed" data-case="emed"><span class="case-next-k">Próximo case</span><span class="case-next-t">eMed4all</span><span class="case-next-d">Das planilhas de volta ao sistema</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+  </div>
 </div>
 
 <!-- CASE: YUNI -->
-<div id="case-yuni" class="case-content active">
+<div id="case-yuni" class="case-content">
 
   <div class="intro-section">
     <div>
       <div class="intro-label">Introdução</div>
       <h2 class="intro-title">Convergência de 3 apps num SuperApp nacional</h2>
-      <p class="intro-text">Quem digitava "Unimed" na loja de aplicativos encontrava dezenas de apps: cada singular do Brasil mantinha o seu. Confusão na hora de baixar, erros de configuração e abandono eram inevitáveis. O SuperApp da Yuni Digital foi a resposta estratégica: unificar os apps da Univision (software house da Unimed Curitiba), da Union (software house da Seguros Unimed) e da Unimed Brasil num único produto nacional, com marca coerente, menos suporte e duas jornadas distintas, beneficiário e cooperado, dentro do mesmo app. O resultado: +2 milhões de downloads e adoção em mais de 200 singulares no Brasil.</p>
+      <p class="intro-text">Quem digitava "Unimed" na loja de aplicativos encontrava centenas de apps: cada singular do Brasil mantinha o seu. Confusão na hora de baixar, erros de configuração e abandono eram inevitáveis. O SuperApp da Yuni Digital foi a resposta estratégica: unificar os apps da Univision (software house da Unimed Curitiba), da Union (software house da Seguros Unimed) e da Unimed Brasil num único produto nacional, com marca coerente, menos suporte e duas jornadas distintas, beneficiário e cooperado, dentro do mesmo app. O resultado: +2 milhões de downloads e adoção em mais de 200 singulares no Brasil.</p>
     </div>
     <div class="intro-meta">
       <div class="meta-item"><div class="meta-label">Empresa</div><div class="meta-value">Yuni Digital</div></div>
@@ -3077,7 +3026,117 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
   <img src="img/superApp/Beneficiario.webp" alt="SuperApp: Beneficiário" class="yuni-results-img" width="1920" height="960" loading="lazy">
   <img src="img/superApp/Cooperado.webp" alt="SuperApp: Cooperado" class="yuni-results-img" width="1920" height="960" loading="lazy">
 
+  <div class="case-next" role="navigation" aria-label="Próximo case">
+    <a href="#case-tcuida" data-case="tcuida"><span class="case-next-k">Próximo case</span><span class="case-next-t">tCuida / Minha Saúde</span><span class="case-next-d">Plataforma B2B2C de cuidado antecipado para beneficiários Unimed</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+  </div>
 </div>
+
+<!-- SOBRE MIM -->
+<section id="sobre" class="outros-section sobre-section">
+  <div class="section-header">
+    <h2 class="section-header-title">Sobre mim</h2>
+    <span class="section-header-sub">Quem está por trás dos projetos</span>
+  </div>
+  <div class="sobre-grid">
+    <figure class="sobre-card">
+      <img src="img/about/rafael.webp" width="1200" height="1500" loading="lazy" decoding="async" alt="Retrato de Rafael Paulosi, de óculos e suéter cinza, olhando para a câmera">
+      <div class="sobre-shade"></div>
+      <div class="sobre-label">Rafael Paulosi<span>Product Designer</span></div>
+    </figure>
+    <div class="sobre-texto">
+      <h3 class="sobre-titulo">Do corte de vídeo ao <em>fluxo de produto</em></h3>
+      <ol class="sobre-cap">
+        <li>
+          <div class="sobre-cap-head"><span class="sobre-cap-num">01</span><span class="sobre-cap-nome">Imagem</span></div>
+          <p>Comecei a trabalhar com imagem antes de trabalhar com interface. Por mais de três anos fui editor de vídeo no grupo Barbieiro Comunicações, e ali aprendi o que ainda guia o meu design: ritmo, composição e a capacidade de provocar emoção com poucos elementos. Um corte errado quebra a cena, e um passo errado quebra um fluxo.</p>
+        </li>
+        <li>
+          <div class="sobre-cap-head"><span class="sobre-cap-num">02</span><span class="sobre-cap-nome">Código e UX</span></div>
+          <p>Depois fui para a Engenharia de Computação, onde conheci documentação, levantamento de requisitos, programação, engenharia de software e APIs. Foi ali que aprendi a falar a língua de quem desenvolve. Em seguida veio o UX: fiz o curso de UX, UI e Product Design do UX Unicórnio, com pesquisa, estratégia e interface, e comecei a carreira como júnior. Desde então evoluí na prática, projeto a projeto, até o design de produto.</p>
+        </li>
+        <li>
+          <div class="sobre-cap-head"><span class="sobre-cap-num">03</span><span class="sobre-cap-nome">Produto</span></div>
+          <p>Aprendi que tela bonita, sozinha, não faz um bom software. Trabalho com análise cognitiva, redução de atrito e com as heurísticas de Nielsen e Norman para embasar cada decisão. No ecossistema Unimed, construí Design Systems do zero e fui o UX Designer da convergência de centenas de aplicativos locais em um SuperApp com mais de 2 milhões de downloads, junto com a squad, e fiquei como designer responsável na reta final.</p>
+        </li>
+        <li>
+          <div class="sobre-cap-head"><span class="sobre-cap-num">04</span><span class="sobre-cap-nome">IA</span></div>
+          <p>Depois somei a IA a essa base. Hoje curso o IAUX Lab e o IA Creative, para acelerar o processo sem deixar a interface com cara de IA. Busco interfaces que funcionem, atendam aos requisitos e reduzam perdas e atrito. Também busco que passem emoção: quem olha sente que o fluxo conduziu com eficiência, sem aquela aparência genérica em que tudo parece igual. Uma interface bonita, sem cara de IA e rápida de entregar. É isso que eu prezo.</p>
+        </li>
+      </ol>
+      <div class="sobre-stats">
+        <div class="sobre-stat"><b>+2M</b><span>downloads no SuperApp Unimed</span></div>
+        <div class="sobre-stat"><b>Centenas</b><span>de apps locais unificados em um só</span></div>
+        <div class="sobre-stat"><b>100+</b><span>fluxos redesenhados no eMed4all</span></div>
+      </div>
+      <div class="sobre-meta">
+        <span>Ponta Grossa, PR</span>
+        <span>Remoto ou híbrido</span>
+        <span>Engenharia de Computação</span>
+        <span>UX, UI e Product Design (UX Unicórnio)</span>
+      </div>
+      <div class="sobre-links">
+        <div class="sobre-links-label">Links</div>
+        <a href="assets/Rafael_Paulosi_Curriculo_2026.pdf" download>Baixar currículo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6"/></svg></a>
+        <a href="https://www.linkedin.com/in/rafaelpaulosi" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a href="https://medium.com/@rafael.rpaulosi" target="_blank" rel="noopener">Medium <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a href="mailto:rafael.rpaulosi@gmail.com">E-mail <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAJETORIA -->
+<section id="trajetoria" class="outros-section">
+  <div class="section-header">
+    <h2 class="section-header-title">Trajetória</h2>
+    <span class="section-header-sub">Do vídeo ao produto digital</span>
+  </div>
+  <div class="traj-grid">
+    <div class="traj-label"><i></i>Linha do tempo</div>
+    <ol class="traj-list">
+        <li class="traj-item">
+          <div class="traj-ano">2011 a 2014</div>
+          <div class="traj-titulo">Editor de vídeo<span class="traj-org">Grupo Barbieiro Comunicações</span></div>
+          <p class="traj-desc">Ritmo, composição e emoção com poucos elementos.</p>
+        </li>
+        <li class="traj-item">
+          <div class="traj-ano">2014</div>
+          <div class="traj-titulo">Engenharia de Computação<span class="traj-org">UEPG</span></div>
+          <p class="traj-desc">Requisitos, programação, engenharia de software e APIs.</p>
+        </li>
+        <li class="traj-item">
+          <div class="traj-ano">2019 a 2021</div>
+          <div class="traj-titulo">Desenvolvimento e suporte técnico<span class="traj-org">NTI UEPG e Inovais</span></div>
+          <p class="traj-desc">PHP, WordPress e Laravel. Suporte nível 2 e QA.</p>
+        </li>
+        <li class="traj-item">
+          <div class="traj-ano">2021</div>
+          <div class="traj-titulo">UX, UI e Product Design<span class="traj-org">UX Unicórnio</span></div>
+          <p class="traj-desc">Pesquisa, estratégia e interface. Case Edooca.</p>
+        </li>
+        <li class="traj-item">
+          <div class="traj-ano">2021 a 2023</div>
+          <div class="traj-titulo">Analista de Requisitos e UX<span class="traj-org">KMM by nstech</span></div>
+          <p class="traj-desc">ERPs de logística (TMS, WMS e YMS) para Rumo e Brado Logística.</p>
+        </li>
+        <li class="traj-item">
+          <div class="traj-ano">2023 a 2025</div>
+          <div class="traj-titulo">Product Designer<span class="traj-org">Univision</span></div>
+          <p class="traj-desc">eMed4all, tCuida e Design System do zero.</p>
+        </li>
+        <li class="traj-item">
+          <div class="traj-ano">2025 a 2026</div>
+          <div class="traj-titulo">Product Designer<span class="traj-org">Yuni Digital</span></div>
+          <p class="traj-desc">UX Designer na convergência de centenas de apps locais em um só app nacional (+2M de downloads).</p>
+        </li>
+        <li class="traj-item is-hoje">
+          <div class="traj-ano">2025</div>
+          <div class="traj-titulo">IA aplicada ao design<span class="traj-hoje">Hoje</span><span class="traj-org">IAUX Lab e IA Creative</span></div>
+          <p class="traj-desc">IA no processo, sem cara de IA na interface.</p>
+        </li>
+    </ol>
+  </div>
+</section>
 
 <!-- OUTROS PROJETOS -->
 <section id="outros" class="outros-section">
@@ -3148,38 +3207,26 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
   </div>
   <div class="habilidades-wrap">
     <div class="habilidades-title">Habilidades</div>
-    <div class="habilidades-grid">
-      <div class="habilidade">UX Design</div>
-      <div class="habilidade">Product Design</div>
-      <div class="habilidade">UI Design</div>
-      <div class="habilidade">Design Systems</div>
-      <div class="habilidade">UX Research</div>
-      <div class="habilidade">Testes de Usabilidade</div>
-      <div class="habilidade">Prototipação</div>
-      <div class="habilidade">User Flows</div>
-      <div class="habilidade">Arquitetura da Informação</div>
-      <div class="habilidade">Interaction Design</div>
-      <div class="habilidade">Design Thinking</div>
-      <div class="habilidade">Mobile Design</div>
-      <div class="habilidade">Avaliação Heurística</div>
-      <div class="habilidade">Jornada do Usuário</div>
-      <div class="habilidade">UX Writing</div>
-      <div class="habilidade">Workshops de Co-criação</div>
-      <div class="habilidade">Análise de Requisitos</div>
-      <div class="habilidade">Figma</div>
-      <div class="habilidade">Figma MCP</div>
-      <div class="habilidade">Miro</div>
-      <div class="habilidade">Maze</div>
-      <div class="habilidade">Postman</div>
-      <div class="habilidade">Jira</div>
-      <div class="habilidade">Azure DevOps</div>
-      <div class="habilidade">Claude Code</div>
-      <div class="habilidade">APIs REST</div>
-      <div class="habilidade">Scrum</div>
-      <div class="habilidade">IA aplicada ao Design</div>
-      <div class="habilidade">HealthTech</div>
-      <div class="habilidade">B2B2C</div>
+    <div class="hab-groups">
+      <div><h3>Design</h3><ul><li>Product Design</li><li>Design Systems</li><li>Prototipação</li><li>Arquitetura da informação</li></ul></div>
+      <div><h3>Pesquisa</h3><ul><li>UX Research</li><li>Testes de usabilidade</li><li>Avaliação heurística</li></ul></div>
+      <div><h3>Ferramentas e IA</h3><ul><li>Figma e Figma MCP</li><li>Claude Code</li><li>APIs REST e Postman</li><li>Jira e Azure DevOps</li></ul></div>
     </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="contato">
+  <div class="contato-in">
+    <div class="hp-head">
+      <h2 class="hp-title">Vamos conversar.</h2>
+      <p class="hp-note">Disponível para Product Designer, remoto ou híbrido. Respondo em até um dia útil.</p>
+    </div>
+    <ul class="contato-list">
+      <li><span class="contato-k">E-mail</span><a href="mailto:rafael.rpaulosi@gmail.com">rafael.rpaulosi@gmail.com</a><button type="button" class="contato-copy" data-copy="rafael.rpaulosi@gmail.com">Copiar</button></li>
+      <li><span class="contato-k">LinkedIn</span><a href="https://www.linkedin.com/in/rafaelpaulosi" target="_blank" rel="noopener">linkedin.com/in/rafaelpaulosi</a></li>
+      <li><span class="contato-k">Currículo</span><a href="assets/Rafael_Paulosi_Curriculo_2026.pdf" download>Baixar em PDF</a></li>
+    </ul>
   </div>
 </section>
 
@@ -3189,7 +3236,7 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
     <a href="mailto:rafael.rpaulosi@gmail.com">rafael.rpaulosi@gmail.com</a>
     <a href="assets/Rafael_Paulosi_Curriculo_2026.pdf" download>Currículo</a>
     <a href="https://www.linkedin.com/in/rafaelpaulosi" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="https://medium.com/@rafael.rpaulosi" target="_blank">Medium</a>
+    <a href="https://medium.com/@rafael.rpaulosi" target="_blank" rel="noopener">Medium</a>
   </div>
 </footer>
 
@@ -3298,18 +3345,42 @@ window.addEventListener('resize', function() { if (window.innerWidth > 1100) tog
   function ajustaMenu(){var n=document.querySelector("nav");if(n)document.documentElement.style.scrollPaddingTop=Math.round(n.getBoundingClientRect().height)+"px";}
   window.addEventListener("load",ajustaMenu);window.addEventListener("resize",ajustaMenu);
 })();
-function showProject(name, card) {
-  document.querySelectorAll(".project-card").forEach(c => c.classList.remove("active"));
-  document.querySelectorAll(".case-content").forEach(c => c.classList.remove("active"));
-  card.classList.add("active");
-  document.getElementById("case-" + name).classList.add("active");
+function showProject(name, card, noScroll) {
+  var target = document.getElementById("case-" + name);
+  if (!target) return;
+  document.querySelectorAll(".project-card").forEach(function(c) {
+    var on = c.getAttribute("data-case") === name;
+    c.classList.toggle("active", on);
+    if (on) c.setAttribute("aria-current", "true"); else c.removeAttribute("aria-current");
+  });
+  document.querySelectorAll(".case-content").forEach(function(c) { c.classList.remove("active"); });
+  target.classList.add("active");
+  if (history.replaceState) history.replaceState(null, "", "#case-" + name);
+  if (noScroll) return;
   setTimeout(function() {
-    var el = document.getElementById("case-" + name);
     var nav = document.querySelector("nav");
     var offset = (nav ? nav.getBoundingClientRect().height : 0) + 32;
-    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: "smooth" });
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset, behavior: reduce ? "auto" : "smooth" });
   }, 50);
 }
+document.addEventListener("click", function(e) {
+  var a = e.target.closest && e.target.closest("a[data-case]");
+  if (!a) return;
+  e.preventDefault();
+  showProject(a.getAttribute("data-case"));
+});
+document.addEventListener("click", function(e) {
+  var b = e.target.closest && e.target.closest(".contato-copy");
+  if (!b) return;
+  var t = b.getAttribute("data-copy");
+  var done = function() { b.textContent = "Copiado"; setTimeout(function() { b.textContent = "Copiar"; }, 2000); };
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function() { b.textContent = "Selecione e copie"; });
+});
+(function() {
+  var m = location.hash.match(/^#case-(emed|yuni|tcuida)$/);
+  if (m) { showProject(m[1], null, true); var el = document.getElementById("case-" + m[1]); if (el) setTimeout(function(){ el.scrollIntoView(); }, 0); }
+})();
 
 // skeleton + staggered entrance
 (function() {
