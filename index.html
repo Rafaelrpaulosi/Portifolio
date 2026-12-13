@@ -203,11 +203,11 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 }
 
 .intro-section{padding:100px 0 80px;display:grid;grid-template-columns:1fr 280px;gap:80px;border-bottom:1px solid var(--border);}
-.intro-label{font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;}
+.intro-label{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;}
 .intro-title{font-family:"Playfair Display",serif;font-size:clamp(28px,4vw,48px);line-height:1.15;color:var(--text);margin-bottom:20px;}
 .intro-text{font-size:15px;color:var(--muted);line-height:1.8;max-width:560px;}
 .intro-meta{display:flex;flex-direction:column;gap:24px;padding-top:48px;}
-.meta-label{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.meta-label{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
 .meta-value{font-size:14px;color:var(--text);line-height:1.5;}
 
 .full-img{width:100%;display:block;}
@@ -1517,7 +1517,7 @@ footer {
 .ev26 h2,.ev26 h3,.ev26 h4{font-weight:400;margin:0;}
 .ev26>*{max-width:1280px;margin-left:auto;margin-right:auto;box-sizing:border-box;}
 .ev26-hero{padding:112px 0 80px;}
-.ev26-tag{display:inline-block;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;font-weight:700;background:var(--accent);color:var(--accent-ink);padding:8px 16px;border-radius:999px;}
+.ev26-tag{display:inline-block;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;font-weight:700;background:var(--accent);color:var(--accent-ink);padding:8px 16px;border-radius:999px;}
 .ev26-title{font-family:"Playfair Display",serif;font-size:clamp(44px,7vw,96px);line-height:1.02;letter-spacing:-0.02em;color:var(--text);margin:28px 0 28px !important;}
 .ev26-lead{font-size:18px;line-height:1.7;color:var(--muted);max-width:760px;margin:0;}
 .ev26-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-top:56px;}
@@ -1527,35 +1527,26 @@ footer {
 .ev26-stats span{font-size:13px;line-height:1.5;color:var(--muted);}
 .ev26-sec{padding:72px 0;border-top:1px solid var(--border);}
 .ev26-head{margin-bottom:24px;}
-.ev26-head .section-eyebrow{margin-bottom:14px;}
 .ev26-h{font-family:"Playfair Display",serif;font-size:clamp(26px,3.2vw,40px);line-height:1.2;color:var(--text);max-width:820px;}
-.ev26-p{font-size:16px;line-height:1.8;color:var(--muted);max-width:720px;margin:0;}
-.ev26-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px;}
-.ev26-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px 24px;}
-.ev26-n{display:block;font-family:"Playfair Display",serif;font-size:40px;color:var(--accent);line-height:1;margin-bottom:20px;}
-.ev26-card h4{font-size:17px;font-weight:600 !important;color:var(--text);margin-bottom:10px !important;}
-.ev26-card p{font-size:14px;line-height:1.65;color:var(--muted);margin:0;}
+.ev26-p{font-size:16px;line-height:1.8;color:var(--muted);max-width:640px;margin:0;}
 .ev26-panel{margin:0;background:#fff;border:1px solid var(--border);border-radius:20px;padding:28px;}
 .ev26-panel--wide{margin-top:16px;}
 .ev26-panel--wide:first-of-type{margin-top:40px;}
-.ev26 .ev26-panel img{width:100%;height:auto !important;max-height:none !important;object-fit:contain !important;aspect-ratio:auto !important;border-radius:6px;border:0 !important;}
+.ev26 .ev26-panel img{display:block;margin:0 auto;max-width:100% !important;height:auto !important;max-height:none !important;object-fit:contain !important;aspect-ratio:auto !important;border-radius:6px;border:0 !important;}
 .ev26-panel figcaption{font-size:13px;color:#5D6066;margin-top:16px;line-height:1.5;}
 .ev26-panel figcaption b{color:#1A1D22;font-weight:600;}
-.ev26-duo{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-top:16px;align-items:start;}
-.ev26 .ev26-light{display:block;} .ev26 .ev26-dark{display:none;}
-html:not([data-theme="light"]) .ev26 .ev26-light{display:none;}
-html:not([data-theme="light"]) .ev26 .ev26-dark{display:block;}
+.ev26-duo{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:stretch;}
+.ev26-duo .ev26-panel{display:flex;flex-direction:column;justify-content:space-between;}
 .ev26-contrast{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;}
 .ev26-cx{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px 20px 26px;}
 .ev26-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px;}
 .ev26-sw{border-radius:12px;padding:16px 14px 14px;min-height:150px;display:flex;flex-direction:column;position:relative;}
 .ev26-sw span{font-size:44px;font-weight:700;line-height:1;font-family:"Roboto",system-ui,sans-serif;}
 .ev26-sw em{font-style:normal;font-size:15px;font-weight:600;margin-top:auto;}
-.ev26-sw i{font-style:normal;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;position:absolute;top:14px;right:12px;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,0.28);color:#fff;}
+.ev26-sw i{font-style:normal;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;position:absolute;top:14px;right:12px;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,0.28);color:#fff;}
 .ev26-pair .ev26-sw:last-child i{background:#fff;color:#144027;}
 .ev26-cx h4{font-size:17px;font-weight:600 !important;color:var(--text);margin-bottom:8px !important;}
 .ev26-cx p{font-size:14px;line-height:1.65;color:var(--muted);margin:0;}
-.ev26-note{font-size:14px;line-height:1.7;color:var(--muted);margin:28px 0 0;max-width:760px;}
 .ev26-who{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px;}
 .ev26-col{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;}
 .ev26-col--me{border-color:var(--accent);}
@@ -1573,8 +1564,6 @@ html:not([data-theme="light"]) .ev26 .ev26-dark{display:block;}
 .ev26-limits li:last-child{border-bottom:1px solid var(--border);}
 .ev26-end{padding:72px 0 48px;border-top:1px solid var(--border);}
 .ev26-end p{font-family:"Playfair Display",serif;font-size:clamp(22px,2.8vw,34px);line-height:1.4;color:var(--text);max-width:860px;margin:0 0 28px;}
-.ev26-links{display:flex;flex-wrap:wrap;gap:12px;}
-.ev26-links span{font-size:13px;color:var(--muted);border:1px dashed var(--border-hover);border-radius:999px;padding:10px 18px;}
 @media(max-width:1000px){
   .ev26-cards,.ev26-stats{grid-template-columns:1fr 1fr;}
   .ev26-contrast,.ev26-stats--3{grid-template-columns:1fr;}
@@ -1585,6 +1574,199 @@ html:not([data-theme="light"]) .ev26 .ev26-dark{display:block;}
   .ev26-sec{padding:48px 0;}
 }
 @media(max-width:560px){ .ev26-cards,.ev26-stats{grid-template-columns:1fr;} }
+
+/* Fluxo da parte 2 */
+.ev26-flow{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px;}
+.ev26-step{position:relative;min-width:0;}
+.ev26-art{height:204px;border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;justify-content:center;gap:10px;margin-bottom:24px;overflow:hidden;}
+.ev26-art-tool{font-size:12px;font-weight:600;color:var(--muted);}
+.ev26-art code,.ev26-code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:11.5px;color:var(--text);}
+.ev26-var code{font-size:14px;font-weight:600;}
+.ev26-var-modes{display:flex;gap:14px;font-size:13px;color:var(--muted);}
+.ev26-var-modes span{display:inline-flex;align-items:center;gap:6px;}
+.ev26-var-modes i{width:14px;height:14px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--border-hover);}
+.ev26-art-ref{font-size:12.5px;color:var(--muted);}
+.ev26-art-ref code{color:var(--muted);font-size:12px;}
+.ev26-sb{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;}
+.ev26-sb li{font-size:13px;color:var(--muted);padding:6px 10px;border-radius:6px;}
+.ev26-sb li.is-on{background:var(--surface2);color:var(--text);font-weight:600;}
+.ev26-code{margin:0;padding:8px 10px;background:var(--surface2);border-radius:6px;white-space:pre;overflow:hidden;line-height:1.5;}
+.ev26-demo-btn{align-self:flex-start;display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:8px;background:#54A275;color:#14261C;font:700 15px/1 "Roboto",system-ui,sans-serif;}
+.ev26-step h4{font-size:17px;font-weight:600 !important;color:var(--text);margin-bottom:10px !important;display:flex;gap:10px;align-items:baseline;}
+.ev26-step h4 span{font-size:13px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums;}
+.ev26-step p{font-size:14px;line-height:1.65;color:var(--muted);margin:0;}
+.ev26-arrow{position:absolute;top:88px;right:-38px;width:28px;height:28px;color:var(--accent);}
+.ev26-result{margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:16px 48px;max-width:1080px;}
+.ev26-result p{font-size:15px;line-height:1.75;color:var(--muted);margin:0;padding-top:20px;border-top:2px solid var(--accent);}
+.ev26-result b{color:var(--text);font-weight:600;}
+.ev26-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;}
+.ev26-btn{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:15px;font-weight:600;text-decoration:none;transition:transform .2s cubic-bezier(.16,1,.3,1),box-shadow .2s;}
+.ev26-btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.18);}
+.ev26-btn--ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--border-hover);}
+.ev26-btn--ghost:hover{box-shadow:inset 0 0 0 1px var(--text);}
+.ev26-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+#evolucao-2026,#ev26-verificacao,#case-emed{scroll-margin-top:96px;}
+
+#case-emed .resultados-text .section-body{max-width:600px;font-size:15px;}
+#case-emed .sg-color-item-cat,#case-emed .sg-color-item-values span{opacity:1 !important;}
+#case-emed .resultados-section .section-heading{margin-top:0;}
+
+/* ===== Formato HP (Design System do eMed) ===== */
+.hpds{max-width:1280px;margin:0 auto;padding:24px 0 40px;}
+.hpds img{aspect-ratio:auto !important;max-height:none !important;object-fit:contain !important;height:auto !important;max-width:100% !important;display:block;border-radius:0 !important;}
+.hp-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:24px 64px;align-items:end;margin-bottom:40px;}
+.hp-head--top{padding-bottom:40px;border-bottom:1px solid var(--border);margin-bottom:0;}
+.hp-head--stack{grid-template-columns:1fr;gap:12px;margin-bottom:28px;}
+.hp-title{font-family:"Playfair Display",serif;font-weight:400;font-size:clamp(48px,7vw,96px);line-height:1;letter-spacing:-0.02em;color:var(--text);margin:0;}
+.hp-h{font-family:"Playfair Display",serif;font-weight:400;font-size:clamp(34px,4.4vw,60px);line-height:1.05;letter-spacing:-0.015em;color:var(--text);margin:0;}
+.hp-note{font-size:14px;line-height:1.7;color:var(--muted);margin:0;}
+.hp-block{padding:88px 0 0;}
+.hp-sub{font-size:14px;color:var(--muted);margin:0 0 8px;}
+.hp-sub b{color:var(--text);font-weight:600;}
+.hp-ramp{padding:18px 0;border-top:1px solid var(--border);}
+.hp-ramp-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px;}
+.hp-ramp-h b{font-size:16px;font-weight:600;color:var(--text);}
+.hp-ramp-h span{font-size:14px;color:var(--muted);}
+.hp-ramp-h em{font-style:normal;margin-left:auto;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;}
+.hp-res{font-size:12px !important;font-weight:600;color:var(--text) !important;border:1px solid var(--border-hover);border-radius:999px;padding:2px 10px;}
+.hp-ramp-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;}
+.hp-ramp-row li{min-width:0;}
+.hp-ramp-row i{display:block;height:64px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);}
+[data-theme="light"] .hp-ramp-row i{box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);}
+.hp-ramp-row b{display:block;font-size:13px;font-weight:600;color:var(--text);margin-top:10px;}
+.hp-ramp-row code,.hp-radius code,.hp-space code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12px;color:var(--muted);}
+.hp-type{list-style:none;margin:24px 0 0;padding:0;}
+.hp-type li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:baseline;padding:18px 0;border-top:1px solid var(--border);}
+.hp-type li:last-child{border-bottom:1px solid var(--border);}
+.hp-type-meta{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12px;color:var(--muted);}
+.hp-type-ex{font-family:"Roboto",system-ui,sans-serif;font-size:calc(var(--s) * 1px);line-height:1.15;color:var(--text);overflow-wrap:anywhere;}
+.hp-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;}
+.hp-radius{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;}
+.hp-radius i{display:block;aspect-ratio:1;background:color-mix(in srgb,var(--accent) 16%,transparent);border:1.5px solid color-mix(in srgb,var(--accent) 70%,transparent);}
+.hp-radius b{display:block;font-size:13px;font-weight:600;color:var(--text);margin-top:10px;}
+.hp-space{list-style:none;margin:0;padding:0;}
+.hp-space li{display:grid;grid-template-columns:72px minmax(0,1fr) 36px;gap:12px;align-items:center;padding:5px 0;}
+.hp-space b{font-size:13px;font-weight:600;color:var(--text);}
+.hp-space i{display:block;height:10px;max-width:100%;border-radius:2px;background:var(--accent);}
+.hp-space code{text-align:right;}
+.hp-icons{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;}
+.hp-icons li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px 8px 18px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);}
+.hp-icons svg{width:24px;height:24px;fill:currentColor;}
+.hp-icons span{font-size:13px;color:var(--muted);text-align:center;}
+.hp-card{margin:0;background:#fff;border-radius:18px;padding:28px 28px 32px;}
+.hp-card-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin-bottom:24px;}
+.hp-card-h b{font-size:16px;font-weight:600;color:#1A1D22;}
+.hp-card-h span{font-size:14px;color:#5D6066;}
+.hp-card img{margin:0;}
+.hp-btnrows>div{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:16px;border-top:1px solid #E0E4EC;padding:8px 0;}
+.hp-btnrows span{font-size:13px;font-weight:600;color:#5D6066;}
+.hp-btnrows img{margin:0 !important;}
+.hp-card-h span{max-width:46ch;}
+.hp-cards2{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;align-items:stretch;}
+.hp-cards2>.hp-card{flex:1 1 auto;}
+.hp-marquee{overflow:hidden;background:var(--surface2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.hp-marquee-track{display:flex;width:max-content;animation:hpMarq 48s linear infinite;}
+.hp-marquee ul{display:flex;list-style:none;margin:0;padding:0;}
+.hp-marquee li{display:flex;align-items:center;gap:28px;padding:16px 0 16px 28px;font-size:15px;font-weight:500;color:var(--text);white-space:nowrap;}
+.hp-marquee li::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);}
+@keyframes hpMarq{to{transform:translateX(-50%);}}
+@media(prefers-reduced-motion:reduce){.hp-marquee-track{animation:none;}}
+.sg-screens-block .hp-head{margin-top:96px;}
+@media(max-width:1000px){
+  .hp-ramp-row{grid-template-columns:repeat(5,minmax(0,1fr));}
+  .hp-duo,.hp-cards2{grid-template-columns:1fr;gap:0;}
+  .hp-icons{grid-template-columns:repeat(4,minmax(0,1fr));}
+}
+@media(max-width:700px){
+  .hp-head{grid-template-columns:1fr;gap:12px;}
+  .hp-ramp-row{grid-template-columns:repeat(4,minmax(0,1fr));}
+  .hp-ramp-row i{height:48px;}
+  .hp-type li{grid-template-columns:1fr;gap:6px;}
+  .hp-type-ex{font-size:min(calc(var(--s) * 1px), 15vw);}
+  .hp-radius{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .hp-icons{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .hp-card{padding:20px 16px 24px;}
+  .hp-btnrows>div{grid-template-columns:1fr;gap:6px;}
+  .hp-block{padding-top:64px;}
+}
+/* eMed parte 1 */
+.em1{padding:0 var(--pad) !important;border-top:1px solid var(--border);}
+.em1>*{max-width:1280px;margin-left:auto;margin-right:auto;box-sizing:border-box;}
+.em1 h3,.em1 h4{font-weight:400;margin:0;}
+.em1-sec{padding:96px 0;}
+.em1-sec--line{border-top:1px solid var(--border);}
+.em1-h{font-family:"Playfair Display",serif;font-size:clamp(28px,3.6vw,48px);line-height:1.15;letter-spacing:-0.01em;color:var(--text);max-width:820px;margin:0 0 20px !important;text-wrap:balance;}
+.em1-p{font-size:16px;line-height:1.8;color:var(--muted);max-width:680px;margin:0;}
+.em1-pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin-top:48px;}
+.em1-pain{border-top:2px solid var(--border-hover);padding-top:24px;}
+.em1-pain--key{border-top-color:var(--accent);}
+.em1-pain h4,.em1-dec h4{font-size:18px;font-weight:600 !important;line-height:1.4;color:var(--text);margin-bottom:10px !important;}
+.em1-pain p,.em1-dec p{font-size:15px;line-height:1.75;color:var(--muted);margin:0;}
+.em1-jump{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:600;color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;}
+.em1-jump svg{width:16px;height:16px;flex:none;}
+.em1-jump:hover{text-decoration-thickness:2px;}
+.em1-jump:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px;}
+.em1-cycle{list-style:none;padding:0;margin:56px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));}
+.em1-cycle li{position:relative;padding:40px 24px 0 0;}
+.em1-cycle li::before{content:"";position:absolute;top:7px;left:0;right:0;height:1px;background:var(--border-hover);}
+.em1-cycle li::after{content:"";position:absolute;top:0;left:0;width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-sizing:border-box;}
+.em1-cycle b{display:block;font-size:16px;font-weight:600;color:var(--text);margin-bottom:8px;}
+.em1-cycle span{display:block;font-size:14px;line-height:1.65;color:var(--muted);}
+.em1-feat{margin-top:48px;padding-top:32px;border-top:2px solid var(--accent);}
+.em1-feat h4{font-family:"Playfair Display",serif;font-size:clamp(24px,2.6vw,32px);line-height:1.2;color:var(--text);margin-bottom:16px !important;}
+.em1-scale{margin:40px 0 0;}
+.em1-scale-row{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;align-items:end;padding:24px 0;border-top:1px solid var(--border);}
+.em1-scale-lab b{display:block;font-size:15px;font-weight:600;color:var(--text);}
+.em1-scale-lab span{font-size:13px;color:var(--muted);}
+.em1-scale-aa{display:flex;align-items:baseline;gap:16px;overflow-x:auto;font-family:"Roboto",system-ui,sans-serif;font-weight:500;line-height:1;color:var(--text);padding-bottom:4px;scrollbar-width:thin;}
+.em1-scale-row--sys .em1-scale-aa{color:var(--muted);}
+.em1-scale-aa span{flex:none;display:inline-flex;flex-direction:column;align-items:flex-start;}
+.em1-scale-aa span{font-size:calc(var(--s) * 1px);}
+.em1-scale-aa small{font-size:12px;font-weight:400;color:var(--muted);margin-top:8px;font-variant-numeric:tabular-nums;}
+.em1-scale figcaption{font-size:14px;color:var(--muted);padding-top:16px;border-top:1px solid var(--border);}
+.em1-dec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px;margin-top:56px;}
+.em1-dec article{padding:28px 0;border-top:1px solid var(--border);}
+.em1-hl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:56px;align-items:center;padding:40px 0;}
+.em1-hl+.em1-hl{border-top:1px solid var(--border);}
+.em1-hl--wide{grid-template-columns:1fr;gap:24px;}
+.em1-hl--wide>div{max-width:680px;}
+.em1-hl h4{font-family:"Playfair Display",serif;font-size:clamp(22px,2.2vw,28px);color:var(--text);margin-bottom:12px !important;}
+.em1-hl p{font-size:15px;line-height:1.75;color:var(--muted);margin:0;}
+.em1-shot{margin:0;background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px;}
+.em1-shot--bare{padding:0;background:transparent;overflow:hidden;}
+.em1-shot--bare img{box-shadow:0 8px 24px rgba(0,0,0,.08);}
+.em1 .em1-shot img{display:block;margin:0 auto;max-width:100% !important;height:auto !important;max-height:none !important;object-fit:contain !important;aspect-ratio:auto !important;border-radius:8px;border:0 !important;}
+.em1-tabs{overflow-x:auto;padding:16px 0;scrollbar-width:thin;}
+.em1 .em1-tabs img{width:1440px !important;max-width:none !important;border-radius:0;}
+.em1-tabs:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+.em1-bridge{padding:112px 0;}
+.em1-bridge-big{font-family:"Playfair Display",serif;font-size:clamp(28px,4vw,52px);line-height:1.2;letter-spacing:-0.01em;color:var(--text);max-width:980px;margin:0 0 20px;text-wrap:balance;}
+@media(max-width:1000px){
+  .em1-cycle{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:40px;}
+  .ev26-flow{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .ev26-step:nth-child(2) .ev26-arrow{display:none;}
+}
+@media(max-width:900px){
+  .em1-sec{padding:64px 0;}
+  .em1-pains,.em1-dec,.em1-hl,.ev26-result{grid-template-columns:1fr;}
+  .em1-pains{gap:32px;}
+  .em1-hl{gap:24px;}
+  .em1-scale-row{grid-template-columns:1fr;gap:12px;}
+  .em1-bridge{padding:72px 0;}
+}
+@media(max-width:640px){
+  .em1-cycle{grid-template-columns:1fr;row-gap:0;}
+  .em1-cycle li{padding:0 0 28px 36px;}
+  .em1-cycle li::before{top:15px;bottom:0;left:7px;right:auto;width:1px;height:auto;}
+  .em1-cycle li:last-child::before{display:none;}
+  .em1-cycle li::after{top:2px;}
+  .ev26-flow{grid-template-columns:1fr;gap:40px;}
+  .ev26-arrow{display:none;}
+  .em1-scale-aa{gap:7px;}
+  .em1-scale-aa span{font-size:calc(var(--s) * 0.42px);}
+  .em1-scale-aa small{font-size:11px;margin-top:6px;}
+}
+@media(prefers-reduced-motion:reduce){.ev26-btn{transition:none;}}
 /* eMed Carousel */
 .emed-carousel{position:relative;margin-top:64px;}
 .tcuida-carousel{position:relative;}
@@ -2014,19 +2196,54 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
 
   <div class="intro-section">
     <div>
-      <div class="intro-label">Introdução</div>
-      <h2 class="intro-title">Redesign de sistema médico legado</h2>
-      <p class="intro-text">O eMed4all, produto da eMedBR, concentrava a gestão clínica de diversas singulares Unimed, mas suas telas pouco intuitivas geravam um volume constante de chamados de suporte para parametrização e configuração. O problema não era estético: era estrutural. Reconstruímos a experiência de ponta a ponta com um Design System próprio, arquitetura de informação clara e consistência visual em todos os módulos, reduzindo o atrito operacional e abrindo espaço para novas adesões de clientes.</p>
+      <div class="intro-label">Parte 1 · Univision, 2023 a 2025</div>
+      <h2 class="intro-title">eMed Design System</h2>
+      <p class="intro-text">O eMed Design System transformou um sistema médico legado numa linguagem única para mais de 10 módulos clínicos. Fui o designer responsável pelo produto: o Design System, a pesquisa e o redesign das telas.</p>
     </div>
     <div class="intro-meta">
       <div class="meta-item"><div class="meta-label">Empresa</div><div class="meta-value">Univision Tecnologia</div></div>
       <div class="meta-item"><div class="meta-label">Cliente</div><div class="meta-value">eMedBR</div></div>
-      <div class="meta-item"><div class="meta-label">Período</div><div class="meta-value">Jan 2023 – Jun 2025</div></div>
-      <div class="meta-item"><div class="meta-label">Setor</div><div class="meta-value">HealthTech</div></div>
-      <div class="meta-item"><div class="meta-label">Tipo</div><div class="meta-value">Sistema web de gestão médica</div></div>
-      <div class="meta-item"><div class="meta-label">Tecnologia</div><div class="meta-value">React + Primefaces</div></div>
+      <div class="meta-item"><div class="meta-label">Papel</div><div class="meta-value">Designer responsável pelo produto</div></div>
+      <div class="meta-item"><div class="meta-label">Equipe</div><div class="meta-value">1 gerente e PO, 2 analistas, 4 devs, 2 arquitetos, 1 QA</div></div>
+      <div class="meta-item"><div class="meta-label">Período</div><div class="meta-value">Jan 2023 a jun 2025</div></div>
+      <div class="meta-item"><div class="meta-label">Plataforma</div><div class="meta-value">Web, React + Primefaces</div></div>
     </div>
   </div>
+
+    <div class="hp-marquee" aria-hidden="true"><div class="hp-marquee-track"><ul><li>Tokens</li><li>Componentes</li><li>Documentação</li><li>Tema por cliente</li><li>Acessibilidade</li><li>Escala</li><li>Prontuário</li><li>Agenda</li></ul><ul><li>Tokens</li><li>Componentes</li><li>Documentação</li><li>Tema por cliente</li><li>Acessibilidade</li><li>Escala</li><li>Prontuário</li><li>Agenda</li></ul></div></div>
+
+  <section class="em1" aria-labelledby="em1-problema">
+    <div class="em1-sec">
+      <h3 class="em1-h" id="em1-problema">Ninguém queria usar o sistema.</h3>
+      <div class="em1-pains">
+        <div class="em1-pain">
+          <h4>Telas que afastavam o usuário</h4>
+          <p>As telas eram difíceis, e as clínicas desistiam do sistema e voltavam para planilhas.</p>
+        </div>
+        <div class="em1-pain">
+          <h4>Cada um desenhava de um jeito</h4>
+          <p>Sem linguagem comum, os devs montavam telas à sua maneira. Tag e chip eram usados um no lugar do outro, e o QA abria chamado a cada inconsistência.</p>
+        </div>
+        <div class="em1-pain em1-pain--key">
+          <h4>Desenho e código não batiam</h4>
+          <p>As fontes foram implementadas menores do que o desenho, e o sistema passou a ter duas escalas.</p>
+          <a class="em1-jump" href="#evolucao-2026" onclick="return emedJump('evolucao-2026')">Resolvido na parte 2<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="em1-sec em1-sec--line">
+      <h3 class="em1-h">Um ciclo por semana, de 3 a 4 telas.</h3>
+      <p class="em1-p">Toda semana entravam as telas com mais reclamação. O ciclo ia da escuta do cliente até a entrega com treinamento.</p>
+      <ol class="em1-cycle">
+        <li><b>Escuta</b><span>O time da eMedBR, que fazia o papel de atendimento ao cliente, colhia reclamações e telas com atrito.</span></li>
+        <li><b>Prioridade</b><span>De 3 a 4 telas por semana, as de maior reclamação.</span></li>
+        <li><b>Solução</b><span>Resolvíamos com a biblioteca ou criávamos componentes novos.</span></li>
+        <li><b>Qualidade</b><span>O QA conferia; as divergências viravam decisão minha com o PO.</span></li>
+        <li><b>Aceite</b><span>Eu apresentava as funções para a eMedBR validar.</span></li>
+        <li><b>Entrega</b><span>A eMedBR apresentava ao cliente e ensinava a usar.</span></li>
+      </ol>
+    </div>
+  </section>
 
   <div class="ipad-mockup-wrap">
     <img class="ipad-mockup-dark"  src="img/emed/ipad-dark.webp" width="1600" height="1200" loading="lazy" decoding="async"  alt="eMed4all aberto em um iPad, tema escuro">
@@ -2034,207 +2251,84 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
     <div class="sg-section">
     <div class="sg-insany">
 
-      <!-- DS COVER -->
-      <div class="ds-cover-block">
-        <div class="ds-cover-meta">
-          <div>
-            <div class="ds-cover-eyebrow">Design System</div>
-            <h3 class="ds-cover-title">Construído do zero para suportar<br>10+ módulos clínicos</h3>
-            <p class="ds-cover-desc">Tokens de cor, escala tipográfica, grade de ícones e biblioteca de componentes, desenvolvidos antes de qualquer redesign de tela, garantindo consistência visual e de linguagem em todo o eMed4all.</p>
-          </div>
-          <div class="ds-scale-note">
-            <strong>Pensado para escala</strong>
-            O DS foi estruturado para suportar as evoluções contínuas do sistema em múltiplas singulares Unimed, com componentes reutilizáveis que reduzem o tempo de design e desenvolvimento em cada nova feature ou módulo.
-          </div>
-        </div>
-      </div>
-
-      <!-- TIPOGRAFIA -->
-      <div class="sg-type-block">
-        <div class="sg-type-eyebrow">Design System / Tipografia</div>
-        <div class="sg-type-bg-ghost">A</div>
-        <div class="sg-type-main">
-          <div class="sg-type-giant" style="font-family:'Roboto',sans-serif">Roboto</div>
-          <div class="sg-type-label">Headings & Display</div>
-          <div class="sg-type-weights-row">
-            <span>Regular</span><span>Medium</span><span>Bold</span>
-          </div>
-          <p class="sg-type-desc">Roboto é uma fonte sans-serif neutra, pensada para interfaces de alta densidade de informação. Sua legibilidade em tamanhos pequenos e a boa leitura em tamanhos grandes a tornam ideal para sistemas médicos complexos.</p>
-          <div class="sg-type-chars">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</div>
-          <div class="sg-type-chars">0 1 2 3 4 5 6 7 8 9 ! @ # $ % &amp; * ( ) - = +</div>
-        </div>
-        <div class="sg-type-side">
-          <div class="sg-type-side-label">Roboto<br>Interface & Body</div>
-          <div class="sg-type-weights-col">
-            <span>Regular</span><span>Medium</span><span>Bold</span>
-          </div>
-          <div class="sg-type-side-label" style="margin-top:auto;">Google Fonts</div>
-          <div style="font-size:12px;color:var(--muted);text-align:right;">Design System aplicado em<br>múltiplos módulos</div>
+      <!-- DESIGN SYSTEM (formato HP) -->
+      <div class="hpds">
+        <div class="hp-head hp-head--top">
+          <h3 class="hp-title">Fundamentos</h3>
+          <p class="hp-note">Os valores do arquivo original da Univision, com os nomes de token que o time usava no dia a dia.</p>
         </div>
 
-        <!-- TIPOGRAFIA TOKENS -->
-        <div style="grid-column:1/-1;margin-top:56px;padding-top:48px;border-top:1px solid var(--border);">
-    <!-- Font Size -->
-    <div class="typo-block">
-      <div class="typo-block-label">Font Size</div>
-      <div class="typo-scale-grid">
-        <div class="typo-scale-col"><span class="typo-scale-sample" style="font-size:12px">Aa</span><span class="typo-token-label">XXXS</span><span class="typo-dim">12px</span></div>
-        <div class="typo-scale-col"><span class="typo-scale-sample" style="font-size:14px">Aa</span><span class="typo-token-label">XXS</span><span class="typo-dim">14px</span></div>
-        <div class="typo-scale-col"><span class="typo-scale-sample" style="font-size:16px">Aa</span><span class="typo-token-label">XS</span><span class="typo-dim">16px</span></div>
-        <div class="typo-scale-col"><span class="typo-scale-sample" style="font-size:20px">Aa</span><span class="typo-token-label">SM</span><span class="typo-dim">20px</span></div>
-        <div class="typo-scale-col"><span class="typo-scale-sample" style="font-size:24px">Aa</span><span class="typo-token-label">MD</span><span class="typo-dim">24px</span></div>
-        <div class="typo-scale-col"><span class="typo-scale-sample" style="font-size:32px">Aa</span><span class="typo-token-label">LG</span><span class="typo-dim">32px</span></div>
-        <div class="typo-scale-col"><span class="typo-scale-sample" style="font-size:40px">Aa</span><span class="typo-token-label">XL</span><span class="typo-dim">40px</span></div>
-        <div class="typo-scale-col"><span class="typo-scale-sample" style="font-size:48px">Aa</span><span class="typo-token-label">XXL</span><span class="typo-dim">48px</span></div>
-        <div class="typo-scale-col"><span class="typo-scale-sample" style="font-size:64px">Aa</span><span class="typo-token-label">XXXL</span><span class="typo-dim">64px</span></div>
-        <div class="typo-scale-col"><span class="typo-scale-sample" style="font-size:80px">Aa</span><span class="typo-token-label">Display</span><span class="typo-dim">80px</span></div>
-        <div class="typo-scale-col"><span class="typo-scale-sample" style="font-size:96px">Aa</span><span class="typo-token-label">Giant</span><span class="typo-dim">96px</span></div>
-      </div>
-    </div>
-
-    <!-- Line Height -->
-    <div class="typo-block">
-      <div class="typo-block-label">Line Height</div>
-      <div class="typo-lh-grid">
-        <div class="typo-lh-col"><p class="typo-lh-sample" style="line-height:1.0">Lorem<br>ipsum<br>dolor</p><span class="typo-token-label">Default</span><span class="typo-dim">100%</span></div>
-        <div class="typo-lh-col"><p class="typo-lh-sample" style="line-height:1.15">Lorem<br>ipsum<br>dolor</p><span class="typo-token-label">XS</span><span class="typo-dim">115%</span></div>
-        <div class="typo-lh-col"><p class="typo-lh-sample" style="line-height:1.2">Lorem<br>ipsum<br>dolor</p><span class="typo-token-label">SM</span><span class="typo-dim">120%</span></div>
-        <div class="typo-lh-col"><p class="typo-lh-sample" style="line-height:1.33">Lorem<br>ipsum<br>dolor</p><span class="typo-token-label">MD</span><span class="typo-dim">133%</span></div>
-        <div class="typo-lh-col"><p class="typo-lh-sample" style="line-height:1.5">Lorem<br>ipsum<br>dolor</p><span class="typo-token-label">LG</span><span class="typo-dim">150%</span></div>
-        <div class="typo-lh-col"><p class="typo-lh-sample" style="line-height:1.7">Lorem<br>ipsum<br>dolor</p><span class="typo-token-label">XL</span><span class="typo-dim">170%</span></div>
-        <div class="typo-lh-col"><p class="typo-lh-sample" style="line-height:2.0">Lorem<br>ipsum<br>dolor</p><span class="typo-token-label">XXL</span><span class="typo-dim">200%</span></div>
-      </div>
-    </div>
-
-    <!-- Font Family + Font Weight -->
-    <div class="typo-block">
-      <div class="typo-block-label">Font Family &amp; Font Weight</div>
-      <div class="typo-fam-grid">
-        <div class="typo-fam-card">
-          <div class="typo-fam-aa typo-fam-aa--hl">Aa</div>
-          <span class="typo-token-label" style="margin-top:0">Highlight</span>
-          <div class="typo-fam-name">Roboto</div>
-          <div class="typo-fam-weights">
-            <div class="typo-fam-w-row"><span class="typo-fam-w-name" style="font-family:'Roboto',sans-serif;font-weight:700">Bold</span><span class="typo-fam-w-num">700</span></div>
-            <div class="typo-fam-w-row"><span class="typo-fam-w-name" style="font-family:'Roboto',sans-serif;font-weight:600">Medium</span><span class="typo-fam-w-num">600</span></div>
-            <div class="typo-fam-w-row"><span class="typo-fam-w-name" style="font-family:'Roboto',sans-serif;font-weight:400">Regular</span><span class="typo-fam-w-num">400</span></div>
+        <section class="hp-block" aria-labelledby="hp-cor">
+          <div class="hp-head">
+            <h4 class="hp-h" id="hp-cor">Cor</h4>
+            <p class="hp-note">44 tokens: 33 tons em 6 famílias, 5 transparências e 6 neutros do modo escuro. Alerta e ajuda ficaram reservadas: nenhum cliente podia usá-las como cor de marca.</p>
           </div>
-        </div>
-        <div class="typo-fam-card">
-          <div class="typo-fam-aa typo-fam-aa--base">Aa</div>
-          <span class="typo-token-label" style="margin-top:0">Base</span>
-          <div class="typo-fam-name">Roboto</div>
-          <div class="typo-fam-weights">
-            <div class="typo-fam-w-row"><span class="typo-fam-w-name" style="font-family:'Roboto','Sora',sans-serif;font-weight:700">Bold</span><span class="typo-fam-w-num">700</span></div>
-            <div class="typo-fam-w-row"><span class="typo-fam-w-name" style="font-family:'Roboto','Sora',sans-serif;font-weight:600">Medium</span><span class="typo-fam-w-num">600</span></div>
-            <div class="typo-fam-w-row"><span class="typo-fam-w-name" style="font-family:'Roboto','Sora',sans-serif;font-weight:400">Regular</span><span class="typo-fam-w-num">400</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-        </div>
-      </div>
+          <div class="hp-ramp"><div class="hp-ramp-h"><b>Marca</b><span>verde da eMedBR: ações principais e navegação</span><em>5 tons</em></div><ol class="hp-ramp-row"><li><i style="background:#A1D6B7"></i><b>lightest</b><code>#A1D6B7</code></li><li><i style="background:#65C997"></i><b>light</b><code>#65C997</code></li><li><i style="background:#54A275"></i><b>pure</b><code>#54A275</code></li><li><i style="background:#144027"></i><b>medium</b><code>#144027</code></li><li><i style="background:#14261C"></i><b>darkest</b><code>#14261C</code></li></ol></div><div class="hp-ramp"><div class="hp-ramp-h"><b>Cliente 2</b><span>azul do tema por cliente: entra no lugar do verde</span><em>5 tons</em></div><ol class="hp-ramp-row"><li><i style="background:#98D8F4"></i><b>lightest</b><code>#98D8F4</code></li><li><i style="background:#3AAFE2"></i><b>light</b><code>#3AAFE2</code></li><li><i style="background:#127FBC"></i><b>pure</b><code>#127FBC</code></li><li><i style="background:#03427B"></i><b>medium</b><code>#03427B</code></li><li><i style="background:#101A2E"></i><b>darkest</b><code>#101A2E</code></li></ol></div><div class="hp-ramp"><div class="hp-ramp-h"><b>Destaque</b><span>sucesso e confirmação</span><em>5 tons</em></div><ol class="hp-ramp-row"><li><i style="background:#BBF58C"></i><b>lightest</b><code>#BBF58C</code></li><li><i style="background:#D0FA7D"></i><b>light</b><code>#D0FA7D</code></li><li><i style="background:#B1D349"></i><b>pure</b><code>#B1D349</code></li><li><i style="background:#495916"></i><b>medium</b><code>#495916</code></li><li><i style="background:#1E2606"></i><b>darkest</b><code>#1E2606</code></li></ol></div><div class="hp-ramp"><div class="hp-ramp-h"><b>Alerta</b><span>erro, atraso e falta</span><span class="hp-res">reservada</span><em>5 tons</em></div><ol class="hp-ramp-row"><li><i style="background:#FFBFD1"></i><b>lightest</b><code>#FFBFD1</code></li><li><i style="background:#FF8099"></i><b>light</b><code>#FF8099</code></li><li><i style="background:#ED1450"></i><b>pure</b><code>#ED1450</code></li><li><i style="background:#590019"></i><b>medium</b><code>#590019</code></li><li><i style="background:#26000B"></i><b>darkest</b><code>#26000B</code></li></ol></div><div class="hp-ramp"><div class="hp-ramp-h"><b>Ajuda</b><span>aviso e atenção</span><span class="hp-res">reservada</span><em>5 tons</em></div><ol class="hp-ramp-row"><li><i style="background:#FEF0BE"></i><b>lightest</b><code>#FEF0BE</code></li><li><i style="background:#FEEB7F"></i><b>light</b><code>#FEEB7F</code></li><li><i style="background:#FECA0A"></i><b>pure</b><code>#FECA0A</code></li><li><i style="background:#594600"></i><b>medium</b><code>#594600</code></li><li><i style="background:#261E00"></i><b>darkest</b><code>#261E00</code></li></ol></div><div class="hp-ramp"><div class="hp-ramp-h"><b>Neutros</b><span>texto, bordas e superfícies</span><em>8 tons</em></div><ol class="hp-ramp-row"><li><i style="background:#000000"></i><b>0</b><code>#000000</code></li><li><i style="background:#1A1D22"></i><b>16</b><code>#1A1D22</code></li><li><i style="background:#5D6066"></i><b>40</b><code>#5D6066</code></li><li><i style="background:#8F9299"></i><b>60</b><code>#8F9299</code></li><li><i style="background:#C4C8D0"></i><b>79</b><code>#C4C8D0</code></li><li><i style="background:#E0E4EC"></i><b>88</b><code>#E0E4EC</code></li><li><i style="background:#F5F7FC"></i><b>96</b><code>#F5F7FC</code></li><li><i style="background:#FFFFFF"></i><b>100</b><code>#FFFFFF</code></li></ol></div><div class="hp-ramp"><div class="hp-ramp-h"><b>Neutros do modo escuro</b><span>superfícies do Night mode</span><em>6 tons</em></div><ol class="hp-ramp-row"><li><i style="background:#1A1D22"></i><b>96</b><code>#1A1D22</code></li><li><i style="background:#2F3237"></i><b>88</b><code>#2F3237</code></li><li><i style="background:#45484F"></i><b>79</b><code>#45484F</code></li><li><i style="background:#5D6066"></i><b>60</b><code>#5D6066</code></li><li><i style="background:#74777E"></i><b>40</b><code>#74777E</code></li><li><i style="background:#8F9299"></i><b>16</b><code>#8F9299</code></li></ol></div><div class="hp-ramp"><div class="hp-ramp-h"><b>Transparências</b><span>do cinza 16, para sobreposição e desabilitado</span><em>5 níveis</em></div><ol class="hp-ramp-row"><li><i style="background:linear-gradient(rgba(26,29,34,0.8),rgba(26,29,34,0.8)),#fff"></i><b>semiopaque</b><code>80%</code></li><li><i style="background:linear-gradient(rgba(26,29,34,0.64),rgba(26,29,34,0.64)),#fff"></i><b>intense</b><code>64%</code></li><li><i style="background:linear-gradient(rgba(26,29,34,0.32),rgba(26,29,34,0.32)),#fff"></i><b>medium</b><code>32%</code></li><li><i style="background:linear-gradient(rgba(26,29,34,0.16),rgba(26,29,34,0.16)),#fff"></i><b>light</b><code>16%</code></li><li><i style="background:linear-gradient(rgba(26,29,34,0.08),rgba(26,29,34,0.08)),#fff"></i><b>semitransparent</b><code>8%</code></li></ol></div>
+        </section>
 
-      <!-- PALETA -->
-      <div class="sg-palette-block">
-        <div class="sg-palette-eyebrow">Paleta de cores</div>
-        <div class="sg-color-grid">
-          
-        <div class="sg-color-item" style="background:#54A275; color:#fff;">
-          <div class="sg-color-item-cat" style="color:rgba(255,255,255,0.7)">PRIMARY</div>
-          <div class="sg-color-item-name">Brand Green (Pure)</div>
-          <div class="sg-color-item-values">
-            <div><span style="color:rgba(255,255,255,0.6)">HEX:</span><span style="color:#fff">#54A275</span></div>
-            <div><span style="color:rgba(255,255,255,0.6)">RGB:</span><span style="color:#fff">(84, 162, 117)</span></div>
+        <section class="hp-block" aria-labelledby="hp-tipo">
+          <div class="hp-head">
+            <h4 class="hp-h" id="hp-tipo">Tipografia</h4>
+            <p class="hp-note">Roboto nos dois papéis, destaque e base. 12 tamanhos, de 11 a 96 px, 7 entrelinhas e 3 pesos (400, 600 e 700).</p>
           </div>
-        </div>
+          <p class="hp-sub">Tipo de letra · <b>Roboto</b> · exemplos tirados das telas da agenda</p>
+          <ol class="hp-type"><li><span class="hp-type-meta">giant · 96 · Regular</span><span class="hp-type-ex" style="--s:96;font-weight:400">Agenda</span></li><li><span class="hp-type-meta">xxxl · 64 · Regular</span><span class="hp-type-ex" style="--s:64;font-weight:400">Próximos pacientes</span></li><li><span class="hp-type-meta">xl · 40 · Medium</span><span class="hp-type-ex" style="--s:40;font-weight:600">Ficha do paciente</span></li><li><span class="hp-type-meta">lg · 32 · Regular</span><span class="hp-type-ex" style="--s:32;font-weight:400">Novo agendamento</span></li><li><span class="hp-type-meta">md · 24 · Medium</span><span class="hp-type-ex" style="--s:24;font-weight:600">Dr. Amir C. Castro</span></li><li><span class="hp-type-meta">sm · 20 · Regular</span><span class="hp-type-ex" style="--s:20;font-weight:400">8:22, quarta-feira, 10 de novembro</span></li><li><span class="hp-type-meta">xs · 16 · Regular</span><span class="hp-type-ex" style="--s:16;font-weight:400">O paciente possui mobilidade reduzida e precisa de outra sala para atendimento.</span></li><li><span class="hp-type-meta">xxs · 14 · Medium</span><span class="hp-type-ex" style="--s:14;font-weight:600">Central de agendamento · Reserva de horário</span></li><li><span class="hp-type-meta">xxxxs · 11 · Medium</span><span class="hp-type-ex" style="--s:11;font-weight:600">Presente há 6 min</span></li></ol>
+        </section>
 
-        <div class="sg-color-item" style="background:#65C997; color:#fff;">
-          <div class="sg-color-item-cat" style="color:rgba(255,255,255,0.7)">PRIMARY</div>
-          <div class="sg-color-item-name">Brand Green (Light)</div>
-          <div class="sg-color-item-values">
-            <div><span style="color:rgba(255,255,255,0.6)">HEX:</span><span style="color:#fff">#65C997</span></div>
-            <div><span style="color:rgba(255,255,255,0.6)">RGB:</span><span style="color:#fff">(101, 201, 151)</span></div>
-          </div>
+        <div class="hp-duo">
+          <section class="hp-block" aria-labelledby="hp-raio">
+            <div class="hp-head hp-head--stack">
+              <h4 class="hp-h" id="hp-raio">Raio</h4>
+              <p class="hp-note">Do canto reto ao círculo do avatar. Tag e cartão da agenda usam 8; alertas, 16.</p>
+            </div>
+            <ol class="hp-radius"><li><i style="border-radius:0"></i><b>none</b><code>0</code></li><li><i style="border-radius:8px"></i><b>sm</b><code>8</code></li><li><i style="border-radius:16px"></i><b>md</b><code>16</code></li><li><i style="border-radius:24px"></i><b>lg</b><code>24</code></li><li><i style="border-radius:500px"></i><b>pill</b><code>500</code></li><li><i style="border-radius:50%"></i><b>circular</b><code>50%</code></li></ol>
+          </section>
+          <section class="hp-block" aria-labelledby="hp-espaco">
+            <div class="hp-head hp-head--stack">
+              <h4 class="hp-h" id="hp-espaco">Espaço</h4>
+              <p class="hp-note">13 medidas, de 4 a 200 px, com os nomes do original.</p>
+            </div>
+            <ol class="hp-space"><li><b>quarck</b><i style="width:4px"></i><code>4</code></li><li><b>nano</b><i style="width:8px"></i><code>8</code></li><li><b>xxxs</b><i style="width:16px"></i><code>16</code></li><li><b>xxs</b><i style="width:24px"></i><code>24</code></li><li><b>xs</b><i style="width:32px"></i><code>32</code></li><li><b>sm</b><i style="width:40px"></i><code>40</code></li><li><b>md</b><i style="width:48px"></i><code>48</code></li><li><b>lg</b><i style="width:56px"></i><code>56</code></li><li><b>xl</b><i style="width:64px"></i><code>64</code></li><li><b>xxl</b><i style="width:80px"></i><code>80</code></li><li><b>xxxl</b><i style="width:120px"></i><code>120</code></li><li><b>huge</b><i style="width:160px"></i><code>160</code></li><li><b>giant</b><i style="width:200px"></i><code>200</code></li></ol>
+          </section>
         </div>
 
-        <div class="sg-color-item" style="background:#144027; color:#fff;">
-          <div class="sg-color-item-cat" style="color:rgba(255,255,255,0.7)">PRIMARY</div>
-          <div class="sg-color-item-name">Brand Green (Dark)</div>
-          <div class="sg-color-item-values">
-            <div><span style="color:rgba(255,255,255,0.6)">HEX:</span><span style="color:#fff">#144027</span></div>
-            <div><span style="color:rgba(255,255,255,0.6)">RGB:</span><span style="color:#fff">(20, 64, 39)</span></div>
+        <section class="hp-block" aria-labelledby="hp-icones">
+          <div class="hp-head">
+            <h4 class="hp-h" id="hp-icones">Ícones</h4>
+            <p class="hp-note">510 ícones em 24 e 16 px, no estilo Font Awesome. Estes saíram direto do Figma.</p>
           </div>
-        </div>
+          <ul class="hp-icons"><li><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"> <path d="M15.7812 13.8344L12.6656 10.7188C12.525 10.5781 12.3344 10.5 12.1344 10.5H11.625C12.4875 9.39688 13 8.00937 13 6.5C13 2.90937 10.0906 0 6.5 0C2.90937 0 0 2.90937 0 6.5C0 10.0906 2.90937 13 6.5 13C8.00937 13 9.39687 12.4875 10.5 11.625V12.1344C10.5 12.3344 10.5781 12.525 10.7187 12.6656L13.8344 15.7812C14.1281 16.075 14.6031 16.075 14.8937 15.7812L15.7781 14.8969C16.0719 14.6031 16.0719 14.1281 15.7812 13.8344ZM6.5 10.5C4.29062 10.5 2.5 8.7125 2.5 6.5C2.5 4.29063 4.2875 2.5 6.5 2.5C8.70937 2.5 10.5 4.2875 10.5 6.5C10.5 8.70938 8.7125 10.5 6.5 10.5Z" fill="currentColor"/> </svg><span>Busca</span></li><li><svg viewBox="0 0 14 16" aria-hidden="true" focusable="false"> <path d="M7.00002 16C8.10377 16 8.99908 15.1047 8.99908 14H5.00096C5.00096 15.1047 5.89627 16 7.00002 16ZM13.731 11.3216C13.1272 10.6728 11.9975 9.69687 11.9975 6.5C11.9975 4.07188 10.295 2.12812 7.9994 1.65125V1C7.9994 0.447812 7.5519 0 7.00002 0C6.44815 0 6.00065 0.447812 6.00065 1V1.65125C3.70502 2.12812 2.00252 4.07188 2.00252 6.5C2.00252 9.69687 0.872834 10.6728 0.269084 11.3216C0.0815841 11.5231 -0.00154089 11.7641 2.16059e-05 12C0.00345911 12.5125 0.405646 13 1.00315 13H12.9969C13.5944 13 13.9969 12.5125 14 12C14.0016 11.7641 13.9185 11.5228 13.731 11.3216V11.3216Z" fill="currentColor"/> </svg><span>Notificação</span></li><li><svg viewBox="0 0 16 16.0009" aria-hidden="true" focusable="false"> <path d="M14 0H2C0.896875 0 0 0.896875 0 2V11C0 12.1031 0.896875 13 2 13H5V15.625C5 15.9312 5.35 16.1094 5.59688 15.9281L9.5 13H14C15.1031 13 16 12.1031 16 11V2C16 0.896875 15.1031 0 14 0Z" fill="currentColor"/> </svg><span>Chat</span></li><li><svg viewBox="0 0 22.2572 23.2501" aria-hidden="true" focusable="false"> <path d="M21.9729 14.4188L19.9761 13.2657C20.1776 12.1782 20.1776 11.0625 19.9761 9.97504L21.9729 8.82192C22.2026 8.69067 22.3058 8.41879 22.2308 8.16567C21.7104 6.49692 20.8245 4.98754 19.6667 3.73129C19.4886 3.53911 19.1979 3.49223 18.9729 3.62348L16.9761 4.77661C16.137 4.05473 15.1714 3.49692 14.1261 3.13129V0.829731C14.1261 0.567231 13.9433 0.337544 13.6854 0.281294C11.9651 -0.103081 10.2026 -0.0843311 8.56669 0.281294C8.30888 0.337544 8.12607 0.567231 8.12607 0.829731V3.13598C7.08544 3.50629 6.11982 4.06411 5.27607 4.78129L3.28388 3.62817C3.05419 3.49692 2.76826 3.53911 2.59013 3.73598C1.43232 4.98754 0.546381 6.49692 0.0260681 8.17036C-0.0536194 8.42348 0.0541931 8.69536 0.283881 8.82661L2.28076 9.97973C2.07919 11.0672 2.07919 12.1829 2.28076 13.2704L0.283881 14.4235C0.0541931 14.5547 -0.0489319 14.8266 0.0260681 15.0797C0.546381 16.7485 1.43232 18.2579 2.59013 19.5141C2.76826 19.7063 3.05888 19.7532 3.28388 19.6219L5.28076 18.4688C6.11982 19.1907 7.08544 19.7485 8.13076 20.1141V22.4204C8.13076 22.6829 8.31357 22.9125 8.57138 22.9688C10.2917 23.3532 12.0542 23.3344 13.6901 22.9688C13.9479 22.9125 14.1308 22.6829 14.1308 22.4204V20.1141C15.1714 19.7438 16.137 19.186 16.9808 18.4688L18.9776 19.6219C19.2073 19.7532 19.4933 19.711 19.6714 19.5141C20.8292 18.2625 21.7151 16.7532 22.2354 15.0797C22.3058 14.8219 22.2026 14.55 21.9729 14.4188V14.4188ZM11.1261 15.3704C9.05888 15.3704 7.37607 13.6875 7.37607 11.6204C7.37607 9.55317 9.05888 7.87036 11.1261 7.87036C13.1933 7.87036 14.8761 9.55317 14.8761 11.6204C14.8761 13.6875 13.1933 15.3704 11.1261 15.3704Z" fill="currentColor"/> </svg><span>Configurações</span></li><li><svg viewBox="0 0 15.5 15.5" aria-hidden="true" focusable="false"> <path d="M7.75 0C3.46875 0 0 3.46875 0 7.75C0 12.0312 3.46875 15.5 7.75 15.5C12.0312 15.5 15.5 12.0312 15.5 7.75C15.5 3.46875 12.0312 0 7.75 0ZM9.53438 10.9406L6.77812 8.9375C6.68125 8.86563 6.625 8.75312 6.625 8.63437V3.375C6.625 3.16875 6.79375 3 7 3H8.5C8.70625 3 8.875 3.16875 8.875 3.375V7.67812L10.8594 9.12187C11.0281 9.24375 11.0625 9.47813 10.9406 9.64688L10.0594 10.8594C9.9375 11.025 9.70312 11.0625 9.53438 10.9406Z" fill="currentColor"/> </svg><span>Horário</span></li><li><svg viewBox="0 0 16 10.6667" aria-hidden="true" focusable="false"> <path d="M15.9033 4.92778C14.3969 1.98861 11.4147 0 7.99998 0C4.58526 0 1.60221 1.99 0.0966515 4.92806C0.0331076 5.05375 0 5.19263 0 5.33347C0 5.47432 0.0331076 5.61319 0.0966515 5.73889C1.60304 8.67806 4.58526 10.6667 7.99998 10.6667C11.4147 10.6667 14.3978 8.67667 15.9033 5.73861C15.9669 5.61291 16 5.47404 16 5.3332C16 5.19235 15.9669 5.05348 15.9033 4.92778V4.92778ZM7.99998 9.33333C7.20886 9.33333 6.4355 9.09874 5.7777 8.65921C5.11991 8.21969 4.60722 7.59497 4.30447 6.86407C4.00172 6.13316 3.9225 5.3289 4.07684 4.55297C4.23118 3.77705 4.61215 3.06432 5.17156 2.50491C5.73097 1.9455 6.4437 1.56453 7.21962 1.41019C7.99555 1.25585 8.79981 1.33506 9.53072 1.63782C10.2616 1.94057 10.8863 2.45326 11.3259 3.11105C11.7654 3.76885 12 4.54221 12 5.33333C12.0002 5.85869 11.897 6.37895 11.696 6.86437C11.4951 7.34979 11.2005 7.79085 10.829 8.16233C10.4575 8.53382 10.0164 8.82845 9.53102 9.02937C9.0456 9.2303 8.52534 9.33359 7.99998 9.33333V9.33333ZM7.99998 2.66667C7.76197 2.66999 7.52548 2.7054 7.29693 2.77194C7.48532 3.02797 7.57573 3.34302 7.55175 3.65999C7.52777 3.97695 7.391 4.27482 7.16623 4.49958C6.94147 4.72435 6.6436 4.86112 6.32664 4.8851C6.00968 4.90908 5.69462 4.81867 5.4386 4.63028C5.29281 5.16739 5.31913 5.73669 5.51384 6.25806C5.70856 6.77942 6.06187 7.2266 6.52404 7.53666C6.98622 7.84671 7.53399 8.00402 8.09025 7.98645C8.64652 7.96887 9.18327 7.7773 9.62495 7.4387C10.0666 7.10009 10.391 6.6315 10.5524 6.09889C10.7139 5.56627 10.7042 4.99644 10.5248 4.4696C10.3454 3.94277 10.0053 3.48546 9.55238 3.16203C9.09946 2.83861 8.55653 2.66536 7.99998 2.66667V2.66667Z" fill="currentColor"/> </svg><span>Ver</span></li><li><svg viewBox="0 0 9 9" aria-hidden="true" focusable="false"> <path d="M8.4375 8.64844V9H0.5625V8.64844C0.5625 8.53195 0.656947 8.4375 0.773438 8.4375H1.125V2.10938C1.125 1.87638 1.31388 1.6875 1.54688 1.6875H3.09375V0.421875C3.09375 0.188877 3.28263 0 3.51562 0H5.48438C5.71737 0 5.90625 0.188877 5.90625 0.421875V1.6875H7.45312C7.68612 1.6875 7.875 1.87638 7.875 2.10938V8.4375H8.22656C8.34305 8.4375 8.4375 8.53195 8.4375 8.64844ZM5.97656 3.375H5.27344C5.15695 3.375 5.0625 3.46945 5.0625 3.58594V4.28906C5.0625 4.40555 5.15695 4.5 5.27344 4.5H5.97656C6.09305 4.5 6.1875 4.40555 6.1875 4.28906V3.58594C6.1875 3.46945 6.09305 3.375 5.97656 3.375ZM3.02344 4.5H3.72656C3.84305 4.5 3.9375 4.40555 3.9375 4.28906V3.58594C3.9375 3.46945 3.84305 3.375 3.72656 3.375H3.02344C2.90695 3.375 2.8125 3.46945 2.8125 3.58594V4.28906C2.8125 4.40555 2.90695 4.5 3.02344 4.5ZM4.85156 6.75H4.14844C4.03195 6.75 3.9375 6.84445 3.9375 6.96094V8.4375H5.0625V6.96094C5.0625 6.84445 4.96805 6.75 4.85156 6.75ZM5.97656 5.0625H5.27344C5.15695 5.0625 5.0625 5.15695 5.0625 5.27344V5.97656C5.0625 6.09305 5.15695 6.1875 5.27344 6.1875H5.97656C6.09305 6.1875 6.1875 6.09305 6.1875 5.97656V5.27344C6.1875 5.15695 6.09305 5.0625 5.97656 5.0625ZM3.9375 5.27344C3.9375 5.15695 3.84305 5.0625 3.72656 5.0625H3.02344C2.90695 5.0625 2.8125 5.15695 2.8125 5.27344V5.97656C2.8125 6.09305 2.90695 6.1875 3.02344 6.1875H3.72656C3.84305 6.1875 3.9375 6.09305 3.9375 5.97656V5.27344ZM3.76172 1.6875H4.21875V2.14453C4.21875 2.1725 4.22986 2.19933 4.24964 2.21911C4.26942 2.23889 4.29625 2.25 4.32422 2.25H4.67578C4.70375 2.25 4.73058 2.23889 4.75036 2.21911C4.77014 2.19933 4.78125 2.1725 4.78125 2.14453V1.6875H5.23828C5.26625 1.6875 5.29308 1.67639 5.31286 1.65661C5.33264 1.63683 5.34375 1.61 5.34375 1.58203V1.23047C5.34375 1.2025 5.33264 1.17567 5.31286 1.15589C5.29308 1.13611 5.26625 1.125 5.23828 1.125H4.78125V0.667969C4.78125 0.639997 4.77014 0.61317 4.75036 0.593391C4.73058 0.573612 4.70375 0.5625 4.67578 0.5625H4.32422C4.29625 0.5625 4.26942 0.573612 4.24964 0.593391C4.22986 0.61317 4.21875 0.639997 4.21875 0.667969V1.125H3.76172C3.73375 1.125 3.70692 1.13611 3.68714 1.15589C3.66736 1.17567 3.65625 1.2025 3.65625 1.23047V1.58203C3.65625 1.61 3.66736 1.63683 3.68714 1.65661C3.70692 1.67639 3.73375 1.6875 3.76172 1.6875Z" fill="currentColor"/> </svg><span>Consultório</span></li><li><svg viewBox="0 0 24.0001 21.3333" aria-hidden="true" focusable="false"> <path d="M9.09042 17.6725C8.9675 17.4258 8.75333 17.4008 8.66667 17.4008C8.58 17.4008 8.36583 17.4254 8.24917 17.6587L7.92958 18.2979C7.66417 18.8304 6.88667 18.7717 6.70125 18.2108L6 16.1079L5.55792 17.4362C5.3125 18.1721 4.62542 18.6667 3.84958 18.6667H3.33333C2.965 18.6667 2.66667 18.3683 2.66667 18C2.66667 17.6317 2.965 17.3333 3.33333 17.3333H3.84958C4.05083 17.3333 4.22917 17.205 4.29292 17.0142L5.05083 14.7375C5.18833 14.3287 5.56917 14.0537 6 14.0537C6.43083 14.0537 6.81167 14.3283 6.94875 14.7375L7.52708 16.4725C8.35 15.7979 9.77958 16.0683 10.2771 17.0625C10.3558 17.22 10.5058 17.3104 10.6671 17.3233V13.9017L16.0004 8.60625V6.66667H10.3333C9.78333 6.66667 9.33333 6.21667 9.33333 5.66667V0H1C0.445833 0 0 0.445833 0 1V20.3333C0 20.8875 0.445833 21.3333 1 21.3333H15C15.5542 21.3333 16 20.8875 16 20.3333V18.6667L10.6667 18.6621C9.995 18.6492 9.3925 18.2754 9.09042 17.6725V17.6725ZM16 5.07917C16 4.81667 15.8958 4.5625 15.7083 4.375L11.6292 0.291667C11.4417 0.104167 11.1875 0 10.9208 0H10.6667V5.33333H16V5.07917ZM12 14.4567V17.3333H14.8746L21.6112 10.5508L18.7829 7.7225L12 14.4567V14.4567ZM23.6892 6.97208L22.3612 5.64417C21.9471 5.23 21.275 5.23 20.8608 5.64417L19.7254 6.77958L22.5537 9.60792L23.6892 8.4725C24.1037 8.05833 24.1037 7.38625 23.6892 6.97208Z" fill="currentColor"/> </svg><span>Assinatura</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"> <path d="M24 8.25005C24 12.8064 20.3063 16.5 15.75 16.5C15.2241 16.5 14.7098 16.4502 14.2112 16.3561L13.0857 17.6224C12.9801 17.7412 12.8506 17.8362 12.7057 17.9013C12.5608 17.9664 12.4037 18 12.2448 18H10.5V19.875C10.5 20.4963 9.99633 21 9.375 21H7.5V22.875C7.5 23.4963 6.99633 24 6.375 24H1.125C0.503672 24 0 23.4963 0 22.875V19.216C0 18.9176 0.118547 18.6315 0.329484 18.4205L7.91395 10.836C7.64569 10.0225 7.5 9.15333 7.5 8.25C7.5 3.69366 11.1936 4.68754e-05 15.75 4.47777e-10C20.3197 -4.68746e-05 24 3.6802 24 8.25005ZM15.75 6C15.75 7.24266 16.7573 8.25 18 8.25C19.2427 8.25 20.25 7.24266 20.25 6C20.25 4.75734 19.2427 3.75 18 3.75C16.7573 3.75 15.75 4.75734 15.75 6Z" fill="currentColor"/> </svg><span>Senha</span></li><li><svg viewBox="0 0 21.449 24" aria-hidden="true" focusable="false"> <path d="M12 24C15.7013 24 19.0818 22.316 21.3214 19.5566C21.6527 19.1484 21.2915 18.5521 20.7795 18.6496C14.9574 19.7584 9.61092 15.2945 9.61092 9.41738C9.61092 6.03197 11.4232 2.91886 14.3686 1.24266C14.8227 0.984281 14.7085 0.295922 14.1926 0.200625C13.4693 0.0672624 12.7354 0.000109516 12 0C5.37614 0 0 5.3677 0 12C0 18.6239 5.3677 24 12 24Z" fill="currentColor"/> </svg><span>Modo escuro</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"> <path d="M15.75 8C15.75 12.2802 12.2802 15.75 8 15.75C3.71978 15.75 0.25 12.2802 0.25 8C0.25 3.71978 3.71978 0.25 8 0.25C12.2802 0.25 15.75 3.71978 15.75 8ZM7.10356 12.1036L12.8536 6.35356C13.0488 6.15831 13.0488 5.84172 12.8536 5.64647L12.1465 4.93937C11.9512 4.74409 11.6346 4.74409 11.4393 4.93937L6.75 9.62869L4.56066 7.43934C4.36541 7.24409 4.04881 7.24409 3.85353 7.43934L3.14644 8.14644C2.95119 8.34169 2.95119 8.65828 3.14644 8.85353L6.39644 12.1035C6.59172 12.2988 6.90828 12.2988 7.10356 12.1036V12.1036Z" fill="currentColor"/> </svg><span>Confirmado</span></li><li><svg viewBox="0 0 24 21.3333" aria-hidden="true" focusable="false"> <path d="M23.7299 18.3339C24.499 19.667 23.5336 21.3333 21.9975 21.3333H2.00226C0.46322 21.3333 -0.497696 19.6644 0.269887 18.3339L10.2676 0.999375C11.0371 -0.334333 12.9643 -0.331916 13.7324 0.999375L23.7299 18.3339V18.3339ZM12 14.75C10.9415 14.75 10.0833 15.6081 10.0833 16.6667C10.0833 17.7252 10.9415 18.5833 12 18.5833C13.0586 18.5833 13.9167 17.7252 13.9167 16.6667C13.9167 15.6081 13.0586 14.75 12 14.75ZM10.1803 7.86058L10.4894 13.5272C10.5038 13.7924 10.7231 14 10.9886 14H13.0114C13.2769 14 13.4962 13.7924 13.5106 13.5272L13.8197 7.86058C13.8353 7.57417 13.6073 7.33333 13.3205 7.33333H10.6795C10.3927 7.33333 10.1647 7.57417 10.1803 7.86058V7.86058Z" fill="currentColor"/> </svg><span>Atenção</span></li></ul>
+        </section>
 
-        <div class="sg-color-item" style="background:#1A1D22; color:#fff;">
-          <div class="sg-color-item-cat" style="color:rgba(255,255,255,0.7)">NEUTRAL</div>
-          <div class="sg-color-item-name">Neutral (Dark)</div>
-          <div class="sg-color-item-values">
-            <div><span style="color:rgba(255,255,255,0.6)">HEX:</span><span style="color:#fff">#1A1D22</span></div>
-            <div><span style="color:rgba(255,255,255,0.6)">RGB:</span><span style="color:#fff">(26, 29, 34)</span></div>
+        <section class="hp-block" aria-labelledby="hp-comp">
+          <div class="hp-head">
+            <h4 class="hp-h" id="hp-comp">Componentes</h4>
+            <p class="hp-note">Prints do Figma original no tamanho real. Quase todo componente já tinha a variante Night mode desenhada.</p>
           </div>
-        </div>
-
-        <div class="sg-color-item" style="background:#F5F7FC; color:#1A1D22;">
-          <div class="sg-color-item-cat" style="color:rgba(0,0,0,0.5)">NEUTRAL</div>
-          <div class="sg-color-item-name">Neutral (Light)</div>
-          <div class="sg-color-item-values">
-            <div><span style="color:rgba(0,0,0,0.4)">HEX:</span><span style="color:#1A1D22">#F5F7FC</span></div>
-            <div><span style="color:rgba(0,0,0,0.4)">RGB:</span><span style="color:#1A1D22">(245, 247, 252)</span></div>
+          <figure class="hp-card hp-card--btn">
+            <div class="hp-card-h"><b>Botões</b><span>Padrão, hover e foco. Em cima o claro, embaixo o Night mode.</span></div>
+            <div class="hp-btnrows">
+              <div><span>Preenchido</span><img src="img/emed/ds/btn_preenchido.webp" width="1150" height="229" style="width:1150px" loading="lazy" decoding="async" alt="Botão preenchido nos estados padrão, hover e foco, no tema claro e no Night mode"></div>
+              <div><span>Tonal</span><img src="img/emed/ds/btn_tonal.webp" width="590" height="212" style="width:590px" loading="lazy" decoding="async" alt="Botão tonal nos estados padrão, hover e foco, no tema claro e no Night mode"></div>
+              <div><span>Contorno</span><img src="img/emed/ds/btn_contorno.webp" width="1150" height="224" style="width:1150px" loading="lazy" decoding="async" alt="Botão de contorno nos estados padrão, hover e foco, no tema claro e no Night mode"></div>
+            </div>
+          </figure>
+          <div class="hp-cards2">
+            <figure class="hp-card">
+              <div class="hp-card-h"><b>Tags da agenda</b><span>Estado do paciente em cor; origem do agendamento em contorno.</span></div>
+              <img src="img/emed/ds/tags.webp" width="500" height="267" style="width:500px" loading="lazy" decoding="async" alt="Tags da agenda: Remarcar, Próximo e Atrasado com botão de remover; Não confirmado, Teleconsulta, Confirmado; Retorno, Procedimento, Puericultura em contorno; Agendamento online e Central de agendamento em cinza">
+            </figure>
+            <figure class="hp-card">
+              <div class="hp-card-h"><b>Item de menu</b><span>Padrão, hover, foco e selecionado, no claro e no Night mode.</span></div>
+              <img src="img/emed/ds/menu_item.webp" width="641" height="834" style="width:641px" loading="lazy" decoding="async" alt="Item de menu com e sem ícone e seta, nos estados padrão, hover, foco e selecionado, no tema claro e no Night mode">
+            </figure>
           </div>
-        </div>
-
-        <div class="sg-color-item" style="background:#ED1450; color:#fff;">
-          <div class="sg-color-item-cat" style="color:rgba(255,255,255,0.7)">STATUS</div>
-          <div class="sg-color-item-name">Warning (Red)</div>
-          <div class="sg-color-item-values">
-            <div><span style="color:rgba(255,255,255,0.6)">HEX:</span><span style="color:#fff">#ED1450</span></div>
-            <div><span style="color:rgba(255,255,255,0.6)">RGB:</span><span style="color:#fff">(237, 20, 80)</span></div>
-          </div>
-        </div>
-
-        <div class="sg-color-item" style="background:#FECA0A; color:#1A1D22;">
-          <div class="sg-color-item-cat" style="color:rgba(0,0,0,0.5)">STATUS</div>
-          <div class="sg-color-item-name">Helper (Yellow)</div>
-          <div class="sg-color-item-values">
-            <div><span style="color:rgba(0,0,0,0.4)">HEX:</span><span style="color:#1A1D22">#FECA0A</span></div>
-            <div><span style="color:rgba(0,0,0,0.4)">RGB:</span><span style="color:#1A1D22">(254, 202, 10)</span></div>
-          </div>
-        </div>
-
-        <div class="sg-color-item" style="background:#B1D349; color:#1A1D22;">
-          <div class="sg-color-item-cat" style="color:rgba(0,0,0,0.5)">STATUS</div>
-          <div class="sg-color-item-name">Success (Green)</div>
-          <div class="sg-color-item-values">
-            <div><span style="color:rgba(0,0,0,0.4)">HEX:</span><span style="color:#1A1D22">#B1D349</span></div>
-            <div><span style="color:rgba(0,0,0,0.4)">RGB:</span><span style="color:#1A1D22">(177, 211, 73)</span></div>
-          </div>
-        </div>
-
-        <div class="sg-color-item" style="background:#8F9299; color:#fff;">
-          <div class="sg-color-item-cat" style="color:rgba(255,255,255,0.7)">NEUTRAL</div>
-          <div class="sg-color-item-name">Mid Gray</div>
-          <div class="sg-color-item-values">
-            <div><span style="color:rgba(255,255,255,0.6)">HEX:</span><span style="color:#fff">#8F9299</span></div>
-            <div><span style="color:rgba(255,255,255,0.6)">RGB:</span><span style="color:#fff">(143, 146, 153)</span></div>
-          </div>
-        </div>
-        </div>
-      </div>
-
-      <!-- COMPONENTES -->
-      <div class="sg-components-block">
-        <div class="sg-components-eyebrow">Componentes: Headers, Ícones e Estados</div>
-        <div class="sg-components-grid">
-          <img src="img/emed/design.webp" alt="eMed Design System: Componentes: variações de header, estados de lista (default, concluído, erro), shadow tokens e grid de ícones" loading="lazy">
-          <img src="img/emed/design1.webp" alt="eMed Design System: Estados desktop: formulários, fluxo de agendamento e biblioteca completa de ícones 24px/16px" loading="lazy">
-        </div>
+        </section>
       </div>
 
       <!-- TELAS -->
       <div class="sg-screens-block">
-        <div class="sg-screens-eyebrow">Antes &times; Depois</div>
+        <div class="hp-head"><h4 class="hp-h">Antes e depois</h4><p class="hp-note">A tela de entrada do sistema legado e a redesenhada com o Design System. Arraste a barra.</p></div>
         <div class="ba-container" id="baContainer">
           <img src="img/emed/befor_after/Login_nova.webp" alt="eMed4all - Interface redesenhada" class="ba-img-after" width="1600" height="1265" loading="lazy" draggable="false">
           <div class="ba-before-wrap" id="baBeforeWrap">
@@ -2256,32 +2350,93 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
 
   </div>
 
-  <div class="desafios-section">
-    <div class="section-eyebrow" style="padding-left:80px;padding-right:80px;padding-top:0;">Desafios</div>
-    <div class="desafios-grid desafios-grid--solo" style="padding-left:80px;padding-right:80px;">
-      <div>
-        <h3 class="section-heading" style="padding:0;margin-bottom:32px;">O que precisávamos resolver</h3>
-        <ul class="desafios-list">
-        <li><span class="desafio-num">01</span>Identificar as fricções reais: coleta de dados de chamados de suporte e execução assistida revelaram onde usuários travavam em fluxos críticos de configuração e parametrização</li>
-        <li><span class="desafio-num">02</span>Construir um Design System do zero, tokens, componentes e guias de uso, antes de tocar em qualquer tela, para garantir consistência em 10+ módulos</li>
-        <li><span class="desafio-num">03</span>Redesenhar mais de 100 fluxos priorizando os módulos de maior impacto operacional: Assistente de Gestão ao Idoso e Solicitação de Exames</li>
-        <li><span class="desafio-num">04</span>Migrar de stack ultrapassada para React + Primefaces mantendo lógica de negócio intacta: decisões de design moldadas por restrições técnicas reais</li>
-        <li><span class="desafio-num">05</span>Eliminar inconsistências de linguagem: mensagens, labels e feedbacks que geravam erros operacionais e abertura de chamados desnecessários</li>
-        <li><span class="desafio-num">06</span>Validar cada módulo com engenharia para garantir viabilidade técnica, encurtando o ciclo de revisão e acelerando entregas subsequentes</li>
-      </ul>
+  <section class="em1" aria-labelledby="em1-decisoes">
+    <div class="em1-sec">
+      <h3 class="em1-h" id="em1-decisoes">Sete decisões, e uma que eu perdi.</h3>
+      <div class="em1-feat">
+        <h4>A escala de fontes que perdi</h4>
+        <p class="em1-p">Os devs implementaram as fontes menores do que o desenho. Antes de seguir, fiz uma apresentação de handoff mostrando os problemas que isso traria: espaçamentos errados, formatos diferentes e componentes fora do tamanho adequado, inclusive no mobile. O prazo cobrado pelos gestores pesou mais, e o PO decidiu manter os valores do sistema. Registrei que discordava, acatei a decisão e documentei as duas escalas para o time saber qual usar. Time rema junto, mesmo quando a gente não escolheria aquela direção.</p>
+        <figure class="em1-scale" role="img" aria-label="Comparação das duas escalas de fonte. Desenho: 12 tamanhos, de 11 a 96 pixels. Sistema implementado: 8 tamanhos, de 8 a 76 pixels.">
+          <div class="em1-scale-row">
+            <div class="em1-scale-lab"><b>Desenho</b><span>12 tamanhos, 11 a 96 px</span></div>
+            <div class="em1-scale-aa" aria-hidden="true"><span style="--s:11">Aa<small>11</small></span><span style="--s:12">Aa<small>12</small></span><span style="--s:14">Aa<small>14</small></span><span style="--s:16">Aa<small>16</small></span><span style="--s:20">Aa<small>20</small></span><span style="--s:24">Aa<small>24</small></span><span style="--s:32">Aa<small>32</small></span><span style="--s:40">Aa<small>40</small></span><span style="--s:48">Aa<small>48</small></span><span style="--s:64">Aa<small>64</small></span><span style="--s:80">Aa<small>80</small></span><span style="--s:96">Aa<small>96</small></span></div>
+          </div>
+          <div class="em1-scale-row em1-scale-row--sys">
+            <div class="em1-scale-lab"><b>Sistema</b><span>8 tamanhos, 8 a 76 px</span></div>
+            <div class="em1-scale-aa" aria-hidden="true"><span style="--s:8">Aa<small>8</small></span><span style="--s:10">Aa<small>10</small></span><span style="--s:13">Aa<small>13</small></span><span style="--s:18">Aa<small>18</small></span><span style="--s:25">Aa<small>25</small></span><span style="--s:38">Aa<small>38</small></span><span style="--s:51">Aa<small>51</small></span><span style="--s:76">Aa<small>76</small></span></div>
+          </div>
+          <figcaption>O menor texto caiu de 11 para 8 px, e o maior de 96 para 76 px.</figcaption>
+        </figure>
+      </div>
+      <div class="em1-dec">
+        <article>
+          <h4>Tema escuro descontinuado</h4>
+          <p>Começamos a versão escura, mas o eMed roda em qualquer monitor da clínica, e em monitores antigos o fundo preto perde contraste e atrapalha a leitura. Paramos.</p>
+          <a class="em1-jump" href="#ev26-verificacao" onclick="return emedJump('ev26-verificacao')">Revista na parte 2<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        </article>
+        <article>
+          <h4>Tema por cliente</h4>
+          <p>Com a possível fusão com outras Unimeds (a Seguros Unimed é azul), preparei o sistema para receber outra marca sem quebrar a leitura: as cores de alerta e de estado ficaram reservadas e não podiam virar cor de marca. Validado, não chegou à produção.</p>
+        </article>
+        <article>
+          <h4>Tag não é chip</h4>
+          <p>O time confundia os dois. Separei com regras e estados, e mostrei cada um aplicado na agenda e no agendamento.</p>
+        </article>
+        <article>
+          <h4>Botões com regra</h4>
+          <p>O botão de ação principal só para Novo agendamento e Novo atendimento; os demais com uso definido.</p>
+        </article>
+        <article>
+          <h4>Abas no lugar de páginas soltas</h4>
+          <p>O sistema antigo tinha muitas páginas e era fácil se perder. Organizei as áreas em abas lado a lado, com rolagem, para o usuário ver onde está e pular de uma para outra.</p>
+        </article>
+        <article>
+          <h4>Uma fonte a menos</h4>
+          <p>Uma fonte criada e nunca usada foi cortada na unificação.</p>
+        </article>
       </div>
     </div>
-  </div>
+
+    <div class="em1-sec em1-sec--line">
+      <h3 class="em1-h">Onde o sistema aparece para quem usa.</h3>
+      <div class="em1-hl em1-hl--wide">
+        <div>
+          <h4>Agenda</h4>
+          <p>Mostra onde cada paciente está na clínica (agendado, presente, atrasado, faltou), com tags e chips que a recepção entende de relance.</p>
+        </div>
+        <figure class="em1-shot em1-shot--bare">
+          <img src="img/emed/Emed_2.webp" width="1000" height="790" style="width:1000px" loading="lazy" decoding="async" alt="Agenda do eMed4all com a lista dos próximos pacientes e o status de cada um">
+        </figure>
+      </div>
+      <div class="em1-hl em1-hl--wide">
+        <div>
+          <h4>Assistente de cadastro</h4>
+          <p>Cadastros longos divididos em 4 etapas: identificação do paciente, consultório e profissional, agendamento e confirmação.</p>
+        </div>
+        <figure class="em1-shot">
+          <img src="img/emed/ds2026/figma_assistente.webp" width="1000" height="393" style="width:1000px" loading="lazy" decoding="async" alt="Assistente de cadastro no Figma, com as 4 etapas nos estados padrão, concluído e erro">
+        </figure>
+      </div>
+      <div class="em1-hl em1-hl--wide">
+        <div>
+          <h4>Abas com rolagem</h4>
+          <p>As 9 áreas do prontuário lado a lado, sem se perder. A faixa abaixo está no tamanho real; role para o lado.</p>
+        </div>
+        <figure class="em1-shot em1-tabs" tabindex="0" aria-label="Abas do prontuário, role para o lado">
+          <img src="img/emed/ds2026/abas_prontuario.webp" width="1440" height="34" loading="lazy" decoding="async" alt="Abas do prontuário: Atendimento, Ficha do paciente, Pré-natal gestante, Plano de cuidado, Puericultura, Solicitação de exames e cirurgias, Idoso bem cuidado, Formulários (ativa) e Familiar e Genograma">
+        </figure>
+      </div>
+    </div>
+  </section>
 <div class="resultados-section">
-    <div class="section-eyebrow">Resultados</div>
-    <h3 class="section-heading">Menos chamados. Mais adesões.</h3>
+    <h3 class="section-heading">Das planilhas de volta para o sistema.</h3>
     <div class="resultados-text">
-      <p class="section-body">Com interfaces mais intuitivas e linguagem consistente em todos os módulos, os usuários passaram a operar o sistema sem precisar acionar suporte para configuração e parametrização. O sistema ganhou base visual coerente, navegação previsível e componentes reutilizáveis, acelerando as entregas da equipe de desenvolvimento nas evoluções seguintes. Os módulos de Assistente de Gestão ao Idoso e Solicitação de Exames foram os que mais evoluíram em clareza de fluxo, impactando diretamente o dia a dia clínico. O produto ganhou novas adesões de clientes após o redesign.</p>
+      <p class="section-body">Antes, as clínicas desistiam do sistema e voltavam para planilhas. Com as telas novas e o treinamento feito pela eMedBR, os usuários passaram a usar e se familiarizar. Os chamados continuaram, mas agora porque o sistema estava em uso.</p>
     </div>
     <div class="resultados-metrics">
-      <div class="r-metric"><div class="r-metric-num">DS</div><div class="r-metric-label">Design System do zero, garantindo consistência em todas as evoluções futuras do sistema</div></div>
-      <div class="r-metric"><div class="r-metric-num">100+</div><div class="r-metric-label">Fluxos redesenhados com base em dados reais de chamados e execução assistida</div></div>
-      <div class="r-metric"><div class="r-metric-num">10+</div><div class="r-metric-label">Módulos cobertos, do login ao financeiro, incluindo gestão ao idoso e exames</div></div>
+      <div class="r-metric"><div class="r-metric-num">100+</div><div class="r-metric-label">Fluxos concluídos, do login ao financeiro</div></div>
+      <div class="r-metric"><div class="r-metric-num">10+</div><div class="r-metric-label">Módulos clínicos com a mesma linguagem</div></div>
+      <div class="r-metric"><div class="r-metric-num">TCC</div><div class="r-metric-label">O mesmo Design System virou a base do meu trabalho de conclusão de curso</div></div>
     </div>
     <div class="emed-carousel" id="emedCarousel">
       <div class="carousel-track-wrap">
@@ -2305,65 +2460,31 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
     </div>
   </div>
 
+  <section class="em1 em1--bridge" aria-label="Ponte para a parte 2">
+    <div class="em1-bridge">
+      <p class="em1-bridge-big">A maior dor ficou sem solução na época: o desenho e o código não batiam.</p>
+      <p class="em1-p">Em 2026 voltei ao sistema para resolver isso com IA.</p>
+      <a class="em1-jump" href="#evolucao-2026" onclick="return emedJump('evolucao-2026')">Ver a parte 2<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    </div>
+  </section>
+
   <!-- EVOLUÇÃO 2026 COM IA -->
   <div class="ev26" id="evolucao-2026">
 
     <div class="ev26-hero">
       <span class="ev26-tag">Parte 2 · Dezembro de 2026</span>
       <h2 class="ev26-title">Evolução 2026<br>com IA</h2>
-      <p class="ev26-lead">Voltei ao Design System para resolver a causa de um problema que vivi na Univision: o desenho e o código não batiam. Feito por mim, depois da empresa, com o Claude Code. Não é trabalho da Univision.</p>
+      <p class="ev26-lead">O mesmo valor era digitado duas vezes, uma no Figma e outra no código, e as duas pontas se afastavam. Voltei ao Design System para que os dois lados lessem a mesma fonte. Fiz isso sozinho, em dezembro de 2026, com o Claude Code, depois de sair da Univision.</p>
       <div class="ev26-stats">
         <div><b>20</b><span>componentes em React</span></div>
         <div><b>70</b><span>histórias no Storybook</span></div>
         <div><b>32/32</b><span>pares de cor passam no WCAG AA</span></div>
-        <div><b>0</b><span>violações de acessibilidade</span></div>
+        <div><b>0</b><span>violações no teste de acessibilidade</span></div>
       </div>
     </div>
 
-    <div class="ev26-sec">
-      <div class="ev26-head"><div class="section-eyebrow">A dor que ficou</div><h3 class="ev26-h">O mesmo valor, digitado duas vezes.</h3></div>
-      <p class="ev26-p">A escala de fontes foi só o caso que consegui provar. O valor ficava no Figma e era digitado de novo no código, e as duas pontas se afastavam. A saída foi fazer os dois lados lerem a mesma fonte.</p>
-    </div>
-
-    <div class="ev26-sec">
-      <div class="ev26-head"><div class="section-eyebrow">O fluxo</div><h3 class="ev26-h">Do Figma ao código em 4 passos.</h3></div>
-      <div class="ev26-cards">
-        <div class="ev26-card"><span class="ev26-n">01</span><h4>Definir no Figma</h4><p>Variáveis em duas camadas: 107 primitivas e 26 semânticas, em dois modos, Claro e Night mode. Nomes e valores do Design System original.</p></div>
-        <div class="ev26-card"><span class="ev26-n">02</span><h4>Documentar</h4><p>Anatomia, estados e "faça e não faça" de cada componente no Storybook, com as regras de tag, chip e botões do Figma original.</p></div>
-        <div class="ev26-card"><span class="ev26-n">03</span><h4>Transformar</h4><p>Tokens em JSON (padrão W3C) viram CSS e TypeScript pelo Style Dictionary: 143 variáveis no claro e 26 no Night mode.</p></div>
-        <div class="ev26-card"><span class="ev26-n">04</span><h4>Entregar</h4><p>20 componentes em React com TypeScript, usando só os tokens. Uma mudança no JSON chega ao código sem redigitar valor.</p></div>
-      </div>
-    </div>
-
-    <div class="ev26-sec">
-      <div class="ev26-head"><div class="section-eyebrow">Os componentes</div><h3 class="ev26-h">Refeitos olhando o desenho do Figma.</h3></div>
-      <p class="ev26-p">Na primeira versão a IA só leu as medidas do original, e o resultado não parecia com as minhas telas. Refiz cada componente a partir do desenho real, do botão ao menu dos três pontinhos.</p>
-      <figure class="ev26-panel ev26-panel--wide">
-        <img src="img/emed/ds2026/figma_agenda.webp" width="1800" height="1550" loading="lazy" decoding="async" alt="Tela da agenda do eMed4all desenhada no Figma: filtros à esquerda e lista de horários com status, tags e botões">
-        <figcaption><b>Agenda</b> · o desenho no Figma, com os status, tags e botões que o Design System precisa cobrir</figcaption>
-      </figure>
-      <div class="ev26-duo">
-        <figure class="ev26-panel">
-          <img src="img/emed/ds2026/agenda_light.webp" width="1290" height="930" loading="lazy" decoding="async" alt="Cartão da agenda em código com os tipos Presente, Agendado, Negado pela operadora, Livre, Bloqueado e Cancelado">
-          <figcaption><b>Cartão da agenda em código</b> · 6 dos tipos, com os estados do Figma</figcaption>
-        </figure>
-        <figure class="ev26-panel">
-          <img src="img/emed/ds2026/menu_acoes_light.webp" width="700" height="840" loading="lazy" decoding="async" alt="Menu de ações aberto pelos três pontinhos, em código">
-          <figcaption><b>Menu de ações em código</b> · com a chave de Modo escuro</figcaption>
-        </figure>
-      </div>
-      <figure class="ev26-panel ev26-panel--wide">
-        <img src="img/emed/ds2026/botoes_estados_light.webp" width="1482" height="408" loading="lazy" decoding="async" alt="Botões em código: filled, tonal, outline, ghost, pill e danger, nos estados padrão, hover, desabilitado e carregando">
-        <figcaption><b>Botões em código</b> · 6 variantes, 4 estados, tamanhos 40 e 36</figcaption>
-      </figure>
-      <figure class="ev26-panel ev26-panel--wide">
-        <img src="img/emed/ds2026/figma_assistente.webp" width="2000" height="787" loading="lazy" decoding="async" alt="Assistente de cadastro no Figma: estados padrão, concluído e erro">
-        <figcaption><b>Assistente de cadastro</b> · no Figma, nos estados padrão e concluído (4 etapas)</figcaption>
-      </figure>
-    </div>
-
-    <div class="ev26-sec">
-      <div class="ev26-head"><div class="section-eyebrow">A verificação</div><h3 class="ev26-h">O teste de contraste achou falhas no sistema original.</h3></div>
+    <div class="ev26-sec" id="ev26-verificacao">
+      <div class="ev26-head"><h3 class="ev26-h">O teste de contraste achou falhas no sistema original.</h3></div>
       <p class="ev26-p">A Univision não tinha teste automático de contraste. Com ele, três problemas apareceram no sistema que eu ajudei a desenhar. Cada um virou um ajuste pequeno, com a cor original guardada nos tokens como referência.</p>
       <div class="ev26-contrast">
         <div class="ev26-cx">
@@ -2388,16 +2509,90 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
           <h4>Night mode</h4><p>O texto secundário original (#8F9299) sobre o fundo suave não passava. Troquei por #C4C8D0.</p>
         </div>
       </div>
-      <p class="ev26-note">Resultado: 32 de 32 pares passam (16 no claro e 16 no Night mode), e as 70 histórias passam no teste automático do axe nos dois temas, sem violações.</p>
+      <div class="ev26-result">
+        <p><b>32 de 32 pares passam</b>, 16 no claro e 16 no Night mode. As 70 histórias passam no teste automático do axe nos dois temas, sem violações.</p>
+        <p><b>O tema escuro voltou.</b> Na parte 1 ele foi descontinuado por causa do contraste em monitores antigos. Agora o contraste é testado par a par. Isso resolve o contraste no papel; não testei em monitor antigo de verdade.</p>
+      </div>
     </div>
 
     <div class="ev26-sec">
-      <div class="ev26-head"><div class="section-eyebrow">Uma decisão revista</div><h3 class="ev26-h">O tema escuro voltou.</h3></div>
-      <p class="ev26-p">Na parte 1, descontinuamos o tema escuro por causa do contraste em monitores antigos. Em 2026 refiz o Night mode com o contraste testado por par de cores. Isso resolve o contraste no papel. Não testei em monitor antigo de verdade.</p>
+      <div class="ev26-head"><h3 class="ev26-h">Uma cor, do Figma ao botão, sem redigitar.</h3></div>
+      <p class="ev26-p">O verde escuro que corrigiu o texto do botão primário mostra o caminho. Ele é definido uma vez e chega ao componente pelo mesmo nome.</p>
+      <ol class="ev26-flow">
+        <li class="ev26-step">
+          <div class="ev26-art" aria-hidden="true">
+            <div class="ev26-art-tool">Figma · variáveis</div>
+            <div class="ev26-var"><code>color/primary/on</code></div>
+            <div class="ev26-var-modes"><span><i style="background:#14261C"></i>Claro</span><span><i style="background:#14261C"></i>Night</span></div>
+            <div class="ev26-art-ref">→ <code>color/brand/darkest</code></div>
+          </div>
+          <h4><span>01</span>Definir no Figma</h4>
+          <p>Variáveis em duas camadas: 107 primitivas e 26 semânticas, nos modos Claro e Night mode, com os nomes do Design System original.</p>
+          <svg class="ev26-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+        </li>
+        <li class="ev26-step">
+          <div class="ev26-art" aria-hidden="true">
+            <div class="ev26-art-tool">Storybook</div>
+            <ul class="ev26-sb">
+              <li class="is-on">Componentes / Botão</li>
+              <li>Componentes / Tag e chip</li>
+              <li>Componentes / Cartão da agenda</li>
+            </ul>
+          </div>
+          <h4><span>02</span>Documentar</h4>
+          <p>Anatomia, estados e "faça e não faça" de cada componente, com as regras de tag, chip e botões do Figma original.</p>
+          <svg class="ev26-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+        </li>
+        <li class="ev26-step">
+          <div class="ev26-art" aria-hidden="true">
+            <div class="ev26-art-tool">JSON → CSS</div>
+            <pre class="ev26-code"><code>"on": { "$value":
+ "{color.brand.darkest}" }</code></pre>
+            <pre class="ev26-code"><code>--emed-color-primary-on:
+  var(--emed-color-
+    brand-darkest);</code></pre>
+          </div>
+          <h4><span>03</span>Transformar</h4>
+          <p>Tokens em JSON, no padrão W3C, viram CSS e TypeScript pelo Style Dictionary: 143 variáveis no claro e 26 no Night mode.</p>
+          <svg class="ev26-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+        </li>
+        <li class="ev26-step">
+          <div class="ev26-art ev26-art--btn" aria-hidden="true">
+            <div class="ev26-art-tool">React</div>
+            <span class="ev26-demo-btn">Novo agendamento</span>
+            <div class="ev26-art-ref">#14261C sobre #54A275 · 5,14:1</div>
+          </div>
+          <h4><span>04</span>Entregar</h4>
+          <p>20 componentes em React com TypeScript, usando só os tokens. Uma mudança no JSON chega ao código sem redigitar valor.</p>
+        </li>
+      </ol>
     </div>
 
     <div class="ev26-sec">
-      <div class="ev26-head"><div class="section-eyebrow">IA e designer</div><h3 class="ev26-h">Quem fez o quê.</h3></div>
+      <div class="ev26-head"><h3 class="ev26-h">Refeitos olhando o desenho do Figma.</h3></div>
+      <p class="ev26-p">Na primeira versão a IA só leu as medidas do original, e o resultado não parecia com as minhas telas. Refiz cada componente a partir do desenho real, do botão ao menu dos três pontinhos.</p>
+      <figure class="ev26-panel ev26-panel--wide">
+        <img src="img/emed/ds2026/figma_agenda.webp" width="900" height="775" style="width:900px" loading="lazy" decoding="async" alt="Tela da agenda do eMed4all desenhada no Figma: filtros à esquerda e lista de horários com status, tags e botões">
+        <figcaption><b>Agenda no Figma</b> · os status, tags e botões que o Design System precisa cobrir</figcaption>
+      </figure>
+      <div class="ev26-duo">
+        <figure class="ev26-panel">
+          <img src="img/emed/ds2026/agenda_light.webp" width="645" height="465" style="width:645px" loading="lazy" decoding="async" alt="Cartão da agenda em código com os tipos Presente, Agendado, Negado pela operadora, Livre, Bloqueado e Cancelado">
+          <figcaption><b>Cartão da agenda em código</b> · 6 dos tipos, com os estados do Figma</figcaption>
+        </figure>
+        <figure class="ev26-panel">
+          <img src="img/emed/ds2026/menu_acoes_light.webp" width="350" height="420" style="width:350px" loading="lazy" decoding="async" alt="Menu de ações aberto pelos três pontinhos, em código">
+          <figcaption><b>Menu de ações em código</b> · com a chave de Modo escuro</figcaption>
+        </figure>
+      </div>
+      <figure class="ev26-panel ev26-panel--wide">
+        <img src="img/emed/ds2026/botoes_estados_light.webp" width="741" height="204" style="width:741px" loading="lazy" decoding="async" alt="Botões em código: filled, tonal, outline, ghost, pill e danger, nos estados padrão, hover, desabilitado e carregando">
+        <figcaption><b>Botões em código</b> · 6 variantes, 4 estados, tamanhos 40 e 36</figcaption>
+      </figure>
+    </div>
+
+    <div class="ev26-sec">
+      <div class="ev26-head"><h3 class="ev26-h">Quem fez o quê.</h3></div>
       <div class="ev26-who">
         <div class="ev26-col">
           <h4>Claude Code (IA)</h4>
@@ -2433,7 +2628,7 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
     </div>
 
     <div class="ev26-sec">
-      <div class="ev26-head"><div class="section-eyebrow">Números e limites</div><h3 class="ev26-h">O que medi e o que não medi.</h3></div>
+      <div class="ev26-head"><h3 class="ev26-h">O que medi e o que não medi.</h3></div>
       <div class="ev26-stats ev26-stats--3">
         <div><b>133</b><span>variáveis no Figma: 107 primitivas e 26 semânticas, em 2 modos, mais 6 estilos de sombra</span></div>
         <div><b>454</b><span>conjuntos de componentes no original. Esta entrega cobre 20</span></div>
@@ -2444,12 +2639,17 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
         <li>De cada componente do original li só a primeira variante. Hover e pressionado são interpretação minha.</li>
         <li>O teste automático não substitui teste com usuários nem com leitor de tela real.</li>
         <li>Não comparo com o tempo de um designer sem IA: esse tempo eu não medi.</li>
+        <li>O repositório e o Storybook ainda não estão publicados.</li>
       </ul>
     </div>
 
     <div class="ev26-end">
-      <p>O mesmo sistema que ninguém queria usar virou a base de um repositório que mostra como o desenho e o código passam a vir da mesma fonte.</p>
-      <div class="ev26-links"><span>Repositório no GitHub · em breve</span><span>Storybook publicado · em breve</span></div>
+      <p>O mesmo sistema que ninguém queria usar virou a base de um repositório em que o desenho e o código vêm da mesma fonte.</p>
+      <div class="ev26-cta">
+        <a class="ev26-btn" href="mailto:rafael.rpaulosi@gmail.com">Conversar sobre o case</a>
+        <a class="ev26-btn ev26-btn--ghost" href="https://www.linkedin.com/in/rafaelpaulosi" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="em1-jump" href="#case-emed" onclick="return emedJump('case-emed')">Voltar ao início do case<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+      </div>
     </div>
 
   </div>
@@ -3224,6 +3424,9 @@ function tcuidaGoTo(idx) {
     _yuniTimer = setTimeout(updateUI, 80);
   });
 })();
+</script>
+<script>
+function emedJump(id){var el=document.getElementById(id);if(!el)return true;var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;el.scrollIntoView({behavior:r?'auto':'smooth',block:'start'});return false;}
 </script>
 </body>
 
