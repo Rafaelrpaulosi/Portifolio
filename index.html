@@ -1699,6 +1699,46 @@ body > footer{max-width:none !important;padding-left:max(var(--pad), calc((100% 
 .cx-ok{color:var(--text);font-weight:600;}
 @media(max-width:900px){.cx-row{grid-template-columns:1fr;gap:18px;}}
 @media(max-width:480px){.cx-sw figcaption{grid-template-columns:1fr;}.cx-sw figcaption code{justify-self:start;}}
+
+/* Monitor de mesa para as telas do eMed */
+#emedCarousel{max-width:1080px;margin-left:auto;margin-right:auto;}
+#emedCarousel .carousel-track-wrap{position:relative;padding:0;border:14px solid #222327;border-bottom-width:30px;background:#222327;border-radius:18px;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 30px 60px -20px rgba(0,0,0,.55),0 12px 24px -12px rgba(0,0,0,.4);}
+#emedCarousel .carousel-track{border-radius:6px;}
+#emedCarousel .carousel-slide{overflow:hidden;border-radius:6px;}
+#emedCarousel .carousel-slide img{aspect-ratio:auto !important;max-height:none !important;object-fit:contain !important;height:auto !important;width:100% !important;border-radius:0 !important;}
+#emedCarousel .mon-neck{width:15%;height:64px;margin:0 auto;background:linear-gradient(90deg,#1c1d20,#34363b 50%,#1c1d20);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);}
+#emedCarousel .mon-foot{width:34%;height:12px;margin:0 auto;border-radius:6px 6px 10px 10px;background:linear-gradient(180deg,#3a3c41,#1e1f22);box-shadow:0 18px 30px -10px rgba(0,0,0,.5);}
+[data-theme="light"] #emedCarousel .carousel-track-wrap{box-shadow:0 30px 60px -24px rgba(0,0,0,.35),0 10px 20px -12px rgba(0,0,0,.25);}
+#emedCarousel .carousel-btn{top:calc(50% - 50px);}
+#emedCarousel .carousel-prev{left:-24px;}
+#emedCarousel .carousel-next{right:-24px;}
+@media(max-width:700px){#emedCarousel .carousel-track-wrap{border-width:8px 8px 18px;border-radius:12px;}#emedCarousel .mon-neck{height:36px;}#emedCarousel .carousel-prev{left:-8px;}#emedCarousel .carousel-next{right:-8px;}#emedCarousel .carousel-btn{width:40px;height:40px;top:calc(50% - 30px);}}
+/* Painel único para toda tela de produto */
+.ev26-panel,.em1-shot,.em1-shot--bare,.hp-card{background:#fff !important;border:0 !important;border-radius:18px !important;padding:28px !important;box-shadow:0 1px 2px rgba(0,0,0,.06),0 16px 40px -20px rgba(0,0,0,.35) !important;overflow:hidden;}
+.em1-shot--bare img{box-shadow:none !important;}
+.em1 .em1-tabs{padding:20px 0 !important;}
+@media(max-width:700px){.ev26-panel,.em1-shot,.em1-shot--bare,.hp-card{padding:16px !important;border-radius:14px !important;}.em1 .em1-tabs{padding:14px 0 !important;}}
+
+/* Antes e depois, versão janela */
+.ba-shell{margin-top:8px;background:#fff;border-radius:18px;padding:28px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 16px 40px -20px rgba(0,0,0,.35);}
+.ba-bar{display:flex;align-items:center;gap:7px;height:40px;padding:0 14px;background:#ECEEF2;border-radius:12px 12px 0 0;border:1px solid #E0E4EC;border-bottom:0;}
+.ba-bar i{width:11px;height:11px;border-radius:50%;background:#D5D8DE;}
+.ba-bar i:nth-child(1){background:#FF6159;}.ba-bar i:nth-child(2){background:#FFBD2E;}.ba-bar i:nth-child(3){background:#28C941;}
+.ba-bar span{margin:0 auto;padding:4px 14px;border-radius:999px;background:#fff;font-size:12px;font-weight:500;color:#5D6066;transform:translateX(-24px);}
+#baContainer{margin-top:0 !important;border-radius:12px !important;box-shadow:none !important;border:1px solid #E0E4EC;background:#fff !important;aspect-ratio:1600/1265;}
+#baContainer img{aspect-ratio:auto !important;max-height:none !important;width:100% !important;height:100% !important;object-fit:cover !important;object-position:top left !important;border-radius:0 !important;}
+#baContainer .ba-img-after{position:absolute;inset:0;}
+#baContainer .ba-line{width:2px;background:#fff;box-shadow:0 0 0 1px rgba(20,38,28,.18),0 0 18px rgba(0,0,0,.25);}
+#baContainer .ba-circle{width:44px;height:44px;background:#14261C;box-shadow:0 0 0 3px #fff,0 8px 20px rgba(0,0,0,.3);transition:transform .2s cubic-bezier(.16,1,.3,1);}
+#baContainer .ba-circle svg{stroke:#fff !important;}
+#baContainer.is-drag .ba-circle,#baContainer .ba-handle:hover .ba-circle{transform:scale(1.08);}
+#baContainer .ba-handle:focus-visible{outline:none;}
+#baContainer .ba-handle:focus-visible .ba-circle{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--accent),0 8px 20px rgba(0,0,0,.3);}
+#baContainer .ba-label{top:auto;bottom:16px;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(20,22,25,.78);color:#fff;font-size:13px;font-weight:500;box-shadow:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
+#baContainer .ba-label em{font-style:normal;margin-left:-4px;}
+#baContainer .ba-label i{width:7px;height:7px;border-radius:50%;background:#8F9299;}
+#baContainer .ba-label-right i{background:#65C997;}
+@media(max-width:700px){.ba-shell{padding:12px;border-radius:14px;}.ba-bar{height:32px;}.ba-bar span{display:none;}#baContainer .ba-label{font-size:11px;padding:5px 9px;bottom:10px;}#baContainer .ba-label em{display:none;}#baContainer .ba-label-left{left:10px;}#baContainer .ba-label-right{right:10px;}#baContainer .ba-circle{width:36px;height:36px;}}
 /* Ajustes da rodada final do detector */
 .intro-section .intro-text{max-width:62ch !important;}
 .resultados-text .section-body{max-width:60ch !important;}
@@ -2308,21 +2348,23 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
 
       <!-- TELAS -->
       <div class="sg-screens-block">
-        <div class="hp-head"><h4 class="hp-h">Antes e depois</h4><p class="hp-note">A tela de entrada do sistema legado e a redesenhada com o Design System. Arraste a barra.</p></div>
+        <div class="hp-head"><h4 class="hp-h">Antes e depois</h4><p class="hp-note">A mesma tela de monitoramento no sistema legado e redesenhada com o Design System. Arraste a barra ou use as setas do teclado.</p></div>
+        <div class="ba-shell">
         <div class="ba-container" id="baContainer">
           <img src="img/emed/befor_after/Login_nova.webp" alt="eMed4all - Interface redesenhada" class="ba-img-after" width="1600" height="1265" loading="lazy" draggable="false">
           <div class="ba-before-wrap" id="baBeforeWrap">
             <img src="img/emed/befor_after/Login_antiga.webp" alt="eMed4all - Interface legada" class="ba-img-before" width="1412" height="1114" loading="lazy" draggable="false">
           </div>
-          <div class="ba-handle" id="baHandle">
+          <div class="ba-handle" id="baHandle" role="slider" tabindex="0" aria-label="Comparar sistema antigo e novo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
             <div class="ba-line"></div>
             <div class="ba-circle">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
             </div>
             <div class="ba-line"></div>
           </div>
-          <span class="ba-label ba-label-left">Sist. Antigo</span>
-          <span class="ba-label ba-label-right">Sist. Novo</span>
+          <span class="ba-label ba-label-left"><i></i>Antes<em>· sistema legado</em></span>
+          <span class="ba-label ba-label-right"><i></i>Depois<em>· com o Design System</em></span>
+        </div>
         </div>
       </div>
 
@@ -2428,6 +2470,8 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
           <div class="carousel-slide"><img src="img/emed/Emed_5.webp" alt="eMed4all - Prontuario e formularios" width="2000" height="1552" loading="lazy"></div>
         </div>
       </div>
+      <div class="mon-neck" aria-hidden="true"></div>
+      <div class="mon-foot" aria-hidden="true"></div>
       <button class="carousel-btn carousel-prev" onclick="emedMove(-1)" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
       <button class="carousel-btn carousel-next" onclick="emedMove(1)" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
       <div class="carousel-dots" id="emedDots">
@@ -3251,19 +3295,42 @@ function tcuidaGoTo(idx) {
   var bw = document.getElementById('baBeforeWrap');
   var h  = document.getElementById('baHandle');
   if (!c) return;
-  var active = false;
-  function update(clientX) {
-    var r = c.getBoundingClientRect();
-    var pct = Math.max(2, Math.min(98, ((clientX - r.left) / r.width) * 100));
-    bw.style.clipPath = 'inset(0 ' + (100 - pct) + '% 0 0)';
-    h.style.left = pct + '%';
+  var active = false, pos = 50;
+  function set(pct) {
+    pos = Math.max(2, Math.min(98, pct));
+    bw.style.clipPath = 'inset(0 ' + (100 - pos) + '% 0 0)';
+    h.style.left = pos + '%';
+    h.setAttribute('aria-valuenow', Math.round(pos));
   }
-  c.addEventListener('mousedown',  function(e){ active=true; update(e.clientX); e.preventDefault(); });
+  function update(clientX) { var r = c.getBoundingClientRect(); set(((clientX - r.left) / r.width) * 100); }
+  c.addEventListener('mousedown',  function(e){ active=true; c.classList.add('is-drag'); update(e.clientX); e.preventDefault(); });
   window.addEventListener('mousemove', function(e){ if(active) update(e.clientX); });
-  window.addEventListener('mouseup',   function(){ active=false; });
+  window.addEventListener('mouseup',   function(){ active=false; c.classList.remove('is-drag'); });
   c.addEventListener('touchstart', function(e){ active=true; update(e.touches[0].clientX); e.preventDefault(); }, {passive:false});
   window.addEventListener('touchmove', function(e){ if(active){ update(e.touches[0].clientX); e.preventDefault(); } }, {passive:false});
   window.addEventListener('touchend',  function(){ active=false; });
+  h.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { set(pos - 5); e.preventDefault(); }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { set(pos + 5); e.preventDefault(); }
+    if (e.key === 'Home') { set(2); e.preventDefault(); }
+    if (e.key === 'End') { set(98); e.preventDefault(); }
+  });
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(en, ob){
+    if (!en[0].isIntersecting) return; ob.disconnect();
+    var keys = [[0,50],[700,72],[1500,30],[2200,50]], t0 = null;
+    function ease(t){ return 1 - Math.pow(1 - t, 3); }
+    function step(ts){
+      if (active) return;
+      if (t0 === null) t0 = ts;
+      var t = ts - t0;
+      for (var i = 1; i < keys.length; i++) {
+        if (t <= keys[i][0]) { var a = keys[i-1], b = keys[i]; set(a[1] + (b[1]-a[1]) * ease((t-a[0])/(b[0]-a[0]))); return requestAnimationFrame(step); }
+      }
+      set(50);
+    }
+    setTimeout(function(){ requestAnimationFrame(step); }, 400);
+  }, {threshold: 0.6}).observe(c);
 })();
 
 (function() {
