@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="img/hero-bg.webp">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Rafael Paulosi","jobTitle":"Product Designer","url":"https://rafaelrpaulosi.github.io/Portifolio/","sameAs":["https://www.linkedin.com/in/rafaelpaulosi","https://medium.com/@rafael.rpaulosi"],"knowsAbout":["Product Design","UX Design","Design Systems","UX Research","IA aplicada ao design"]}</script>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Roboto:wght@400;500;600;700&family=Sora:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Roboto:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700&family=Inter:wght@400;500;700&family=Sora:wght@300;400;500&display=swap" rel="stylesheet">
 <noscript><style>.cards-animating .project-card{opacity:1!important;transform:none!important;} .cards-animating .card-img-wrap img{opacity:1!important;}</style></noscript>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
@@ -1659,6 +1659,28 @@ a.project-card:focus-visible{outline:2px solid var(--accent);outline-offset:-2px
   .contato-k{grid-column:1/-1;}
   .case-next svg{width:32px;height:32px;}
 }
+
+/* ===== Fase 3: formato HP nos três cases ===== */
+.intro-section{grid-template-columns:minmax(0,1fr) !important;gap:48px !important;}
+.intro-section .intro-text{max-width:720px;}
+.intro-meta{display:grid !important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px 32px !important;padding-top:28px !important;border-top:1px solid var(--border);}
+.meta-item{min-width:0;}
+.desafios-grid{grid-template-columns:minmax(0,1fr) !important;}
+.desafios-list,.desafios-grid--solo .desafios-list{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:16px !important;}
+.desafios-list li{flex-direction:column;gap:16px !important;padding:24px !important;border:1px solid var(--border) !important;border-radius:16px;background:var(--surface) !important;font-size:15px !important;line-height:1.65;color:var(--muted);}
+.desafio-num{font-size:13px !important;opacity:1 !important;font-variant-numeric:tabular-nums;font-weight:600;}
+.resultados-text .section-body{max-width:640px;}
+.hpds--case{padding-bottom:0;}
+.hpds--case .hp-type-ex{line-height:1.2;}
+.sg-screens-block .hp-head{margin-top:96px;}
+@media(max-width:1000px){.desafios-list,.desafios-grid--solo .desafios-list{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}}
+@media(max-width:640px){.desafios-list,.desafios-grid--solo .desafios-list{grid-template-columns:minmax(0,1fr) !important;}}
+/* Ajustes da rodada final do detector */
+.intro-section .intro-text{max-width:62ch !important;}
+.resultados-text .section-body{max-width:60ch !important;}
+.sobre-stat b{overflow-wrap:anywhere;font-size:clamp(22px,2.2vw,30px) !important;}
+.hero-disponivel{letter-spacing:0.02em !important;}
+.outro-num{letter-spacing:0.04em !important;}
 /* ===== Formato HP (Design System do eMed) ===== */
 .hpds{max-width:1280px;margin:0 auto;padding:24px 0 40px;}
 .hpds img{aspect-ratio:auto !important;max-height:none !important;object-fit:contain !important;height:auto !important;max-width:100% !important;display:block;border-radius:0 !important;}
@@ -1712,13 +1734,6 @@ a.project-card:focus-visible{outline:2px solid var(--accent);outline-offset:-2px
 .hp-card-h span{max-width:46ch;}
 .hp-cards2{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;align-items:stretch;}
 .hp-cards2>.hp-card{flex:1 1 auto;}
-.hp-marquee{overflow:hidden;background:var(--surface2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
-.hp-marquee-track{display:flex;width:max-content;animation:hpMarq 48s linear infinite;}
-.hp-marquee ul{display:flex;list-style:none;margin:0;padding:0;}
-.hp-marquee li{display:flex;align-items:center;gap:28px;padding:16px 0 16px 28px;font-size:15px;font-weight:500;color:var(--text);white-space:nowrap;}
-.hp-marquee li::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);}
-@keyframes hpMarq{to{transform:translateX(-50%);}}
-@media(prefers-reduced-motion:reduce){.hp-marquee-track{animation:none;}}
 .sg-screens-block .hp-head{margin-top:96px;}
 @media(max-width:1000px){
   .hp-ramp-row{grid-template-columns:repeat(5,minmax(0,1fr));}
@@ -2152,8 +2167,6 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
       <div class="meta-item"><div class="meta-label">Plataforma</div><div class="meta-value">Web, React + Primefaces</div></div>
     </div>
   </div>
-
-    <div class="hp-marquee" aria-hidden="true"><div class="hp-marquee-track"><ul><li>Tokens</li><li>Componentes</li><li>Documentação</li><li>Tema por cliente</li><li>Acessibilidade</li><li>Escala</li><li>Prontuário</li><li>Agenda</li></ul><ul><li>Tokens</li><li>Componentes</li><li>Documentação</li><li>Tema por cliente</li><li>Acessibilidade</li><li>Escala</li><li>Prontuário</li><li>Agenda</li></ul></div></div>
 
   <section class="em1" aria-labelledby="em1-problema">
     <div class="em1-sec">
@@ -2609,7 +2622,6 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
 
   <div class="intro-section">
     <div>
-      <div class="intro-label">Introdução</div>
       <h2 class="intro-title">Saúde preventiva dentro do app da Unimed</h2>
       <p class="intro-text">A Unimed tem um incentivo de negócio singular: quanto mais saudável o beneficiário, menor o uso do plano. O tCuida era a plataforma que operacionalizava essa lógica, identificando pacientes com propensão a doenças e comorbidades para acionar campanhas de cuidado antecipado antes que o tratamento fosse necessário. Assumi o produto com entregas em andamento, guiado por dados de analytics por tela, e evoluí as funcionalidades mais críticas: chat de atendimento, gamificação social por grupos de risco e módulo de medicamentos.</p>
     </div>
@@ -2627,7 +2639,6 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
 
   <div class="cenario-section">
     <div>
-      <div class="section-eyebrow">O cenário</div>
       <h3 class="section-heading">Um produto de dois lados, ADM e app, sem designer.</h3>
     </div>
     <div>
@@ -2639,116 +2650,20 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
   <div class="sg-section">
     <div class="sg-insany">
 
-      <!-- TIPOGRAFIA -->
-      <div class="sg-type-block">
-        <div class="sg-type-eyebrow">Style Guide</div>
-        <div class="sg-type-bg-ghost">P</div>
-        <div class="sg-type-main">
-          <div class="sg-type-giant">Plus Jakarta Sans</div>
-          <div class="sg-type-label">Interface & Display</div>
-          <div class="sg-type-weights-row">
-            <span>Regular</span><span>Medium</span><span>Bold</span>
-          </div>
-          <p class="sg-type-desc">Fonte moderna de sans-serif geométrico, com ampla variedade de glifos. Versátil para interfaces de saúde preventiva, legível em densidades de informação variadas.</p>
-          <div class="sg-type-chars">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</div>
-          <div class="sg-type-chars">0 1 2 3 4 5 6 7 8 9 ! @ # $ % &amp; * ( ) - = +</div>
+      <!-- STYLE GUIDE (formato HP) -->
+      <div class="hpds hpds--case">
+        <div class="hp-head hp-head--top">
+          <h3 class="hp-title">Style guide</h3>
+          <p class="hp-note">O roxo da marca tCuida, as cores de estado do painel e as duas fontes do produto.</p>
         </div>
-        <div class="sg-type-side">
-          <div class="sg-type-side-label">Inter<br>Body & Components</div>
-          <div class="sg-type-weights-col">
-            <span>Regular</span><span>Medium</span><span>Bold</span>
-          </div>
-          <div class="sg-type-side-label" style="margin-top:auto;">Google Fonts</div>
-          <div style="font-size:12px;color:var(--muted);text-align:right;">Design System aplicado em<br>múltiplos módulos</div>
-        </div>
-      </div>
-
-      <!-- PALETA -->
-      <div class="sg-palette-block">
-        <div class="sg-palette-eyebrow">Paleta de cores</div>
-        <div class="sg-color-grid">
-          
-        <div class="sg-color-item" style="background:#8B5CF6; color:#fff;">
-          <div class="sg-color-item-cat" style="color:rgba(255,255,255,0.7)">PRIMARY</div>
-          <div class="sg-color-item-name">Purple (Brand)</div>
-          <div class="sg-color-item-values">
-            <div><span style="color:rgba(255,255,255,0.6)">HEX:</span><span style="color:#fff">#8B5CF6</span></div>
-            <div><span style="color:rgba(255,255,255,0.6)">RGB:</span><span style="color:#fff">(139, 92, 246)</span></div>
-          </div>
-        </div>
-
-        <div class="sg-color-item" style="background:#C084FC; color:#fff;">
-          <div class="sg-color-item-cat" style="color:rgba(255,255,255,0.7)">PRIMARY</div>
-          <div class="sg-color-item-name">Purple (Light)</div>
-          <div class="sg-color-item-values">
-            <div><span style="color:rgba(255,255,255,0.6)">HEX:</span><span style="color:#fff">#C084FC</span></div>
-            <div><span style="color:rgba(255,255,255,0.6)">RGB:</span><span style="color:#fff">(192, 132, 252)</span></div>
-          </div>
-        </div>
-
-        <div class="sg-color-item" style="background:#5B21B6; color:#fff;">
-          <div class="sg-color-item-cat" style="color:rgba(255,255,255,0.7)">PRIMARY</div>
-          <div class="sg-color-item-name">Purple (Dark)</div>
-          <div class="sg-color-item-values">
-            <div><span style="color:rgba(255,255,255,0.6)">HEX:</span><span style="color:#fff">#5B21B6</span></div>
-            <div><span style="color:rgba(255,255,255,0.6)">RGB:</span><span style="color:#fff">(91, 33, 182)</span></div>
-          </div>
-        </div>
-
-        <div class="sg-color-item" style="background:#10B981; color:#fff;">
-          <div class="sg-color-item-cat" style="color:rgba(255,255,255,0.7)">STATUS</div>
-          <div class="sg-color-item-name">Success (Green)</div>
-          <div class="sg-color-item-values">
-            <div><span style="color:rgba(255,255,255,0.6)">HEX:</span><span style="color:#fff">#10B981</span></div>
-            <div><span style="color:rgba(255,255,255,0.6)">RGB:</span><span style="color:#fff">(16, 185, 129)</span></div>
-          </div>
-        </div>
-
-        <div class="sg-color-item" style="background:#F59E0B; color:#1A1D22;">
-          <div class="sg-color-item-cat" style="color:rgba(0,0,0,0.5)">STATUS</div>
-          <div class="sg-color-item-name">Warning (Amber)</div>
-          <div class="sg-color-item-values">
-            <div><span style="color:rgba(0,0,0,0.4)">HEX:</span><span style="color:#1A1D22">#F59E0B</span></div>
-            <div><span style="color:rgba(0,0,0,0.4)">RGB:</span><span style="color:#1A1D22">(245, 158, 11)</span></div>
-          </div>
-        </div>
-
-        <div class="sg-color-item" style="background:#EF4444; color:#fff;">
-          <div class="sg-color-item-cat" style="color:rgba(255,255,255,0.7)">STATUS</div>
-          <div class="sg-color-item-name">Danger (Red)</div>
-          <div class="sg-color-item-values">
-            <div><span style="color:rgba(255,255,255,0.6)">HEX:</span><span style="color:#fff">#EF4444</span></div>
-            <div><span style="color:rgba(255,255,255,0.6)">RGB:</span><span style="color:#fff">(239, 68, 68)</span></div>
-          </div>
-        </div>
-
-        <div class="sg-color-item" style="background:#1A1D22; color:#fff;">
-          <div class="sg-color-item-cat" style="color:rgba(255,255,255,0.7)">NEUTRAL</div>
-          <div class="sg-color-item-name">Dark Background</div>
-          <div class="sg-color-item-values">
-            <div><span style="color:rgba(255,255,255,0.6)">HEX:</span><span style="color:#fff">#1A1D22</span></div>
-            <div><span style="color:rgba(255,255,255,0.6)">RGB:</span><span style="color:#fff">(26, 29, 34)</span></div>
-          </div>
-        </div>
-
-        <div class="sg-color-item" style="background:#6B7280; color:#fff;">
-          <div class="sg-color-item-cat" style="color:rgba(255,255,255,0.7)">NEUTRAL</div>
-          <div class="sg-color-item-name">Mid Gray</div>
-          <div class="sg-color-item-values">
-            <div><span style="color:rgba(255,255,255,0.6)">HEX:</span><span style="color:#fff">#6B7280</span></div>
-            <div><span style="color:rgba(255,255,255,0.6)">RGB:</span><span style="color:#fff">(107, 114, 128)</span></div>
-          </div>
-        </div>
-
-        <div class="sg-color-item" style="background:#3B82F6; color:#fff;">
-          <div class="sg-color-item-cat" style="color:rgba(255,255,255,0.7)">STATUS</div>
-          <div class="sg-color-item-name">Info (Blue)</div>
-          <div class="sg-color-item-values">
-            <div><span style="color:rgba(255,255,255,0.6)">HEX:</span><span style="color:#fff">#3B82F6</span></div>
-            <div><span style="color:rgba(255,255,255,0.6)">RGB:</span><span style="color:#fff">(59, 130, 246)</span></div>
-          </div>
-        </div>
-        </div>
+        <section class="hp-block">
+          <div class="hp-head"><h4 class="hp-h">Cor</h4><p class="hp-note">Tom, nome e código de cada cor usada no produto.</p></div>
+          <div class="hp-ramp"><div class="hp-ramp-h"><b>Marca</b><span>roxo do tCuida</span><em>3 tons</em></div><ol class="hp-ramp-row"><li><i style="background:#C084FC"></i><b>light</b><code>#C084FC</code></li><li><i style="background:#8B5CF6"></i><b>brand</b><code>#8B5CF6</code></li><li><i style="background:#5B21B6"></i><b>dark</b><code>#5B21B6</code></li></ol></div><div class="hp-ramp"><div class="hp-ramp-h"><b>Estados</b><span>sucesso, aviso, perigo e informação</span><em>4 tons</em></div><ol class="hp-ramp-row"><li><i style="background:#10B981"></i><b>success</b><code>#10B981</code></li><li><i style="background:#F59E0B"></i><b>warning</b><code>#F59E0B</code></li><li><i style="background:#EF4444"></i><b>danger</b><code>#EF4444</code></li><li><i style="background:#3B82F6"></i><b>info</b><code>#3B82F6</code></li></ol></div><div class="hp-ramp"><div class="hp-ramp-h"><b>Neutros</b><span>fundo escuro e texto de apoio</span><em>2 tons</em></div><ol class="hp-ramp-row"><li><i style="background:#1A1D22"></i><b>dark</b><code>#1A1D22</code></li><li><i style="background:#6B7280"></i><b>mid gray</b><code>#6B7280</code></li></ol></div>
+        </section>
+        <section class="hp-block">
+          <div class="hp-head"><h4 class="hp-h">Tipografia</h4><p class="hp-note">Plus Jakarta Sans nos títulos e Inter no texto da interface.</p></div>
+          <ol class="hp-type"><li><span class="hp-type-meta">Plus Jakarta Sans · Bold</span><span class="hp-type-ex" style="--s:40;font-weight:700;font-family:'Plus Jakarta Sans',system-ui,sans-serif">Saúde preventiva dentro do app</span></li><li><span class="hp-type-meta">Inter · Medium</span><span class="hp-type-ex" style="--s:24;font-weight:500;font-family:'Inter',system-ui,sans-serif">Um produto de dois lados, ADM e app</span></li><li><span class="hp-type-meta">Inter · Regular</span><span class="hp-type-ex" style="--s:16;font-weight:400;font-family:'Inter',system-ui,sans-serif">Tarefas, alertas, medicamentos e histórico do paciente</span></li></ol>
+        </section>
       </div>
 
     </div>
@@ -2756,7 +2671,6 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
   </div>
 
   <div class="desafios-section">
-    <div class="section-eyebrow" style="padding-left:80px;padding-right:80px;padding-top:0;">Desafios</div>
     <div class="desafios-grid" style="padding-left:80px;padding-right:80px;">
       <div>
         <h3 class="section-heading" style="padding:0;margin-bottom:32px;">O que precisávamos resolver</h3>
@@ -2774,7 +2688,6 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
     <img src="img/tcuida/tcuida-chat.webp" alt="tCuida: Chat de atendimento" width="1920" height="1039" loading="lazy" style="width:100%;height:auto;display:block;max-height:none;object-fit:unset;">
   </div>
 <div class="resultados-section">
-    <div class="section-eyebrow">Resultados</div>
     <h3 class="section-heading">Produto evoluído. Base para o SuperApp.</h3>
     <div class="resultados-text">
       <p class="section-body">Com analytics por tela como guia, as evoluções foram diretas nos pontos de maior abandono e fricção. O chat ganhou multi-atendimento, controle de fila, troca de atendente e acompanhamento de tempo de espera. A gamificação criou grupos por perfil de risco: beneficiários compartilhavam registros de alimentação saudável e exercícios físicos, acumulavam pontos e concorriam em rankings sazonais com prêmios definidos pela própria singular: descontos em mensalidade, aparelhos eletrônicos ou vouchers de entrega. O módulo de medicamentos completou o ecossistema preventivo. O app da Unimed Curitiba-PR evoluído aqui foi a base visual escolhida para o SuperApp da Yuni Digital.</p>
@@ -2788,7 +2701,7 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
       <!-- TELAS -->
       <!-- TELAS -->
       <div class="sg-screens-block">
-        <div class="sg-screens-eyebrow">Telas do sistema</div>
+        <div class="hp-head"><h4 class="hp-h">Telas do sistema</h4><p class="hp-note">Telas do produto.</p></div>
         <div class="tcuida-carousel" id="tcuidaCarousel">
           <div class="carousel-track-wrap" style="border-radius:0;box-shadow:none;">
             <div class="carousel-track" id="tcuidaTrack">
@@ -2815,8 +2728,7 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
 
   <div class="intro-section">
     <div>
-      <div class="intro-label">Introdução</div>
-      <h2 class="intro-title">Convergência de 3 apps num SuperApp nacional</h2>
+      <h2 class="intro-title">De centenas de apps locais a um SuperApp nacional</h2>
       <p class="intro-text">Quem digitava "Unimed" na loja de aplicativos encontrava centenas de apps: cada singular do Brasil mantinha o seu. Confusão na hora de baixar, erros de configuração e abandono eram inevitáveis. O SuperApp da Yuni Digital foi a resposta estratégica: unificar os apps da Univision (software house da Unimed Curitiba), da Union (software house da Seguros Unimed) e da Unimed Brasil num único produto nacional, com marca coerente, menos suporte e duas jornadas distintas, beneficiário e cooperado, dentro do mesmo app. O resultado: +2 milhões de downloads e adoção em mais de 200 singulares no Brasil.</p>
     </div>
     <div class="intro-meta">
@@ -2834,7 +2746,6 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
 
   <div class="cenario-section">
     <div>
-      <div class="section-eyebrow">O cenário</div>
       <h3 class="section-heading">Três apps, três padrões, um único produto nacional.</h3>
     </div>
     <div>
@@ -2846,121 +2757,25 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
   <div class="sg-section">
     <div class="sg-insany">
 
-      <!-- TIPOGRAFIA -->
-      <div class="sg-type-block">
-        <div class="sg-type-eyebrow">Style Guide</div>
-        <div class="sg-type-bg-ghost">S</div>
-        <div class="sg-type-main">
-          <div class="sg-type-giant">SF Pro</div>
-          <div class="sg-type-label">Display & Interface</div>
-          <div class="sg-type-weights-row">
-            <span>Regular</span><span>Medium</span><span>Bold</span>
-          </div>
-          <p class="sg-type-desc">Fonte nativa da Apple, usada como referência para o SuperApp Unimed. Hierarquia clara e legibilidade exemplar em mobile, tablet e web, adequada para produtos de saúde em escala nacional.</p>
-          <div class="sg-type-chars">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</div>
-          <div class="sg-type-chars">0 1 2 3 4 5 6 7 8 9 ! @ # $ % &amp; * ( ) - = +</div>
+      <!-- STYLE GUIDE (formato HP) -->
+      <div class="hpds hpds--case">
+        <div class="hp-head hp-head--top">
+          <h3 class="hp-title">Style guide</h3>
+          <p class="hp-note">A marca é o verde Unimed. As cores de alerta, os cinzas e a fonte de sistema vinham do padrão do iOS, por isso não entram aqui como entrega.</p>
         </div>
-        <div class="sg-type-side">
-          <div class="sg-type-side-label">Inter<br>Body & Data</div>
-          <div class="sg-type-weights-col">
-            <span>Regular</span><span>Medium</span><span>Bold</span>
-          </div>
-          <div class="sg-type-side-label" style="margin-top:auto;">Google Fonts</div>
-          <div style="font-size:12px;color:var(--muted);text-align:right;">Design System aplicado em<br>múltiplos módulos</div>
-        </div>
-      </div>
-
-      <!-- PALETA -->
-      <div class="sg-palette-block">
-        <div class="sg-palette-eyebrow">Paleta de cores</div>
-        <div class="sg-color-grid">
-          
-        <div class="sg-color-item" style="background:#00A859; color:#fff;">
-          <div class="sg-color-item-cat" style="color:rgba(255,255,255,0.7)">PRIMARY</div>
-          <div class="sg-color-item-name">Unimed Green (Pure)</div>
-          <div class="sg-color-item-values">
-            <div><span style="color:rgba(255,255,255,0.6)">HEX:</span><span style="color:#fff">#00A859</span></div>
-            <div><span style="color:rgba(255,255,255,0.6)">RGB:</span><span style="color:#fff">(0, 168, 89)</span></div>
-          </div>
-        </div>
-
-        <div class="sg-color-item" style="background:#4DC98A; color:#fff;">
-          <div class="sg-color-item-cat" style="color:rgba(255,255,255,0.7)">PRIMARY</div>
-          <div class="sg-color-item-name">Unimed Green (Light)</div>
-          <div class="sg-color-item-values">
-            <div><span style="color:rgba(255,255,255,0.6)">HEX:</span><span style="color:#fff">#4DC98A</span></div>
-            <div><span style="color:rgba(255,255,255,0.6)">RGB:</span><span style="color:#fff">(77, 201, 138)</span></div>
-          </div>
-        </div>
-
-        <div class="sg-color-item" style="background:#006633; color:#fff;">
-          <div class="sg-color-item-cat" style="color:rgba(255,255,255,0.7)">PRIMARY</div>
-          <div class="sg-color-item-name">Unimed Green (Dark)</div>
-          <div class="sg-color-item-values">
-            <div><span style="color:rgba(255,255,255,0.6)">HEX:</span><span style="color:#fff">#006633</span></div>
-            <div><span style="color:rgba(255,255,255,0.6)">RGB:</span><span style="color:#fff">(0, 102, 51)</span></div>
-          </div>
-        </div>
-
-        <div class="sg-color-item" style="background:#1C1C1E; color:#fff;">
-          <div class="sg-color-item-cat" style="color:rgba(255,255,255,0.7)">NEUTRAL</div>
-          <div class="sg-color-item-name">Dark (Charcoal)</div>
-          <div class="sg-color-item-values">
-            <div><span style="color:rgba(255,255,255,0.6)">HEX:</span><span style="color:#fff">#1C1C1E</span></div>
-            <div><span style="color:rgba(255,255,255,0.6)">RGB:</span><span style="color:#fff">(28, 28, 30)</span></div>
-          </div>
-        </div>
-
-        <div class="sg-color-item" style="background:#F2F2F7; color:#1C1C1E;">
-          <div class="sg-color-item-cat" style="color:rgba(0,0,0,0.5)">NEUTRAL</div>
-          <div class="sg-color-item-name">Light (Off White)</div>
-          <div class="sg-color-item-values">
-            <div><span style="color:rgba(0,0,0,0.4)">HEX:</span><span style="color:#1C1C1E">#F2F2F7</span></div>
-            <div><span style="color:rgba(0,0,0,0.4)">RGB:</span><span style="color:#1C1C1E">(242, 242, 247)</span></div>
-          </div>
-        </div>
-
-        <div class="sg-color-item" style="background:#FF3B30; color:#fff;">
-          <div class="sg-color-item-cat" style="color:rgba(255,255,255,0.7)">STATUS</div>
-          <div class="sg-color-item-name">Alert (Red)</div>
-          <div class="sg-color-item-values">
-            <div><span style="color:rgba(255,255,255,0.6)">HEX:</span><span style="color:#fff">#FF3B30</span></div>
-            <div><span style="color:rgba(255,255,255,0.6)">RGB:</span><span style="color:#fff">(255, 59, 48)</span></div>
-          </div>
-        </div>
-
-        <div class="sg-color-item" style="background:#FF9500; color:#1C1C1E;">
-          <div class="sg-color-item-cat" style="color:rgba(0,0,0,0.5)">STATUS</div>
-          <div class="sg-color-item-name">Warning (Orange)</div>
-          <div class="sg-color-item-values">
-            <div><span style="color:rgba(0,0,0,0.4)">HEX:</span><span style="color:#1C1C1E">#FF9500</span></div>
-            <div><span style="color:rgba(0,0,0,0.4)">RGB:</span><span style="color:#1C1C1E">(255, 149, 0)</span></div>
-          </div>
-        </div>
-
-        <div class="sg-color-item" style="background:#007AFF; color:#fff;">
-          <div class="sg-color-item-cat" style="color:rgba(255,255,255,0.7)">STATUS</div>
-          <div class="sg-color-item-name">Info (Blue)</div>
-          <div class="sg-color-item-values">
-            <div><span style="color:rgba(255,255,255,0.6)">HEX:</span><span style="color:#fff">#007AFF</span></div>
-            <div><span style="color:rgba(255,255,255,0.6)">RGB:</span><span style="color:#fff">(0, 122, 255)</span></div>
-          </div>
-        </div>
-
-        <div class="sg-color-item" style="background:#8E8E93; color:#fff;">
-          <div class="sg-color-item-cat" style="color:rgba(255,255,255,0.7)">NEUTRAL</div>
-          <div class="sg-color-item-name">Mid Gray</div>
-          <div class="sg-color-item-values">
-            <div><span style="color:rgba(255,255,255,0.6)">HEX:</span><span style="color:#fff">#8E8E93</span></div>
-            <div><span style="color:rgba(255,255,255,0.6)">RGB:</span><span style="color:#fff">(142, 142, 147)</span></div>
-          </div>
-        </div>
-        </div>
+        <section class="hp-block">
+          <div class="hp-head"><h4 class="hp-h">Cor</h4><p class="hp-note">Tom, nome e código de cada cor usada no produto.</p></div>
+          <div class="hp-ramp"><div class="hp-ramp-h"><b>Verde Unimed</b><span>a cor da marca no app inteiro</span><em>3 tons</em></div><ol class="hp-ramp-row"><li><i style="background:#4DC98A"></i><b>light</b><code>#4DC98A</code></li><li><i style="background:#00A859"></i><b>pure</b><code>#00A859</code></li><li><i style="background:#006633"></i><b>dark</b><code>#006633</code></li></ol></div>
+        </section>
+        <section class="hp-block">
+          <div class="hp-head"><h4 class="hp-h">Tipografia</h4><p class="hp-note">Inter nos textos e dados das telas, em três pesos.</p></div>
+          <ol class="hp-type"><li><span class="hp-type-meta">Inter · Bold</span><span class="hp-type-ex" style="--s:40;font-weight:700;font-family:'Inter',system-ui,sans-serif">De centenas de apps a um só</span></li><li><span class="hp-type-meta">Inter · Medium</span><span class="hp-type-ex" style="--s:24;font-weight:500;font-family:'Inter',system-ui,sans-serif">Beneficiário e cooperado no mesmo app</span></li><li><span class="hp-type-meta">Inter · Regular</span><span class="hp-type-ex" style="--s:16;font-weight:400;font-family:'Inter',system-ui,sans-serif">Reembolso, biometria facial e autorização de menores</span></li></ol>
+        </section>
       </div>
 
       <!-- TELAS -->
       <div class="sg-screens-block">
-        <div class="sg-screens-eyebrow">Telas do sistema</div>
+        <div class="hp-head"><h4 class="hp-h">Telas do sistema</h4><p class="hp-note">Telas do app convergido.</p></div>
         <div class="yuni-carousel-wrap">
           <button class="yuni-carousel-btn yuni-carousel-prev" id="yuniPrev" onclick="yuniMove(-1)" aria-label="Tela anterior">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
@@ -2995,7 +2810,6 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
   </div>
 
   <div class="desafios-section">
-    <div class="section-eyebrow" style="padding-left:80px;padding-right:80px;padding-top:0;">Desafios</div>
     <div class="desafios-grid" style="padding-left:80px;padding-right:80px;">
       <div>
         <h3 class="section-heading" style="padding:0;margin-bottom:32px;">O que precisávamos resolver</h3>
@@ -3012,7 +2826,6 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
     </div>
   </div>
 <div class="resultados-section">
-    <div class="section-eyebrow">Resultados</div>
     <h3 class="section-heading">De centenas de apps locais a um produto nacional.</h3>
     <div class="resultados-text">
       <p class="section-body">Com a unificação, a busca por "Unimed" na loja de aplicativos passou a retornar um único app, eliminando a confusão de qual baixar, reduzindo chamados de suporte e consolidando a identidade da marca no digital. As principais funcionalidades dos três apps foram migradas para o novo design system e UI kit com consistência visual e coerência de fluxo. A transcrição de exames, a home do beneficiário e a home do cooperado foram as features de maior impacto na experiência unificada. O app ultrapassou 2 milhões de downloads e foi implantado em mais de 200 singulares no Brasil, validando a aposta na unificação como decisão estratégica de produto.</p>
