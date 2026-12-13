@@ -1788,6 +1788,11 @@ body > footer{max-width:none !important;padding-left:max(var(--pad), calc((100% 
 @media(max-width:1100px){.hp-cards2{grid-template-columns:1fr;}}
 @media(max-width:1000px){.hp-icons{grid-template-columns:repeat(6,minmax(0,1fr)) !important;}}
 @media(max-width:700px){.hp-icons{grid-template-columns:repeat(4,minmax(0,1fr)) !important;}}
+
+/* Faixas alternadas: tema e tema oposto */
+html:not([data-theme="light"]) :is(#projetos,#sobre,#outros,#formacao,.case-content .sg-section,.case-content .resultados-section,#evolucao-2026){--bg:#F5F3EE;--surface:#FFFFFF;--surface2:#EFEFEA;--border:rgba(0,0,0,0.08);--border-hover:rgba(0,0,0,0.18);--text:#1A1814;--muted:#55524A;--accent:#466400;--accent-ink:#FFFFFF;background:var(--bg) !important;color:var(--text);color-scheme:light;}
+html[data-theme="light"] :is(#projetos,#sobre,#outros,#formacao,.case-content .sg-section,.case-content .resultados-section,#evolucao-2026){--bg:#0D0D0D;--surface:#161616;--surface2:#1E1E1E;--border:rgba(255,255,255,0.08);--border-hover:rgba(255,255,255,0.18);--text:#F0EDE6;--muted:#9C9C94;--accent:#C8F060;--accent-ink:#0D0D0D;background:var(--bg) !important;color:var(--text);color-scheme:dark;}
+:is(#projetos,#sobre,#outros,#formacao,.case-content .sg-section,.case-content .resultados-section,#evolucao-2026){border-top:0 !important;border-bottom:0 !important;}
 /* Ajustes da rodada final do detector */
 .intro-section .intro-text{max-width:62ch !important;}
 .resultados-text .section-body{max-width:60ch !important;}
