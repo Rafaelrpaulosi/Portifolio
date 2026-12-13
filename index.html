@@ -1846,11 +1846,11 @@ html[data-theme="light"] :is(#projetos,#sobre,#outros,#formacao,.case-content .s
 .hero--apple .hx-title{font-size:clamp(44px,6.6vw,92px);line-height:1.04;margin:0 0 22px !important;max-width:none;text-align:center;}
 .hx-sub{font-size:clamp(16px,1.35vw,19px);line-height:1.55;color:var(--muted);max-width:640px;margin:0;}
 .hero--apple .hero-cta{justify-content:center;margin-top:30px;}
-.hx-devices{margin:64px auto 0;max-width:1400px;}
+.hx-devices{--dw:min(calc(100vw - 8vw), 1760px);width:var(--dw);max-width:none;margin:64px 0 0 calc((100% - var(--dw)) / 2);}
 .hx-devices img{display:block;width:100%;height:auto;}
-.hx-devices img.is-fallback{border-radius:24px;aspect-ratio:2/1;object-fit:cover;}
+.hx-devices img.is-fallback{border-radius:20px;aspect-ratio:2/1;object-fit:cover;}
 .hero--apple .hero-stats{display:inline-flex !important;margin:44px auto 0 !important;}
-@media(max-width:700px){.hero.hero--apple{padding:110px 20px 56px !important;}.hx-kicker{font-size:14px;}.hx-devices{margin-top:40px;}.hero--apple .hero-stats{gap:20px !important;padding:16px 18px !important;}}
+@media(max-width:700px){.hx-devices{--dw:100vw;}.hx-devices img.is-fallback{border-radius:0;}.hero.hero--apple{padding:110px 20px 56px !important;}.hx-kicker{font-size:14px;}.hx-devices{margin-top:40px;}.hero--apple .hero-stats{gap:20px !important;padding:16px 18px !important;}}
 /* Ajustes da rodada final do detector */
 .intro-section .intro-text{max-width:62ch !important;}
 .resultados-text .section-body{max-width:60ch !important;}
