@@ -1804,6 +1804,19 @@ html[data-theme="light"] :is(#projetos,#sobre,#outros,#formacao,.case-content .s
 /* iPad com o eMed como capa do case */
 .ipad-cover{margin:0 0 72px;}
 .ipad-cover img{width:100%;height:auto;aspect-ratio:16/9;max-height:80vh;object-fit:cover;object-position:center;}
+/* Raio e espaço no formato HP */
+.hp-radius2{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;}
+.hp-radius2 li{display:flex;flex-direction:column;align-items:center;text-align:center;}
+.hp-radius2 i{display:block;width:100%;height:120px;background:color-mix(in srgb,var(--accent) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);box-sizing:border-box;}
+.hp-radius2 li:nth-child(6) i{width:min(120px,100%);height:auto;aspect-ratio:1;}
+.hp-radius2 b{font-size:14px;font-weight:600;color:var(--text);margin-top:14px;}
+.hp-radius2 code,.hp-space2 code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12px;color:var(--muted);margin-top:2px;}
+.hp-space2-wrap{overflow-x:auto;scrollbar-width:thin;padding-bottom:4px;}
+.hp-space2{list-style:none;margin:0;padding:0;display:flex;align-items:flex-end;gap:8px;min-width:max-content;}
+.hp-space2 li{display:flex;flex-direction:column;align-items:center;min-width:40px;}
+.hp-space2 i{display:block;width:var(--v);height:var(--v);background:var(--accent);border-radius:3px;}
+.hp-space2 b{font-size:13px;font-weight:600;color:var(--text);margin-top:12px;}
+@media(max-width:900px){.hp-radius2{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px;}.hp-radius2 i{height:96px;}.hp-radius2 li:nth-child(6) i{width:min(96px,100%);height:auto;aspect-ratio:1;}}
 /* Ajustes da rodada final do detector */
 .intro-section .intro-text{max-width:62ch !important;}
 .resultados-text .section-body{max-width:60ch !important;}
@@ -2363,22 +2376,21 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
           <ol class="hp-type"><li><span class="hp-type-meta">giant · 96 · Regular</span><span class="hp-type-ex" style="--s:96;font-weight:400">Agenda</span></li><li><span class="hp-type-meta">xxxl · 64 · Regular</span><span class="hp-type-ex" style="--s:64;font-weight:400">Próximos pacientes</span></li><li><span class="hp-type-meta">xl · 40 · Medium</span><span class="hp-type-ex" style="--s:40;font-weight:600">Ficha do paciente</span></li><li><span class="hp-type-meta">lg · 32 · Regular</span><span class="hp-type-ex" style="--s:32;font-weight:400">Novo agendamento</span></li><li><span class="hp-type-meta">md · 24 · Medium</span><span class="hp-type-ex" style="--s:24;font-weight:600">Dr. Amir C. Castro</span></li><li><span class="hp-type-meta">sm · 20 · Regular</span><span class="hp-type-ex" style="--s:20;font-weight:400">8:22, quarta-feira, 10 de novembro</span></li><li><span class="hp-type-meta">xs · 16 · Regular</span><span class="hp-type-ex" style="--s:16;font-weight:400">O paciente possui mobilidade reduzida e precisa de outra sala para atendimento.</span></li><li><span class="hp-type-meta">xxs · 14 · Medium</span><span class="hp-type-ex" style="--s:14;font-weight:600">Central de agendamento · Reserva de horário</span></li><li><span class="hp-type-meta">xxxxs · 11 · Medium</span><span class="hp-type-ex" style="--s:11;font-weight:600">Presente há 6 min</span></li></ol>
         </section>
 
-        <div class="hp-duo">
-          <section class="hp-block" aria-labelledby="hp-raio">
-            <div class="hp-head hp-head--stack">
-              <h4 class="hp-h" id="hp-raio">Raio</h4>
-              <p class="hp-note">Do canto reto ao círculo do avatar. Tag e cartão da agenda usam 8; alertas, 16.</p>
-            </div>
-            <ol class="hp-radius"><li><i style="border-radius:0"></i><b>none</b><code>0</code></li><li><i style="border-radius:8px"></i><b>sm</b><code>8</code></li><li><i style="border-radius:16px"></i><b>md</b><code>16</code></li><li><i style="border-radius:24px"></i><b>lg</b><code>24</code></li><li><i style="border-radius:500px"></i><b>pill</b><code>500</code></li><li><i style="border-radius:50%"></i><b>circular</b><code>50%</code></li></ol>
-          </section>
-          <section class="hp-block" aria-labelledby="hp-espaco">
-            <div class="hp-head hp-head--stack">
-              <h4 class="hp-h" id="hp-espaco">Espaço</h4>
-              <p class="hp-note">13 medidas, de 4 a 200 px, com os nomes do original.</p>
-            </div>
-            <ol class="hp-space"><li><b>quarck</b><i style="width:4px"></i><code>4</code></li><li><b>nano</b><i style="width:8px"></i><code>8</code></li><li><b>xxxs</b><i style="width:16px"></i><code>16</code></li><li><b>xxs</b><i style="width:24px"></i><code>24</code></li><li><b>xs</b><i style="width:32px"></i><code>32</code></li><li><b>sm</b><i style="width:40px"></i><code>40</code></li><li><b>md</b><i style="width:48px"></i><code>48</code></li><li><b>lg</b><i style="width:56px"></i><code>56</code></li><li><b>xl</b><i style="width:64px"></i><code>64</code></li><li><b>xxl</b><i style="width:80px"></i><code>80</code></li><li><b>xxxl</b><i style="width:120px"></i><code>120</code></li><li><b>huge</b><i style="width:160px"></i><code>160</code></li><li><b>giant</b><i style="width:200px"></i><code>200</code></li></ol>
-          </section>
-        </div>
+        <section class="hp-block" aria-labelledby="hp-raio">
+          <div class="hp-head">
+            <h4 class="hp-h" id="hp-raio">Raio</h4>
+            <p class="hp-note">Do canto reto ao círculo do avatar. Tag e cartão da agenda usam 8; alertas, 16.</p>
+          </div>
+          <ol class="hp-radius2"><li><i style="border-radius:0"></i><b>none</b><code>0</code></li><li><i style="border-radius:8px"></i><b>sm</b><code>8</code></li><li><i style="border-radius:16px"></i><b>md</b><code>16</code></li><li><i style="border-radius:24px"></i><b>lg</b><code>24</code></li><li><i style="border-radius:999px"></i><b>pill</b><code>500</code></li><li><i style="border-radius:50%"></i><b>circular</b><code>50%</code></li></ol>
+        </section>
+
+        <section class="hp-block" aria-labelledby="hp-espaco">
+          <div class="hp-head">
+            <h4 class="hp-h" id="hp-espaco">Espaço</h4>
+            <p class="hp-note">13 medidas, de 4 a 200 px, com os nomes do original. Cada quadrado está no tamanho real.</p>
+          </div>
+          <div class="hp-space2-wrap"><ol class="hp-space2"><li style="--v:4px"><i></i><b>quarck</b><code>4</code></li><li style="--v:8px"><i></i><b>nano</b><code>8</code></li><li style="--v:16px"><i></i><b>xxxs</b><code>16</code></li><li style="--v:24px"><i></i><b>xxs</b><code>24</code></li><li style="--v:32px"><i></i><b>xs</b><code>32</code></li><li style="--v:40px"><i></i><b>sm</b><code>40</code></li><li style="--v:48px"><i></i><b>md</b><code>48</code></li><li style="--v:56px"><i></i><b>lg</b><code>56</code></li><li style="--v:64px"><i></i><b>xl</b><code>64</code></li><li style="--v:80px"><i></i><b>xxl</b><code>80</code></li><li style="--v:120px"><i></i><b>xxxl</b><code>120</code></li><li style="--v:160px"><i></i><b>huge</b><code>160</code></li><li style="--v:200px"><i></i><b>giant</b><code>200</code></li></ol></div>
+        </section>
 
         <section class="hp-block" aria-labelledby="hp-icones">
           <div class="hp-head">
@@ -3232,7 +3244,7 @@ window.addEventListener('resize', function() { if (window.innerWidth > 1100) tog
       '.habilidades-title', '.habilidade', '.hab-groups > div',
       '.case-content .intro-label', '.case-content .intro-title', '.case-content .intro-text', '.case-content .intro-meta', '.ipad-cover',
       '.em1-h', '.em1-p', '.em1-pain', '.em1-cycle li', '.em1-feat', '.em1-dec article', '.em1-hl', '.em1-bridge-big',
-      '.hp-title', '.hp-note', '.hp-h', '.hp-sub', '.hp-ramp', '.hp-type li', '.hp-radius', '.hp-space', '.hp-icons', '.ba-shell',
+      '.hp-title', '.hp-note', '.hp-h', '.hp-sub', '.hp-ramp', '.hp-type li', '.hp-radius2', '.hp-space2-wrap', '.hp-icons', '.ba-shell',
       '.case-content .section-heading', '.case-content .section-body', '.resultados-metrics', '.desafios-list li', '.cenario-section > div',
       '.ev26-tag', '.ev26-title', '.ev26-lead', '.ev26-stats', '.ev26-h', '.ev26-p', '.cx-row', '.ev26-result p', '.ev26-step', '.ev26-panel', '.ev26-col', '.ev26-errs > div', '.ev26-quote', '.ev26-limits li', '.ev26-end p', '.ev26-cta',
       '.case-next a', '.contato-title', '.contato-list li'];
