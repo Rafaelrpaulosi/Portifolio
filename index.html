@@ -1679,6 +1679,26 @@ a.project-card:focus-visible{outline:2px solid var(--accent);outline-offset:-2px
 @media(max-width:1000px){.desafios-list,.desafios-grid--solo .desafios-list{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}}
 @media(max-width:640px){.desafios-list,.desafios-grid--solo .desafios-list{grid-template-columns:minmax(0,1fr) !important;}}
 body > footer{max-width:none !important;padding-left:max(var(--pad), calc((100% - 1280px) / 2)) !important;padding-right:max(var(--pad), calc((100% - 1280px) / 2)) !important;}
+
+/* Contraste no formato HP */
+.cx-rows{margin-top:40px;border-bottom:1px solid var(--border);}
+.cx-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:48px;align-items:start;padding:28px 0;border-top:1px solid var(--border);}
+.cx-txt h4{font-size:17px;font-weight:600 !important;color:var(--text);margin:0 0 8px !important;}
+.cx-txt p{font-size:15px;line-height:1.7;color:var(--muted);margin:0;max-width:44ch;}
+.cx-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.cx-sw{margin:0;}
+.cx-tile{height:120px;border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);font-family:"Roboto",system-ui,sans-serif;}
+[data-theme="light"] .cx-tile{box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);}
+.cx-tile span{font-size:40px;font-weight:700;line-height:1;}
+.cx-tile small{font-size:16px;font-weight:600;}
+.cx-sw figcaption{display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:2px;margin-top:10px;align-items:baseline;}
+.cx-sw figcaption b{font-size:13px;font-weight:600;color:var(--text);}
+.cx-sw figcaption code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12px;color:var(--muted);justify-self:end;}
+.cx-sw figcaption em{grid-column:1/-1;font-style:normal;font-size:13px;font-variant-numeric:tabular-nums;}
+.cx-no{color:var(--muted);}
+.cx-ok{color:var(--text);font-weight:600;}
+@media(max-width:900px){.cx-row{grid-template-columns:1fr;gap:18px;}}
+@media(max-width:480px){.cx-sw figcaption{grid-template-columns:1fr;}.cx-sw figcaption code{justify-self:start;}}
 /* Ajustes da rodada final do detector */
 .intro-section .intro-text{max-width:62ch !important;}
 .resultados-text .section-body{max-width:60ch !important;}
@@ -2446,29 +2466,7 @@ nav{gap:24px;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20p
     <div class="ev26-sec" id="ev26-verificacao">
       <div class="ev26-head"><h3 class="ev26-h">O teste de contraste achou falhas no sistema original.</h3></div>
       <p class="ev26-p">A Univision não tinha teste automático de contraste. Com ele, três problemas apareceram no sistema que eu ajudei a desenhar. Cada um virou um ajuste pequeno, com a cor original guardada nos tokens como referência.</p>
-      <div class="ev26-contrast">
-        <div class="ev26-cx">
-          <div class="ev26-pair">
-            <div class="ev26-sw" style="background:#54A275;color:#fff"><span>Aa</span><em>3,09:1</em><i>falha</i></div>
-            <div class="ev26-sw" style="background:#54A275;color:#14261C"><span>Aa</span><em>5,14:1</em><i>passa</i></div>
-          </div>
-          <h4>Botão primário</h4><p>Texto branco sobre o verde da marca (#54A275) ficava abaixo de 4,5:1. O texto passou para o verde mais escuro da marca.</p>
-        </div>
-        <div class="ev26-cx">
-          <div class="ev26-pair">
-            <div class="ev26-sw" style="background:#ED1450;color:#fff"><span>Aa</span><em>4,36:1</em><i>falha</i></div>
-            <div class="ev26-sw" style="background:#E5124A;color:#fff"><span>Aa</span><em>4,65:1</em><i>passa</i></div>
-          </div>
-          <h4>Vermelho de alerta</h4><p>Branco sobre #ED1450 não passava. Escureci para #E5124A, a menor mudança que passa.</p>
-        </div>
-        <div class="ev26-cx">
-          <div class="ev26-pair">
-            <div class="ev26-sw" style="background:#2F3237;color:#8F9299"><span>Aa</span><em>4,13:1</em><i>falha</i></div>
-            <div class="ev26-sw" style="background:#2F3237;color:#C4C8D0"><span>Aa</span><em>7,67:1</em><i>passa</i></div>
-          </div>
-          <h4>Night mode</h4><p>O texto secundário original (#8F9299) sobre o fundo suave não passava. Troquei por #C4C8D0.</p>
-        </div>
-      </div>
+      <div class="cx-rows"><div class="cx-row"><div class="cx-txt"><h4>Botão primário</h4><p>Texto branco sobre o verde da marca ficava abaixo de 4,5:1. O texto passou para o verde mais escuro da marca.</p></div><div class="cx-pair"><figure class="cx-sw"><div class="cx-tile" style="background:#54A275;color:#FFFFFF"><span>Aa</span><small>Novo agendamento</small></div><figcaption><b>Antes</b><code>#FFFFFF sobre #54A275</code><em class="cx-no">3,09:1 · não passa</em></figcaption></figure><figure class="cx-sw"><div class="cx-tile" style="background:#54A275;color:#14261C"><span>Aa</span><small>Novo agendamento</small></div><figcaption><b>Depois</b><code>#14261C sobre #54A275</code><em class="cx-ok">5,14:1 · passa</em></figcaption></figure></div></div><div class="cx-row"><div class="cx-txt"><h4>Vermelho de alerta</h4><p>Branco sobre o vermelho original não passava. Escureci só o necessário: a menor mudança que passa.</p></div><div class="cx-pair"><figure class="cx-sw"><div class="cx-tile" style="background:#ED1450;color:#FFFFFF"><span>Aa</span><small>Atrasado</small></div><figcaption><b>Antes</b><code>#FFFFFF sobre #ED1450</code><em class="cx-no">4,36:1 · não passa</em></figcaption></figure><figure class="cx-sw"><div class="cx-tile" style="background:#E5124A;color:#FFFFFF"><span>Aa</span><small>Atrasado</small></div><figcaption><b>Depois</b><code>#FFFFFF sobre #E5124A</code><em class="cx-ok">4,65:1 · passa</em></figcaption></figure></div></div><div class="cx-row"><div class="cx-txt"><h4>Night mode</h4><p>O texto secundário original sobre o fundo suave não passava. Troquei por um cinza mais claro da mesma família.</p></div><div class="cx-pair"><figure class="cx-sw"><div class="cx-tile" style="background:#2F3237;color:#8F9299"><span>Aa</span><small>Endocrinologia</small></div><figcaption><b>Antes</b><code>#8F9299 sobre #2F3237</code><em class="cx-no">4,13:1 · não passa</em></figcaption></figure><figure class="cx-sw"><div class="cx-tile" style="background:#2F3237;color:#C4C8D0"><span>Aa</span><small>Endocrinologia</small></div><figcaption><b>Depois</b><code>#C4C8D0 sobre #2F3237</code><em class="cx-ok">7,67:1 · passa</em></figcaption></figure></div></div></div>
       <div class="ev26-result">
         <p><b>32 de 32 pares passam</b>, 16 no claro e 16 no Night mode. As 70 histórias passam no teste automático do axe nos dois temas, sem violações.</p>
         <p><b>O tema escuro voltou.</b> Na parte 1 ele foi descontinuado por causa do contraste em monitores antigos. Agora o contraste é testado par a par. Isso resolve o contraste no papel; não testei em monitor antigo de verdade.</p>
